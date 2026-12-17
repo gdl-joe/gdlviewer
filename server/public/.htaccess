@@ -1,0 +1,4 @@
+# Local start with MAMP (Apache, document root server/public): everything that is not a file here
+# (api.php, textures/) goes to index.php, which delivers the built interface from client/dist.
+# Herd ignores this file; the live package brings its own (deploy-config/public.htaccess).
+FallbackResource /index.php

@@ -1,0 +1,146 @@
+{
+  "_hinweis": "Wandaufbauten um Türen und Fenster (Auswahl im Viewer). Schicht 1 liegt an der Wandseite bei WIDO_SILL. bm = Baustoffname aus der Attributtabelle, d = Dicke in m, core = tragende Schicht. Die erste ist die Vorgabe.",
+  "presets": [
+    {
+      "id": "ziegel-36-5",
+      "name": "Ziegel verputzt 36,5",
+      "layers": [
+        {
+          "bm": "Kalkputz",
+          "d": 0.015
+        },
+        {
+          "bm": "Hochlochziegel",
+          "d": 0.335,
+          "core": true
+        },
+        {
+          "bm": "Kalkputz",
+          "d": 0.015
+        }
+      ]
+    },
+    {
+      "id": "ks-wdvs-36",
+      "name": "Kalksandstein mit WDVS 36",
+      "layers": [
+        {
+          "bm": "Kunstharzputz",
+          "d": 0.01
+        },
+        {
+          "bm": "EPS 1",
+          "d": 0.16
+        },
+        {
+          "bm": "Kalksandstein",
+          "d": 0.175,
+          "core": true
+        },
+        {
+          "bm": "Gipsputz",
+          "d": 0.015
+        }
+      ]
+    },
+    {
+      "id": "klinker-zweischalig-51-5",
+      "name": "Zweischalig Klinker 51,5",
+      "layers": [
+        {
+          "bm": "Vormauerziegel",
+          "d": 0.115
+        },
+        {
+          "bm": "Luftschicht vertikal",
+          "d": 0.01
+        },
+        {
+          "bm": "Mineralwolle 1",
+          "d": 0.2
+        },
+        {
+          "bm": "Kalksandstein",
+          "d": 0.175,
+          "core": true
+        },
+        {
+          "bm": "Kalkputz",
+          "d": 0.015
+        }
+      ]
+    },
+    {
+      "id": "stahlbeton-24",
+      "name": "Stahlbeton 24",
+      "layers": [
+        {
+          "bm": "Stahlbeton",
+          "d": 0.24,
+          "core": true
+        }
+      ]
+    },
+    {
+      "id": "porenbeton-39-5",
+      "name": "Porenbeton verputzt 39,5",
+      "layers": [
+        {
+          "bm": "Kalkputz",
+          "d": 0.015
+        },
+        {
+          "bm": "Porenbeton",
+          "d": 0.365,
+          "core": true
+        },
+        {
+          "bm": "Gipsputz",
+          "d": 0.015
+        }
+      ]
+    },
+    {
+      "id": "holzstaender-24-75",
+      "name": "Holzständer 24,75",
+      "layers": [
+        {
+          "bm": "Ausbauplatte GKB",
+          "d": 0.0125
+        },
+        {
+          "bm": "OSB Platte",
+          "d": 0.015
+        },
+        {
+          "bm": "Mineralwolle 1",
+          "d": 0.16,
+          "core": true
+        },
+        {
+          "bm": "Holzwolledämmplatte",
+          "d": 0.06
+        }
+      ]
+    },
+    {
+      "id": "trockenbau-10",
+      "name": "Trockenbau 10",
+      "layers": [
+        {
+          "bm": "Ausbauplatte GKB",
+          "d": 0.0125
+        },
+        {
+          "bm": "Mineralwolle 2",
+          "d": 0.075,
+          "core": true
+        },
+        {
+          "bm": "Ausbauplatte GKB",
+          "d": 0.0125
+        }
+      ]
+    }
+  ]
+}

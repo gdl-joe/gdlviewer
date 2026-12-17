@@ -1,0 +1,2 @@
+# Never served: GDL sources, program code, storage (only public/ is the web root)
+Require all denied

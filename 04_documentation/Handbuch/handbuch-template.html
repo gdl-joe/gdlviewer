@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Handbuch — Vorlage</title>
+<!-- Schriften selbst gehostet (base64 in fonts.css). NIEMALS auf das Google-CDN
+     zurückstellen: Chromium lädt beim Headless-PDF-Druck keine Webfonts
+     zuverlässig — Archivo und IBM Plex Sans fielen im Test STILL auf Helvetica
+     zurück (Befund 2026-08-01). fonts.css beim Kopieren der Vorlage mitnehmen. -->
+<link href="fonts.css" rel="stylesheet">
+<style>
+/* ============================================================
+   Handbuch-Layout · Master-Stylesheet
+   Nur diese Datei bestimmt das Aussehen. Inhalt niemals mit
+   eigenen Styles versehen — nur die dokumentierten Klassen.
+   ============================================================ */
+
+:root{
+  --navy:#000066;      /* Marke, Überschriften, Zahlen        */
+  --orange:#e67e22;    /* Akzent, NEU-Marker, Kapitelzahlen   */
+  --orange-dk:#d35400; /* Label-Text auf Weiß                 */
+  --ink:#26292f;       /* Fließtext                           */
+  --ink-2:#3b3f4a;     /* Sekundärtext                        */
+  --grey:#5b6070;      /* Lead, Erläuterungen                 */
+  --grey-2:#8a8f9c;    /* Kopf-/Fußzeile, Meta                */
+  --rule:#dfe2ea;      /* Haarlinie                           */
+  --rule-2:#eceef2;    /* Haarlinie, noch leiser              */
+  --tab:#f2f3f6;       /* Griffregister inaktiv               */
+  --pw:210mm; --ph:297mm;
+  --mt:12mm; --mb:12mm; --ml:15mm; --mr:21mm; /* rechts mehr: Griffregister */
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#eceef2}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;counter-reset:page 0}
+p{margin:0;text-wrap:pretty}
+strong{font-weight:600;color:var(--navy)}
+a{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
+a:hover{color:var(--orange-dk)}
+img{max-width:100%;display:block}
+
+/* ---------- Seite ---------------------------------------- */
+.page{
+  position:relative;width:var(--pw);height:var(--ph);
+  padding:var(--mt) var(--mr) var(--mb) var(--ml);
+  background:#fff;margin:0 auto 8mm;overflow:hidden;
+  counter-increment:page;
+  display:flex;flex-direction:column;
+}
+.page__body{flex:1;min-height:0;padding-top:7mm}
+
+/* ---------- Kopfzeile / Fußzeile ------------------------- */
+.runhead,.runfoot{
+  display:flex;justify-content:space-between;align-items:center;
+  font:500 11px/1 'Poppins',sans-serif;letter-spacing:.05em;color:var(--grey-2);
+  flex:none;
+}
+.runhead{border-bottom:1px solid var(--rule);padding-bottom:3mm}
+.runhead b{font:600 12px/1 'Poppins',sans-serif;letter-spacing:.1em;color:var(--navy)}
+.runfoot{border-top:1px solid var(--rule);padding-top:3mm}
+.runfoot .no{font-weight:600;color:var(--navy)}
+.runfoot .no::after{content:counter(page)}
+
+/* ---------- Deckblatt ------------------------------------ */
+.cover__top{display:flex;justify-content:space-between;align-items:center;flex:none}
+.wordmark{font:600 34px/1 'Poppins',sans-serif;color:var(--navy);letter-spacing:-.02em}
+.wordmark sup{font-size:15px;vertical-align:12px;font-weight:500}
+.cover__kicker{font:500 11px/1 'Poppins',sans-serif;letter-spacing:.18em;color:var(--grey-2)}
+.cover__art{margin:9mm 0 0}
+.cover__art img{width:100%;max-height:95mm;object-fit:contain;object-position:left top}
+.cover__title{margin-top:9mm;padding-top:8mm;border-top:1px solid var(--rule)}
+.cover__label{font:600 12px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;color:var(--orange-dk)}
+.cover__title h1{margin:4mm 0 0;font:800 64px/1 'Archivo',sans-serif;color:var(--navy);letter-spacing:-.035em}
+.cover__rule{margin-top:5mm;width:56px;height:3px;background:var(--orange)}
+.cover__claim{margin-top:6mm;font:400 19px/1.5 'IBM Plex Sans',sans-serif;color:#2b2f38;max-width:135mm}
+.cover__note{margin-top:4mm;font:400 14px/1.6 'IBM Plex Sans',sans-serif;color:var(--grey);max-width:135mm}
+.specs{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.specs div{padding:4mm 0}
+.specs dt{font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--grey-2);margin:0}
+.specs dd{margin:2mm 0 0;font:600 17px/1 'Archivo',sans-serif;color:var(--navy)}
+
+/* ---------- Überschriften -------------------------------- */
+h2.chapter{margin:0;font:800 29px/1.15 'Archivo',sans-serif;color:var(--navy);letter-spacing:-.02em}
+h3.sub{margin:8mm 0 0;font:700 18px/1.3 'Archivo',sans-serif;color:var(--navy)}
+.lead{margin-top:3mm;font:400 14px/1.6 'IBM Plex Sans',sans-serif;color:var(--grey);max-width:140mm}
+
+/* ---------- Textraster ---------------------------------- */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:9mm;margin-top:6mm}
+.cols p+p,.col p+p{margin-top:3mm}
+.flow{margin-top:6mm}
+.flow p+p{margin-top:3mm}
+.cols p,.flow p{font:400 13.5px/1.68 'IBM Plex Sans',sans-serif;color:var(--ink)}
+
+/* ---------- Listen -------------------------------------- */
+ul.bullets{margin:3mm 0 0;padding-left:5mm;font:400 13.5px/1.68 'IBM Plex Sans',sans-serif;color:var(--ink)}
+ul.bullets li{margin-bottom:1.5mm}
+ul.bullets li::marker{color:var(--orange)}
+
+/* ---------- Abbildung + Callouts ------------------------ */
+.fig{margin-top:6mm}
+.fig__wrap{position:relative;display:inline-block;max-width:100%}
+.fig img{width:100%;max-height:80mm;object-fit:contain;object-position:left top}
+.fig--tall img{max-height:120mm}
+.fig--half img{max-height:50mm}   /* zwei Abbildungen auf einer Seite */
+.fig--slot{border:1px dashed var(--rule);min-height:42mm;display:flex;align-items:center;justify-content:center;text-align:center}
+.fig--slot span{font:500 11px/1.6 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--grey-2);max-width:90mm}
+.figcap{margin-top:3mm;padding-top:2.5mm;border-top:1px solid var(--rule);
+  display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 9mm;
+  font:400 12px/1.55 'IBM Plex Sans',sans-serif;color:var(--ink-2)}
+.figcap .no,.figcap>b{font:600 12px/1.55 'IBM Plex Mono',monospace;color:var(--navy)}
+.figcap .full{grid-column:1/-1}
+/* Callout-Ziffer: im Bild (.cn--pin, mit --x/--y) und im Text (inline) */
+.cn{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;
+  border-radius:50%;background:var(--navy);color:#fff;font:600 10px/1 'IBM Plex Mono',monospace}
+.cn--pin{position:absolute;left:var(--x);top:var(--y);width:26px;height:26px;font-size:13px;box-shadow:0 0 0 3px #fff}
+.cn--accent{background:var(--orange)}
+
+/* ---------- Hinweisboxen (3 Stufen) --------------------- */
+.box{margin-top:5mm;display:flex;gap:4mm;align-items:flex-start;padding:1mm 0 1mm 4mm;border-left:2px solid var(--orange)}
+.box__label{font:600 9.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;white-space:nowrap;color:var(--orange-dk)}
+.box p{font:400 12.5px/1.55 'IBM Plex Sans',sans-serif;color:var(--ink-2)}
+.box--info{border-left-color:var(--navy)}
+.box--info .box__label{color:var(--navy)}
+.box--warn{border-left-color:var(--orange);background:#fff8f1}
+.box--warn .box__label{background:var(--orange);color:#fff;padding:4px 6px}
+
+/* ---------- NEU-Marker ---------------------------------- */
+.new{background:var(--orange);color:#fff;font:600 9px/1.4 'IBM Plex Mono',monospace;padding:4px 5px;letter-spacing:.06em;white-space:nowrap}
+.newbar{margin-top:4mm;display:flex;gap:3mm;align-items:flex-start;border-left:2px solid var(--orange);padding:1mm 0 1mm 3mm}
+.newbar span:last-child{font:400 12.5px/1.5 'IBM Plex Sans',sans-serif;color:var(--ink-2)}
+
+/* ---------- Griffregister ------------------------------- */
+.tabs{position:absolute;right:0;top:32mm;display:flex;flex-direction:column;gap:1.4mm;align-items:flex-end}
+.tabs i{width:22px;height:13mm;background:var(--tab);display:block}
+.tabs i.is-active{width:32px;background:var(--orange);display:flex;align-items:center;justify-content:center;
+  font:700 12px/1 'IBM Plex Mono',monospace;color:#fff;font-style:normal}
+.tabs i.is-active.dark{background:var(--navy)}
+.tabs i.is-active span{transform:rotate(90deg)}
+
+/* ---------- Schrittfolge -------------------------------- */
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:5mm 9mm;margin-top:6mm}
+.step{display:grid;grid-template-columns:8mm 1fr;gap:3mm}
+.step b{font:800 22px/1 'Archivo',sans-serif;color:var(--orange)}
+.step h4{margin:0;font:600 15px/1.3 'Archivo',sans-serif;color:var(--navy)}
+.step p{margin-top:2mm;font:400 13px/1.6 'IBM Plex Sans',sans-serif;color:var(--ink)}
+
+/* ---------- Inhaltsverzeichnis (ab 12 Seiten) ----------- */
+.toc{margin-top:6mm}
+.toc a,.toc div.row{display:flex;gap:5mm;align-items:baseline;padding:3mm 0;border-bottom:1px solid var(--rule-2);text-decoration:none}
+.toc .num{font:600 14px/1 'IBM Plex Mono',monospace;color:var(--orange);width:8mm}
+.toc .ttl{font:600 15.5px/1.3 'Archivo',sans-serif;color:var(--navy);flex:1}
+.toc .hint{font:400 12.5px/1.4 'IBM Plex Sans',sans-serif;color:var(--grey-2);width:58mm}
+.toc .pg{font:500 13px/1 'IBM Plex Mono',monospace;color:var(--navy)}
+.toc--dense a,.toc--dense div.row{padding:2.5mm 0}   /* ab ~18 Kapiteln */
+
+/* ---------- Tabellen ------------------------------------ */
+.tblhead{font:600 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:var(--orange-dk);
+  padding-bottom:2.5mm;border-bottom:1px solid var(--navy);margin-top:6mm}
+table{width:100%;border-collapse:collapse;font:400 12.5px/1.5 'IBM Plex Sans',sans-serif}
+th{text-align:left;font:600 10px/1.4 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--grey-2);
+  padding:2.5mm 0;border-bottom:1px solid var(--rule-2)}
+td{padding:2.5mm 0;border-bottom:1px solid var(--rule-2);color:var(--ink)}
+td:first-child{color:var(--navy);font-weight:600}
+td.mono,.mono{font-family:'IBM Plex Mono',monospace}
+/* Schlüssel-Wert-Liste (Kurzreferenz, Glossar) */
+.kv{margin-top:3mm;display:grid;grid-template-columns:1fr auto;gap:2mm 4mm;font:400 12.5px/1.5 'IBM Plex Sans',sans-serif;color:var(--ink)}
+.kv b{font:600 12.5px/1.5 'IBM Plex Mono',monospace;color:var(--navy)}
+.chips{margin-top:3mm;display:flex;flex-wrap:wrap;gap:2mm}
+.chips span{border:1px solid var(--rule);color:var(--navy);padding:6px 10px;font:600 13px/1 'IBM Plex Mono',monospace}
+
+/* ---------- Versionshistorie ---------------------------- */
+.log{margin-top:6mm}
+.log__ver{display:grid;grid-template-columns:26mm 1fr;gap:7mm;padding:4mm 0;border-top:1px solid var(--rule-2)}
+.log__ver:first-child{border-top:1px solid var(--navy)}
+.log__ver h4{margin:0;font:800 21px/1 'Archivo',sans-serif;color:var(--grey)}
+.log__ver:first-child h4{color:var(--navy)}
+.log__ver time{display:block;margin-top:1.5mm;font:500 11px/1 'IBM Plex Mono',monospace;color:var(--grey-2)}
+.log__items{display:flex;flex-direction:column;gap:2.5mm}
+.log__items div{display:grid;grid-template-columns:22mm 1fr;gap:4mm;font:400 13px/1.55 'IBM Plex Sans',sans-serif;color:var(--ink)}
+.log__items span{font:600 11px/1.7 'IBM Plex Mono',monospace;color:var(--grey-2)}
+.log__items .is-new span{color:var(--orange-dk)}
+.log__items .is-chg span{color:var(--navy)}
+
+/* ---------- Abschnitt mit Trennlinie -------------------- */
+.section{margin-top:7mm;padding-top:4mm;border-top:1px solid var(--navy)}
+.section--soft{border-top-color:var(--rule)}
+.section__label{font:600 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:var(--navy)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:9mm;margin-top:3mm}
+.duo p{font:400 12.5px/1.6 'IBM Plex Sans',sans-serif;color:var(--ink-2)}
+
+/* ---------- Druck --------------------------------------- */
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:#fff}
+  .page{margin:0;box-shadow:none;break-after:page;page-break-after:always}
+  .page:last-child{break-after:auto;page-break-after:auto}
+}
+@media screen{ .page{box-shadow:0 3px 24px rgba(0,0,60,.16)} body{padding:10mm 0} }
+</style>
+</head>
+<body>
+</body>
+</html>

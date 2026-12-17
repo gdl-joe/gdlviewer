@@ -1,0 +1,59 @@
+# dependencies and build output
+node_modules/
+server/vendor/
+client/dist/
+client/public/handbuch/
+client/tests/ui-out/
+deploy/
+
+# data the server creates while running
+server/storage/objects/*
+!server/storage/objects/.gitkeep
+server/storage/attributes/*
+!server/storage/attributes/.gitkeep
+server/storage/libraries/
+server/storage/lcf/
+server/storage/cache/
+server/storage/uploads/
+server/storage/admin/
+server/storage/ratelimit/
+server/storage/ratelimit-upload/
+server/bibliothek/
+
+# local settings (templates: server/config.example.json, server/phpunit.xml.dist)
+server/config.json
+server/phpunit.xml
+server/.phpunit.cache/
+.phpunit.result.cache
+
+# system
+.DS_Store
+__pycache__/
+
+# working notes
+SESSION_STATUS.md
+SESSION_HISTORY.md
+
+# GDL objects, keys: never in this repository (deploy-config/check-public.sh)
+*.gsm
+*.lcf
+*.libpack
+Parameters.xml
+libpartdata.xml
+paramlist.xml
+.env*
+*.pem
+*.p12
+*.key
+.claude/
+
+# agreements and drafts (Word): never public — the permissions go out only as a clean PDF
+*.docx
+*.doc
+# the signed agreement itself (only its Schedule 1 is public: GRAPHISOFT-PUBLIC-PERMISSIONS.pdf)
+*Agreement*.pdf
+*agreement*.pdf
+*Vertrag*.pdf
+
+# erecht24 drafts with names and contact data — never public
+Website/

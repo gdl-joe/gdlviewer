@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GDL Web Viewer</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <style>
+    /* Design "Fokus" (design_handoff_gdl_web_viewer): tokens light / dark; fonts IBM Plex, served with the app (src/fonts.ts) */
+    :root {
+      --bg: #f3f4f6; --panel: #ffffff; --panel2: #f5f6f8; --line: #e1e4e9; --text: #161a1f; --muted: #5d6876; --faint: #8b95a2;
+      --accent: #2463eb; --accentSoft: #e6eeff; --hover: #eef1f5; --input: #ffffff; --warn: #c2690a; --view: #eff1f3; --grid: #dcdfe4;
+      --card-shadow: 0 4px 14px rgba(15,20,30,.08);
+      --sans: 'IBM Plex Sans', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0e1115; --panel: #161a20; --panel2: #1c2129; --line: #2a313b; --text: #e6eaef; --muted: #9ba6b4; --faint: #6e7988;
+      --accent: #6593ff; --accentSoft: #1e2b4a; --hover: #222934; --input: #11151a; --warn: #f0a03c; --view: #12161b; --grid: #212831;
+      --card-shadow: 0 4px 14px rgba(0,0,0,.35);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { background: var(--bg); color: var(--text); font: 13px/1.4 var(--sans); -webkit-font-smoothing: antialiased; }
+    button, select, input { font-family: inherit; }
+    .mono { font-family: var(--mono); }
+    [hidden] { display: none !important; }
+    :focus:not(:focus-visible) { outline: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+    /* ---- frame: main row + status bar 28 px, no header */
+    .app { height: 100vh; display: grid; grid-template-rows: minmax(0, 1fr) 28px; }
+    /* embedded on a web page: the status bar only for problems */
+    .app.no-status { grid-template-rows: minmax(0, 1fr); }
+    .app.no-status .statusbar { display: none; }
+    .main-row { display: flex; min-height: 0; position: relative; }
+
+    /* ---- navigation rail */
+    .rail { width: 64px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0; background: var(--panel); border-right: 1px solid var(--line); }
+    .rail .logo { width: 34px; height: 34px; margin: 2px 0 10px; border-radius: 8px; display: block; flex: none; }
+    .rail-item { position: relative; width: 56px; height: 54px; border: none; border-radius: 9px; background: transparent; color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10.5px; font-weight: 500; flex: none; }
+    .rail-item.on { background: var(--accentSoft); color: var(--accent); }
+    .badge { position: absolute; top: 5px; right: 8px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 9.5px; font-weight: 600; line-height: 15px; }
+    .badge.warn { background: var(--warn); }
+    .rail .grow { flex: 1; }
+    .rail-tool { width: 40px; height: 36px; border: none; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center; flex: none; }
+    .rail-tool:hover, .rail-tool[aria-expanded="true"] { background: var(--hover); color: var(--text); }
+    a.rail-tool { text-decoration: none; }
+    .keys-foot { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+    .keys-foot a { color: var(--accent); text-decoration: none; }
+    .keys-foot a:hover { text-decoration: underline; }
+
+    /* ---- panel (464 px, follows a wider settings dialog: main.ts fitPanel) */
+    .panel { width: var(--panel-w, 464px); flex: none; display: flex; flex-direction: column; min-height: 0; background: var(--panel); border-right: 1px solid var(--line); }
+    body.panel-closed .panel { display: none; }
+    .panel-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    .panel-head .obj-label { flex: 1 1 100%; margin: 0 0 -1px 2px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    .panel-head select { flex: 1; min-width: 0; height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--input); color: var(--text); font-size: 13px; font-weight: 500; }
+    /* object choice with search (objectPicker.ts) */
+    .obj-picker { position: relative; flex: 1; min-width: 0; }
+    .obj-button { width: 100%; height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--input); color: var(--text); font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 6px; cursor: pointer; text-align: left; }
+    .obj-button .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .obj-button svg { flex: none; color: var(--muted); }
+    .obj-button[aria-expanded="true"] { border-color: var(--accent); }
+    .obj-pop { position: absolute; z-index: 50; top: calc(100% + 4px); left: 0; right: 0; min-width: 280px; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--card-shadow); overflow: hidden; }
+    .obj-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px; }
+    .obj-folder { flex: 0 1 auto; max-width: 42%; min-width: 0; height: 30px; padding: 0 6px; border: 1px solid var(--line); border-radius: 7px; background: var(--input); color: var(--text); font: inherit; font-size: 13px; }
+    .obj-modes { display: flex; flex: none; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+    .obj-modes button { height: 30px; padding: 0 9px; border: none; background: transparent; color: var(--muted); font-size: 12px; cursor: pointer; }
+    .obj-modes button + button { border-left: 1px solid var(--line); }
+    .obj-modes button[aria-pressed="true"] { background: var(--accentSoft); color: var(--accent); font-weight: 600; }
+    .obj-pop input { flex: 1; min-width: 0; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--input); color: var(--text); font-size: 13px; outline: none; }
+    .obj-pop input:focus { border-color: var(--accent); }
+    .obj-list { max-height: min(60vh, 440px); overflow-y: auto; padding: 0 4px 6px; }
+    .obj-group { padding: 8px 8px 4px; font-size: 11px; font-weight: 500; color: var(--faint); text-transform: uppercase; letter-spacing: .04em; }
+    .obj-row { padding: 6px 8px; border-radius: 6px; font-size: 13px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .obj-row.current { font-weight: 600; }
+    .obj-row.active { background: var(--accentSoft); color: var(--accent); }
+    /* tree view: library → folder → object with preview picture */
+    .obj-pop.tree { min-width: 340px; }
+    .obj-list.tree { max-height: min(70vh, 560px); }
+    .obj-branch { display: flex; align-items: center; gap: 4px; padding: 5px 8px 5px calc(4px + var(--depth, 0) * 16px); border-radius: 6px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
+    .obj-branch:hover { background: var(--hover); }
+    .obj-branch.lib { color: var(--text); font-weight: 600; }
+    .obj-branch svg { width: 14px; height: 14px; flex: none; transition: transform .12s; }
+    .obj-branch[aria-expanded="true"] svg { transform: rotate(90deg); }
+    .obj-branch .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .obj-branch .count { flex: none; font-size: 11px; color: var(--faint); }
+    .obj-row.tree { display: flex; align-items: center; gap: 8px; padding: 3px 8px 3px calc(22px + var(--depth, 0) * 16px); }
+    .obj-row.tree .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .obj-thumb { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 5px; background: #fff; color: var(--faint); overflow: hidden; }
+    .obj-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .obj-thumb svg { width: 22px; height: 22px; }
+    .obj-empty { padding: 16px 8px; text-align: center; color: var(--muted); }
+    .btn { height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); color: var(--text); font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .btn:hover { background: var(--hover); }
+    .btn:disabled { opacity: .4; cursor: default; }
+    .btn.sm { height: 26px; padding: 0 8px; border-radius: 6px; font-size: 12px; }
+    .btn.md { height: 28px; border-radius: 6px; font-size: 12px; }
+    .icon-btn { height: 32px; width: 32px; border: none; border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center; flex: none; }
+    .icon-btn:hover { background: var(--hover); color: var(--text); }
+    .panel-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 14px 16px 10px; }
+    .panel-title h2 { margin: 0; font-size: 15px; font-weight: 600; }
+    .panel-title span { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .panel-body { flex: 1; min-height: 0; overflow: auto; }
+    .tab-ui { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .ui-top { display: flex; gap: 8px; }
+    /* page navigation like Archicad: ◀ ▶ back link, page button with icon and list */
+    .pg-nav { flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; }
+    .pg-nav[hidden] { display: none; }
+    .pg-btn { flex: none; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--input); color: var(--text); cursor: pointer; }
+    .pg-btn:hover:not(:disabled) { background: var(--hover); }
+    .pg-btn:disabled { color: var(--muted); opacity: .45; cursor: default; }
+    .pg-menu { position: relative; flex: 1; min-width: 0; }
+    .pg-sel { width: 100%; height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--input); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; text-align: left; }
+    .pg-sel:hover { background: var(--hover); }
+    .pg-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+    .pg-ico[hidden] { display: none; }
+    .pg-chev { flex: none; display: grid; color: var(--muted); }
+    .pg-ico { flex: none; width: 18px; height: 18px; object-fit: contain; }
+    .pg-list { position: absolute; z-index: 50; left: 0; right: 0; top: calc(100% + 4px); max-height: 60vh; overflow: auto; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); box-shadow: 0 8px 24px rgba(15,20,30,.18); }
+    .pg-item { width: 100%; display: flex; align-items: center; gap: 6px; min-height: 28px; padding: 3px 8px; border: none; border-radius: 5px; background: transparent; color: var(--text); font-size: 13px; text-align: left; cursor: pointer; }
+    .pg-item:hover { background: var(--hover); }
+    .pg-item.on { background: var(--accentSoft); color: var(--accent); font-weight: 600; }
+    .ui-top .btn { border-radius: 6px; }
+    .meta-line { font-size: 12px; color: var(--faint); font-family: var(--mono); }
+    .meta-line.error { color: var(--warn); }
+    #dialog-host { position: relative; overflow: hidden; }
+    .empty { padding: 32px 12px; text-align: center; color: var(--muted); }
+
+    /* ---- shared controls of the panels */
+    .seg-ctl { display: flex; padding: 2px; gap: 2px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel2); }
+    .seg-ctl button { height: 24px; padding: 0 10px; border: none; border-radius: 5px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+    .seg-ctl button.on { background: var(--panel); color: var(--text); }
+    .bar { display: flex; align-items: center; gap: 8px; padding: 12px; border-bottom: 1px solid var(--line); }
+    .bar .grow { flex: 1; }
+    .bar .note { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+    /* ---- hints, history, info */
+    .hint { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    .hint:hover { background: var(--hover); }
+    .hint.link { cursor: pointer; }
+    .hint .dot { width: 8px; height: 8px; border-radius: 4px; margin-top: 5px; background: var(--warn); }
+    .hint.info .dot { background: var(--faint); }
+    .hint .text { font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .hint .meta { display: flex; gap: 8px; margin-top: 3px; font-size: 11px; color: var(--muted); }
+    .hint .sev { color: var(--warn); }
+    .hint.info .sev { color: var(--faint); }
+    .hist-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    .hist-row .time { font-size: 11px; color: var(--faint); padding-top: 2px; }
+    .hist-row .key { font-size: 11px; color: var(--muted); }
+    .hist-row .more { font-size: 11px; color: var(--faint); }
+    .hist-row .change { display: flex; gap: 6px; align-items: center; margin-top: 3px; font-size: 12px; flex-wrap: wrap; }
+    .hist-row .change s { color: var(--muted); }
+    .hist-row .change .arrow { color: var(--faint); }
+    .info { padding: 16px; display: flex; flex-direction: column; gap: 18px; }
+    .info-list { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px 12px; font-size: 13px; }
+    .info-list .k { color: var(--muted); }
+    .info-list .v { word-break: break-all; }
+    .files { display: flex; flex-direction: column; gap: 8px; }
+    .files h3 { margin: 0; font-size: 11px; font-weight: 500; color: var(--faint); text-transform: uppercase; letter-spacing: .04em; }
+    .files p { margin: 0; font-size: 12px; color: var(--muted); }
+    .files .file { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+    .files .file > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .files small { color: var(--faint); }
+
+    /* ---- viewport and its floating cards */
+    #viewport { flex: 1; min-width: 0; position: relative; background: var(--view); overflow: hidden; container: viewport / inline-size; }
+    #viewport canvas { display: block; width: 100%; height: 100%; }
+    #planport { position: absolute; inset: 0; background: #fff; } /* the paper stays white in both themes */
+    #view3d { position: absolute; inset: 0; }
+    /* stacked layout (VS Code, ?layout=stapel): dialog on top, 3D in the middle, floor plan below — each switchable */
+    .views .stack-only { display: none; }
+    body.stack .views .stack-only { display: inline-block; }
+    body.stack .main-row { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    body.stack .rail { grid-row: 1 / span 2; }
+    body.stack .panel { grid-column: 2; grid-row: 1; position: static; width: auto; max-height: 50vh; box-shadow: none; border-right: 0; border-bottom: 1px solid var(--line); }
+    body.stack #viewport { grid-column: 2; grid-row: 2; }
+    body.stack.panel-closed #viewport { grid-row: 1 / span 2; }
+    /* dialog only: a strip with the toolbar stays below, so the views can be switched on again */
+    body.stack.dialog-only .main-row { grid-template-rows: minmax(0, 1fr) 64px; }
+    body.stack.dialog-only .panel { max-height: none; }
+    body.stack.dialog-only #viewport { display: block; }
+    body.stack.dialog-only #viewport > :not(.toolbar) { display: none; }
+    body.stack.split #view3d { bottom: 50%; }
+    body.stack.split #planport { top: 50%; border-top: 1px solid var(--line); }
+    .plan-svg { width: 100%; height: 100%; display: block; cursor: grab; }
+    body.dialog-only #viewport { display: none; }
+    body.dialog-only .panel { flex: 1; width: auto; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--card-shadow); padding: 4px; }
+    .chips { position: absolute; left: 14px; top: 12px; z-index: 1; display: flex; gap: 6px; align-items: center; font-size: 12px; pointer-events: none; }
+    .chip { padding: 4px 8px; border-radius: 5px; white-space: nowrap; background: var(--panel); border: 1px solid var(--line); font-weight: 500; }
+    .chip.mono { color: var(--muted); font-weight: 400; }
+    .toolbar { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: 2px; }
+    .tb-btn { height: 32px; width: 34px; border: none; border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center; flex: none; }
+    .tb-btn:hover:not(:disabled), .tb-btn[aria-expanded="true"] { background: var(--hover); color: var(--text); }
+    .tb-btn:disabled { opacity: .4; cursor: default; }
+    .tb-btn.active { color: var(--accent); }
+    .tb-sep { width: 1px; height: 20px; background: var(--line); margin: 0 4px; flex: none; }
+    .views { display: flex; gap: 2px; }
+    .views button { height: 32px; padding: 0 13px; border: none; border-radius: 7px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+    .views button.on { background: var(--accent); color: #fff; }
+    .tb-primary { height: 32px; padding: 0 12px; margin-left: 4px; border: none; border-radius: 7px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .display { position: absolute; top: 12px; right: 14px; z-index: 3; display: flex; flex-direction: column; gap: 2px; }
+    .disp { height: 34px; padding: 0 10px; border: none; border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; white-space: nowrap; width: 100%; }
+    .disp.on { background: var(--accentSoft); color: var(--accent); }
+    .disp:hover:not(.on) { background: var(--hover); color: var(--text); }
+    .wallcard { position: absolute; left: 14px; bottom: 14px; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 12px; font-size: 12px; color: var(--muted); }
+    .wallcard select { height: 28px; padding: 0 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--input); color: var(--text); font-size: 12px; max-width: 220px; }
+    .zoom { position: absolute; right: 14px; bottom: 14px; z-index: 2; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); overflow: hidden; }
+    .zoom button { width: 32px; height: 30px; border: none; background: transparent; color: var(--text); font-size: 16px; cursor: pointer; }
+    .zoom button:hover { background: var(--hover); }
+    .zoom div { height: 1px; background: var(--line); }
+
+    /* ---- pop-ups of the tools (section, position, light, export, settings) */
+    .menu { position: relative; display: flex; }
+    .popover { position: absolute; z-index: 40; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); min-width: 250px; display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--card-shadow); font-size: 13px; }
+    .popover.left-of { top: 0; left: auto; right: calc(100% + 10px); transform: none; }
+    .popover.right-of { top: auto; bottom: 0; left: calc(100% + 10px); transform: none; }
+    .popover.end { left: auto; right: 0; transform: none; }
+    .popover > button { text-align: left; height: 30px; padding: 0 10px; border: none; border-radius: 6px; background: transparent; color: var(--text); font-size: 13px; cursor: pointer; }
+    .popover > button:hover { background: var(--hover); }
+    .popover h3 { margin: 4px 0 0; font-size: 11px; font-weight: 500; color: var(--faint); text-transform: uppercase; letter-spacing: .04em; }
+    .pop-row { display: flex; gap: 6px; }
+    .pop-row .btn { flex: 1; height: 30px; font-size: 12px; justify-content: center; }
+    .pop-hint { margin: 0; color: var(--muted); font-size: 12px; }
+    .pop-check { display: flex; align-items: center; gap: 8px; color: var(--text); cursor: pointer; white-space: nowrap; }
+    .pop-check input { accent-color: var(--accent); margin: 0; }
+    .pop-range { display: grid; grid-template-columns: 70px 1fr 40px; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+    .pop-range input { accent-color: var(--accent); width: 100%; }
+    .pop-range output { color: var(--text); text-align: right; font-family: var(--mono); font-size: 11px; }
+    .pop-conv { display: flex; flex-direction: column; gap: 6px; max-width: 300px; }
+    .pop-conv-path { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+    .pop-conv-btns { display: flex; gap: 6px; }
+    .pop-conv-btns .btn { height: 28px; font-size: 12px; }
+    .pop-num { display: grid; grid-template-columns: 1fr 84px auto; align-items: center; gap: 6px; color: var(--text); }
+    .pop-num input { width: 100%; height: 28px; padding: 0 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--input); color: var(--text); font: 12px var(--mono); text-align: right; }
+
+    /* ---- status bar */
+    .statusbar { display: flex; align-items: center; gap: 14px; padding: 0 12px; background: var(--panel); border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+    .statusbar .grow { flex: 1; }
+    #status { display: flex; gap: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    #status.error { color: var(--warn); }
+    #status .src-problem { color: var(--warn); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    #busy { color: var(--accent); }
+    /* desktop app: collections being read (main.ts watchSync) */
+    #sync-banner { position: fixed; z-index: 60; left: 50%; bottom: 40px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px); padding: 9px 16px 9px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--text); box-shadow: var(--card-shadow); font-size: 13px; }
+    /* desktop app: a folder dragged onto the window (main.ts initFolderDrop) */
+    .drop-folder { position: fixed; z-index: 200; inset: 12px; display: flex; align-items: center; justify-content: center; padding: 16px; border: 2px dashed var(--accent); border-radius: 14px; background: color-mix(in srgb, var(--accentSoft) 88%, transparent); color: var(--accent); font-size: 16px; font-weight: 600; text-align: center; pointer-events: none; }
+    #sync-banner .txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #sync-banner .spin { flex: none; width: 16px; height: 16px; border: 2px solid var(--accentSoft); border-top-color: var(--accent); border-radius: 50%; animation: sync-spin .8s linear infinite; }
+    @keyframes sync-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { #sync-banner .spin { animation-duration: 2.4s; } }
+    .link-btn { border: none; background: transparent; color: var(--muted); font-size: 12px; cursor: pointer; padding: 0; display: flex; align-items: center; gap: 6px; }
+    .link-btn.warn { color: var(--warn); }
+    .link-btn .dot { width: 7px; height: 7px; border-radius: 4px; background: currentColor; }
+
+    /* ---- keyboard shortcuts */
+    .overlay { position: fixed; inset: 0; z-index: 100; background: rgba(10,14,20,.38); display: grid; place-items: center; }
+    .dialog-card { width: 420px; max-width: calc(100vw - 32px); background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.25); padding: 20px; }
+    .dialog-card header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 15px; font-weight: 600; }
+    .dialog-card header button { border: none; background: transparent; color: var(--muted); font-size: 18px; cursor: pointer; }
+    .keys { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 9px 16px; font-size: 13px; }
+    .keys > span:nth-child(2n) { display: flex; gap: 4px; justify-content: flex-end; }
+    .kbd { padding: 1px 7px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; font-family: var(--mono); font-size: 12px; background: var(--panel2); white-space: nowrap; }
+
+    /* ---- plain variant (?ui=schlicht, selfGDL): the view with a small bar; the settings fold out on the
+       left (tabs Einstellungen | Parameter), hints in a drawer above the status bar */
+    .panel-tabs, .tb-text, .hint-drawer { display: none; }
+    .tb-text { height: 32px; padding: 0 12px; border: none; border-radius: 7px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+    .tb-text:hover { background: var(--hover); color: var(--text); }
+    .tb-text[aria-pressed="true"] { background: var(--accentSoft); color: var(--accent); }
+    body.ui-schlicht .rail, body.ui-schlicht .panel-head, body.ui-schlicht .panel-title, body.ui-schlicht .chips, body.ui-schlicht .display,
+    body.ui-schlicht .zoom, body.ui-schlicht .wallcard, body.ui-schlicht #undo, body.ui-schlicht #redo, body.ui-schlicht .tb-undo-sep,
+    body.ui-schlicht #section-btn, body.ui-schlicht #place-menu, body.ui-schlicht .toolbar .menu:has(#export-btn), body.ui-schlicht #panel-open,
+    body.ui-schlicht #panel-open-sep, body.ui-schlicht #status:not(.error), body.ui-schlicht #busy, body.ui-schlicht #keys-link { display: none !important; }
+    body.ui-schlicht .panel-tabs { display: flex; gap: 2px; padding: 8px 12px 0; border-bottom: 1px solid var(--line); }
+    body.ui-schlicht .panel-tabs button { height: 34px; padding: 0 12px; border: none; border-bottom: 2px solid transparent; margin-bottom: -1px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 500; cursor: pointer; }
+    body.ui-schlicht .panel-tabs button.on { color: var(--text); border-bottom-color: var(--accent); }
+    body.ui-schlicht .tb-text { display: block; }
+    body.ui-schlicht .toolbar { left: 12px; transform: none; }
+    body.ui-schlicht .hint-drawer:not([hidden]) { display: block; position: absolute; left: 0; right: 0; bottom: 28px; z-index: 30; max-height: 45%; overflow: auto; background: var(--panel); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(15,20,30,.10); }
+    body.ui-schlicht .hint-drawer .bar { position: sticky; top: 0; background: var(--panel); }
+    body.ui-schlicht .app { position: relative; }
+
+    /* ---- the floating cards follow the width of the view (beside a wide settings dialog, too):
+       chips give way first, then the labels of the display stack, then undo/redo and the export label */
+    @container viewport (max-width: 900px) { .chips { display: none; } }
+    @container viewport (max-width: 700px) {
+      .disp span { display: none; }
+      .disp { width: 36px; padding: 0; justify-content: center; }
+    }
+    @container viewport (max-width: 640px) {
+      #undo, #redo, .tb-undo-sep, .wallcard .label { display: none !important; }
+      .tb-primary span { display: none; }
+      .toolbar { left: 8px; transform: none; }
+      .display { top: 60px; right: 8px; }
+      .wallcard { left: 8px; bottom: 8px; padding-left: 4px; }
+      .zoom { right: 8px; bottom: 8px; }
+    }
+    @container viewport (max-width: 420px) {
+      .toolbar { right: 8px; overflow-x: auto; justify-content: center; }
+      #panel-open, #panel-open-sep { display: none !important; }
+      .views button { padding: 0 9px; }
+    }
+    /* ---- narrow window (phone, narrow VS Code pane): the panel lies over the view */
+    @media (max-width: 820px) {
+      body.ui-schlicht .panel { left: 0; width: min(var(--panel-w, 464px), 100vw); }
+      .panel { position: absolute; z-index: 20; top: 0; bottom: 0; left: 64px; width: min(var(--panel-w, 464px), calc(100vw - 64px)); box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+      .statusbar .wide { display: none !important; }
+    }
+    @media (max-width: 480px) {
+      .rail { width: 52px; }
+      .rail-item { width: 46px; font-size: 9.5px; }
+      .panel { left: 52px; width: calc(100vw - 52px); }
+    }
+    /* Archicad-like settings dialog: light panel, system font, pixel coordinates */
+    .gdl-dialog { position: relative; transform-origin: 0 0; background: #ececec; color: #1f1f1f; font: 11px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; border: 1px solid #bdbdbd; overflow: hidden; }
+    .gdl-dialog > * { position: absolute; box-sizing: border-box; }
+    .ui-out { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 16px; }
+    .ui-out.multi { white-space: pre-line; text-overflow: clip; line-height: 13px; } /* Archicad: 13 px between lines (measured) */
+    .ui-sep { background: #a8a8a8; }
+    .ui-sep.rect { background: transparent; border: 1px solid #a8a8a8; }
+    .ui-group { border: 1px solid #b5b5b5; border-radius: 4px; }
+    .ui-group > span { position: absolute; top: -8px; left: 8px; background: #ececec; padding: 0 4px; }
+    .ui-pict.missing { visibility: hidden; } /* Archicad draws nothing for a picture that is not in the library */
+    .ui-button { background: linear-gradient(#fdfdfd, #e3e3e3); border: 1px solid #a9a9a9; border-radius: 4px; color: #1f1f1f; font: inherit; padding: 0 4px; cursor: pointer; }
+    .ui-button.active { background: #3b82f6; border-color: #2563eb; color: #fff; }
+    .ui-button:disabled { opacity: .55; cursor: default; }
+    .ui-in { display: flex; align-items: center; gap: 3px; }
+    .ui-in input[type=text], .ui-in select { width: 100%; height: 100%; min-height: 16px; border: 1px solid #a9a9a9; border-radius: 3px; background: #fff; color: #111; font: inherit; padding: 0 3px; }
+    .ui-in input:disabled, .ui-in select:disabled { background: #e4e4e4; color: #7a7a7a; }
+    .ui-in.unknown { color: #b91c1c; }
+    .ui-cellpic { flex: none; background-repeat: no-repeat; }
+    .ui-picpopup { position: relative; display: flex; align-items: center; gap: 4px; width: 100%; height: 100%; overflow: hidden; padding: 1px; border: 1px solid #a9a9a9; border-radius: 3px; background: #fff; color: #111; font: inherit; cursor: pointer; }
+    .ui-picpopup .arrow { position: absolute; right: 2px; bottom: 0; font-weight: 700; color: #333; }
+    .ui-picpopup.m9 .arrow, .ui-picpopup.m2 .arrow { position: static; margin-left: auto; }
+    .ui-picpopup .label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ui-picpopup:not(:has(.label)) { gap: 0; padding: 0 1px; } /* narrow field: picture and arrow only, like Archicad */
+    .ui-catalogue { flex-wrap: wrap; align-content: flex-start; overflow-y: scroll; border: 1px solid #a9a9a9; background: #fff; }
+    .ui-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 2px; border: 1px solid transparent; background: none; color: #111; font: inherit; cursor: pointer; }
+    .ui-cell.on { border-color: #2563eb; background: #dbeafe; }
+    .ui-cell span { font-size: 10px; text-align: center; }
+    .ui-popover { position: fixed; z-index: 1000; display: flex; flex-wrap: wrap; max-width: 420px; max-height: 60vh; overflow: auto; padding: 4px; border: 1px solid #a9a9a9; border-radius: 4px; background: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.25); font: 11px system-ui, sans-serif; }
+    .ui-popover .ui-listrow { display: block; width: 100%; text-align: left; padding: 3px 8px; border: 0; background: none; color: #111; font: inherit; cursor: pointer; }
+    .ui-popover .ui-listrow.on, .ui-popover .ui-listrow:hover, .ui-popover .ui-cell:hover { background: #dbeafe; }
+    .ui-listbtn { flex: none; width: 14px; height: 100%; padding: 0; border: 1px solid #a9a9a9; border-radius: 3px; background: linear-gradient(#fdfdfd, #e3e3e3); color: #333; font: 700 11px system-ui; cursor: pointer; }
+    .ui-segments button .ui-cellpic { pointer-events: none; }
+    .ui-attr .swatch { flex: 0 0 14px; height: 14px; border: 1px solid #8a8a8a; border-radius: 2px; }
+    .ui-check { display: flex; gap: 4px; align-items: center; }
+    .ui-segments { display: flex; gap: 2px; }
+    .ui-segments button { flex: 1; border: 1px solid #a9a9a9; background: #fdfdfd; border-radius: 3px; font: inherit; color: #1f1f1f; cursor: pointer; }
+    .ui-segments button.on { background: #3b82f6; color: #fff; border-color: #2563eb; }
+    .ui-textstyle button { flex: none; padding: 0; }
+    .ui-textstyle .bold { font-weight: 700; } .ui-textstyle .italic { font-style: italic; } .ui-textstyle .underline { text-decoration: underline; }
+    .ui-radio { display: flex; gap: 4px; align-items: center; }
+    .ui-button.pict { display: flex; align-items: center; justify-content: center; padding: 0; overflow: hidden; }
+    .ui-button.pict.frameless:not(.active) { background: transparent; border-color: transparent; }
+    .ui-color { padding: 1px; border: 1px solid #a9a9a9; border-radius: 3px; background: #fff; cursor: pointer; }
+    .ui-color:disabled { opacity: .55; cursor: default; }
+    .ui-slider { margin: 0; accent-color: #3b82f6; }
+    .ui-list { overflow: auto; border: 1px solid #a9a9a9; background: #fff; color: #111; }
+    .ui-list-row { display: grid; grid-template-columns: 1fr 45%; align-items: center; gap: 4px; padding: 1px 4px; min-height: 20px; border-bottom: 1px solid #eee; }
+    .ui-list-row.head { background: #ececec; font-weight: 600; position: sticky; top: 0; }
+    .ui-list-row.child > span:first-child { padding-left: 14px; }
+    .ui-list-row.group { font-weight: 600; background: #f6f6f6; }
+    .ui-list-row img { vertical-align: middle; margin-right: 4px; max-height: 18px; }
+
+    /* attribute picker (Archicad-like) */
+    .pk-button { display: flex; align-items: center; gap: 4px; width: 100%; height: 100%; min-height: 18px; border: 1px solid #a9a9a9; border-radius: 4px; background: #fff; color: #111; font: inherit; padding: 1px 4px; cursor: pointer; text-align: left; }
+    .pk-button:disabled { background: #e4e4e4; color: #7a7a7a; cursor: default; }
+    .pk-prev { flex: 0 0 24px; height: 14px; border: 1px solid #777; box-sizing: border-box; }
+    .pk-prev.wide { flex-basis: 64px; border: 0; display: flex; align-items: center; }
+    .pk-prev.square { flex-basis: 22px; height: 22px; border: 1px solid #bbb; background: #fff; display: flex; align-items: center; justify-content: center; }
+    .pk-name { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .pk-arrow { color: #555; }
+    .pk-id { flex: 0 0 110px; color: #555; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .pk-popup { position: fixed; z-index: 50; width: 380px; max-height: 380px; display: flex; flex-direction: column; background: #fff; color: #111; border: 1px solid #9a9a9a; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.35); font: 12px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .pk-popup input[type=search] { margin: 6px; padding: 4px 6px; border: 1px solid #b5b5b5; border-radius: 4px; font: inherit; }
+    .pk-list { overflow-y: auto; border-top: 1px solid #ddd; }
+    .pk-row { display: flex; align-items: center; gap: 6px; padding: 3px 8px; cursor: pointer; }
+    .pk-row:hover { background: #eef3fd; }
+    .pk-row.on { background: #2563eb; color: #fff; }
+    .pk-row.on .pk-id { color: #dbeafe; }
+    /* ---- parameter area */
+    #tab-par { display: flex; flex-direction: column; }
+    .par-head { position: sticky; top: 0; z-index: 1; background: var(--panel); padding: 12px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--line); }
+    .par-search { position: relative; color: var(--faint); }
+    .par-search input { width: 100%; height: 34px; padding: 0 36px 0 32px; border: 1px solid var(--line); border-radius: 7px; background: var(--input); color: var(--text); font-size: 13px; outline: none; }
+    .par-search input:focus { border-color: var(--accent); }
+    .par-search input::-webkit-search-cancel-button { display: none; }
+    .par-search svg { position: absolute; left: 10px; top: 10px; }
+    .par-search .kbd-hint { position: absolute; right: 8px; top: 8px; height: 18px; padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; font: 11px/17px var(--mono); }
+    .par-filter { display: flex; align-items: center; gap: 8px; }
+    .par-filter .grow { flex: 1; }
+    .par-compare { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); cursor: pointer; white-space: nowrap; }
+    .par-compare input { accent-color: var(--accent); margin: 0; }
+    .par-cols, .par-row { display: grid; grid-template-columns: 132px minmax(0, 1fr) 138px; }
+    .par-cols { padding: 6px 12px; font-size: 11px; font-weight: 500; color: var(--faint); text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid var(--line); }
+    .par-row { align-items: start; padding: 7px 12px; border-bottom: 1px solid var(--line); }
+    .par-row.locked .par-val { opacity: .55; }
+    .par-name { display: flex; align-items: center; gap: 6px; min-width: 0; padding-top: 5px; }
+    .par-name .dot { width: 6px; height: 6px; border-radius: 3px; flex: none; background: transparent; }
+    .par-row.changed .par-name .dot { background: var(--accent); }
+    .par-name .mono { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .par-desc { min-width: 0; padding-top: 4px; padding-right: 8px; font-size: 13px; overflow-wrap: anywhere; }
+    .par-row.child .par-desc { padding-left: 10px; }
+    .par-desc .bold { font-weight: 600; }
+    .par-desc .type { font-size: 11px; color: var(--faint); }
+    .par-val { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .par-val select, .par-val input[type=text] { width: 100%; height: 28px; padding: 0 4px; border: 1px solid var(--line); border-radius: 5px; background: var(--input); color: var(--text); font-size: 12px; outline: none; }
+    .par-val input[type=text] { padding: 0 8px; text-align: right; font-family: var(--mono); }
+    .par-val input[type=text]:focus, .par-val select:focus { border-color: var(--accent); }
+    .par-val input[type=checkbox] { accent-color: var(--accent); margin: 7px 0 0; align-self: flex-end; }
+    .par-val .pk-button { height: 28px; border-radius: 5px; }
+    .par-array { font: 12px/28px var(--mono); color: var(--faint); text-align: right; }
+    .par-default { display: none; align-items: center; justify-content: space-between; gap: 4px; font-size: 11px; color: var(--muted); }
+    .par-default span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .par-default button { border: none; background: transparent; color: var(--accent); font-size: 11px; cursor: pointer; padding: 0; }
+    #tab-par.compare .par-row.changed { background: var(--panel2); }
+    #tab-par.compare .par-default { display: flex; }
+    .par-group { padding: 12px 12px 4px; font-size: 11px; font-weight: 500; color: var(--faint); text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid var(--line); }
+    #tab-hin, #tab-ver, #tab-info { min-height: 100%; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="main-row">
+      <nav class="rail" aria-label="Bereiche">
+        <img class="logo" src="/logo.svg" alt="GDL Web Viewer" title="GDL Web Viewer">
+        <button type="button" class="rail-item on" data-tab="ui" title="Oberfläche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Oberfläche</span></button>
+        <button type="button" class="rail-item" data-tab="par" title="Parameter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Parameter</span><span class="badge" id="badge-par" hidden></span></button>
+        <button type="button" class="rail-item" data-tab="hin" title="Hinweise" id="rail-hin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>Hinweise</span><span class="badge warn" id="badge-hin" hidden></span></button>
+        <button type="button" class="rail-item" data-tab="ver" title="Verlauf" id="rail-ver"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span>Verlauf</span></button>
+        <button type="button" class="rail-item" data-tab="info" title="Info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span>Info</span><span class="badge" id="badge-info" hidden></span></button>
+        <div class="grow"></div>
+        <button type="button" class="rail-tool" id="theme-btn" title="Hell/Dunkel (T)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+        <button type="button" class="rail-tool" id="keys-btn" title="Tastaturkürzel (?)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></button>
+        <a class="rail-tool" id="manual-btn" href="handbuch/GDL-Web-Viewer_Anwender_Handbuch_DE.pdf" target="_blank" rel="noopener" title="Anwenderhandbuch (PDF)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M12 7.5a1.6 1.6 0 1 1 1.6 1.6c-.9 0-1.6.6-1.6 1.4v.5M12 13.5h.01"/></svg></a>
+        <span class="menu">
+          <button type="button" class="rail-tool" id="settings-btn" title="Einstellungen" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
+          <div id="settings-panel" class="popover right-of" hidden>
+            <h3>Einstellungen</h3>
+            <label class="pop-check"><input id="edges" type="checkbox" checked> Kanten im 3D</label>
+            <label class="pop-range">Sprache <select id="lang-select" aria-label="Sprache / Language"><option value="de">Deutsch</option><option value="en">English</option></select></label>
+            <div class="pop-conv" id="conv-row" hidden>
+              <h3>LP_XMLConverter</h3>
+              <span class="pop-conv-path" id="conv-path"></span>
+              <span class="pop-conv-btns"><button type="button" class="btn" id="conv-choose">Wählen …</button><button type="button" class="btn" id="conv-reset" hidden>Archicad verwenden</button></span>
+            </div>
+          </div>
+        </span>
+      </nav>
+
+      <aside class="panel" id="panel">
+        <div class="panel-head">
+          <label class="obj-label" for="object">Objekt wählen</label>
+          <select id="object" aria-label="Objekt"></select>
+          <button type="button" class="btn" id="open-folder" hidden title="Eigene GDL-Objekte ansehen: Ordner im 02_source- oder HSF-Format wählen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Öffnen</button>
+          <input id="folder-input" type="file" webkitdirectory multiple hidden>
+          <button type="button" class="icon-btn" id="panel-close" title="Panel ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+        </div>
+        <div class="panel-title"><h2 id="panel-title">Oberfläche</h2><span id="panel-sub">Interface-Skript</span></div>
+        <nav class="panel-tabs" aria-label="Bereiche"><button type="button" class="on" data-tab="ui">Einstellungen</button><button type="button" data-tab="par">Parameter</button></nav>
+        <div class="panel-body">
+          <section id="tab-ui" class="tab-ui">
+            <div class="ui-top">
+              <div id="pagenav" class="pg-nav" aria-label="Seiten"></div>
+              <button type="button" class="btn" id="reset" title="Alle Parameter auf Vorgabewerte setzen">Vorgabewerte</button>
+            </div>
+            <div id="dialog-host"></div>
+            <div id="dialog-title" class="meta-line"></div>
+          </section>
+          <section id="tab-par" hidden></section>
+          <section id="tab-hin" hidden></section>
+          <section id="tab-ver" hidden></section>
+          <section id="tab-info" hidden></section>
+        </div>
+      </aside>
+
+      <div id="viewport">
+        <div id="view3d"></div>
+        <div id="planport" hidden></div>
+        <div class="chips"><span class="chip" id="chip-view">3D-Ansicht</span><span class="chip mono" id="chip-size" hidden></span></div>
+        <div class="toolbar card" role="toolbar" aria-label="Werkzeuge">
+          <button type="button" class="tb-btn" id="panel-open" title="Panel einblenden" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+          <div class="tb-sep" id="panel-open-sep" hidden></div>
+          <button type="button" class="tb-btn" id="undo" title="Rückgängig (Strg+Z)" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+          <button type="button" class="tb-btn" id="redo" title="Wiederholen (Strg+Umschalt+Z)" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+          <div class="tb-sep tb-undo-sep"></div>
+          <div class="views" role="group" aria-label="Ansicht">
+            <button type="button" data-view="ui" class="stack-only" title="Dialog ein/aus (0)">Dialog</button>
+            <button type="button" data-view="3d" class="on" title="3D (1)">3D</button>
+            <button type="button" data-view="2d" title="Grundriss (2)">Grundriss</button>
+          </div>
+          <button type="button" class="tb-text" id="settings-toggle" aria-pressed="false" title="Einstellungen ein- und ausblenden">Einstellungen</button>
+          <div class="tb-sep"></div>
+          <span class="menu">
+            <button type="button" class="tb-btn" id="section-btn" title="Schnitt" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M2 12h20" stroke-dasharray="2 2.5"/></svg></button>
+            <div id="section-panel" class="popover" hidden>
+              <h3>Schnitt</h3>
+              <label class="pop-check"><input id="sec-h-on" type="checkbox"> Waagerecht</label>
+              <label class="pop-range">Höhe <input id="sec-h" type="range" min="0" max="1" step="0.005" value="0.5"><output></output></label>
+              <label class="pop-check"><input id="sec-h-flip" type="checkbox"> oberen Teil zeigen</label>
+              <label class="pop-check"><input id="sec-v-on" type="checkbox"> Senkrecht</label>
+              <label class="pop-range">Lage <input id="sec-v" type="range" min="0" max="1" step="0.005" value="0.5"><output></output></label>
+              <label class="pop-range">Richtung <input id="sec-v-angle" type="range" min="0" max="180" step="1" value="0"><output></output></label>
+              <label class="pop-check"><input id="sec-v-flip" type="checkbox"> andere Seite zeigen</label>
+              <p class="pop-hint">Schnittebene im 3D am Pfeil ziehen</p>
+              <div class="pop-row"><button type="button" class="btn" id="sec-off">Schnitte aus</button></div>
+            </div>
+          </span>
+          <span class="menu" id="place-menu" hidden>
+            <button type="button" class="tb-btn" id="place-btn" title="Lage in der Wand" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/></svg></button>
+            <div id="place-panel" class="popover" hidden>
+              <h3>Lage in der Wand</h3>
+              <label class="pop-check"><input id="place-mirrored" type="checkbox"> Gespiegelt</label>
+              <label class="pop-check"><input id="place-rotated" type="checkbox"> Gedreht (andere Wandseite)</label>
+              <label class="pop-check"><input id="place-flipped" type="checkbox"> Anschlagseite umgeschlagen</label>
+              <label class="pop-num" title="Höhe der Öffnung über dem Boden; die Wand steht immer auf dem Boden">Brüstungshöhe <input id="place-elevation" type="number" min="0" max="10" step="0.01" value="0"> m</label>
+              <label class="pop-num" title="Abstand der Öffnung von der Wandfläche (Archicad: Anschlagtiefe der Öffnung); leer: Wert des Objekts (AC_wido_sill)">Anschlagtiefe <input id="place-sill" type="number" min="0" max="2" step="0.005"> m</label>
+            </div>
+          </span>
+          <button type="button" class="tb-btn" id="fit" title="Einpassen (F)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          <span class="menu">
+            <button type="button" class="tb-primary" id="export-btn" aria-expanded="false" title="Export"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg><span>Export</span></button>
+            <div id="export-panel" class="popover end" hidden>
+              <h3>3D</h3>
+              <button type="button" data-export="3d-png">Bild (PNG)</button>
+              <button type="button" data-export="3d-pdf">PDF</button>
+              <button type="button" data-export="model-glb">glTF (.glb)</button>
+              <button type="button" data-export="model-gltf">glTF (.gltf, Text)</button>
+              <button type="button" data-export="model-obj">OBJ</button>
+              <button type="button" data-export="model-stl">STL</button>
+              <button type="button" data-export="model-ply">PLY</button>
+              <button type="button" data-export="model-usdz">USDZ (AR)</button>
+              <h3>Grundriss</h3>
+              <button type="button" data-export="plan-png">Bild (PNG)</button>
+              <button type="button" data-export="plan-pdf">PDF (maßstäblich)</button>
+              <h3>Konfiguration</h3>
+              <button type="button" data-export="link">Link kopieren</button>
+            </div>
+          </span>
+        </div>
+        <div class="display card" aria-label="Anzeige">
+          <button type="button" class="disp on" id="wall-toggle" title="Wand (W)" aria-pressed="true" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M3 14h18M9 5v5M15 10v4M9 14v5"/></svg><span>Wand</span></button>
+          <button type="button" class="disp" id="hotspots" title="Hotspots (H) – im Grundriss und im 3D ziehen, um Parameter zu ändern" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v4H4zM16 4h4v4h-4zM4 16h4v4H4zM16 16h4v4h-4z"/></svg><span>Hotspots</span></button>
+          <button type="button" class="disp" id="dims" title="Bemaßung (M)" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span>Bemaßung</span></button>
+          <span class="menu">
+            <button type="button" class="disp" id="lighting-btn" title="Licht (L: Schatten)" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Licht</span></button>
+            <div id="lighting-panel" class="popover left-of" hidden>
+              <h3>Licht</h3>
+              <div class="pop-row">
+                <button type="button" class="btn" data-preset="archicad">Archicad (weich)</button>
+                <button type="button" class="btn" data-preset="sun">Sonne mit Schatten</button>
+              </div>
+              <label class="pop-check"><input id="lt-shadows" type="checkbox"> Schatten</label>
+              <label class="pop-check"><input id="lt-reflections" type="checkbox"> Spiegelungen (Glas, Wasser, Metall, Lack)</label>
+              <label class="pop-range">Richtung <input id="lt-azimuth" type="range" min="0" max="360" step="1"><output></output></label>
+              <label class="pop-range">Höhe <input id="lt-elevation" type="range" min="5" max="90" step="1"><output></output></label>
+              <label class="pop-range">Sonne <input id="lt-sun" type="range" min="0" max="5" step="0.1"><output></output></label>
+              <label class="pop-range">Umgebung <input id="lt-ambient" type="range" min="0" max="5" step="0.1"><output></output></label>
+            </div>
+          </span>
+        </div>
+        <div class="wallcard card" id="wall-card" hidden><span class="label">Wandaufbau</span><select id="wall-preset" aria-label="Wandaufbau"></select></div>
+        <div class="zoom"><button type="button" id="zoom-in" title="Vergrößern">+</button><div></div><button type="button" id="zoom-out" title="Verkleinern">−</button></div>
+      </div>
+    </div>
+
+    <div class="hint-drawer" id="hint-drawer" hidden></div>
+    <footer class="statusbar">
+      <span id="status">Lade …</span>
+      <span id="busy" hidden>rechnet …</span>
+      <div id="sync-banner" role="status" aria-live="polite" hidden><span class="spin" aria-hidden="true"></span><span class="txt"></span></div>
+      <span class="grow"></span>
+      <button type="button" class="link-btn warn" id="hint-link" hidden><span class="dot"></span><span></span></button>
+      <button type="button" class="link-btn wide" id="keys-link">Tastaturkürzel ?</button>
+      <span class="wide" id="version" hidden></span>
+    </footer>
+  </div>
+
+  <div class="overlay" id="keys-dialog" hidden>
+    <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="keys-title">
+      <header><span id="keys-title">Tastaturkürzel</span><button type="button" id="keys-close" title="Schließen">×</button></header>
+      <div class="keys">
+        <span>3D · Grundriss</span><span><span class="kbd">1 – 2</span></span>
+        <span>Einpassen</span><span><span class="kbd">F</span></span>
+        <span>Wand ein/aus</span><span><span class="kbd">W</span></span>
+        <span>Hotspots ein/aus</span><span><span class="kbd">H</span></span>
+        <span>Bemaßung ein/aus</span><span><span class="kbd">M</span></span>
+        <span>Schatten ein/aus</span><span><span class="kbd">L</span></span>
+        <span>Parameter suchen</span><span><span class="kbd">/</span></span>
+        <span>Rückgängig</span><span><span class="kbd">Strg Z</span></span>
+        <span>Wiederholen</span><span><span class="kbd">Strg ⇧ Z</span></span>
+        <span>Hell / Dunkel</span><span><span class="kbd">T</span></span>
+        <span>Schließen</span><span><span class="kbd">Esc</span></span>
+      </div>
+      <p class="keys-foot">Alles Weitere im <a href="handbuch/GDL-Web-Viewer_Anwender_Handbuch_DE.pdf" target="_blank" rel="noopener">Anwenderhandbuch (PDF)</a> · <a href="handbuch/GDL-Web-Viewer_User_Manual_EN.pdf" target="_blank" rel="noopener" lang="en">User manual (EN)</a></p>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

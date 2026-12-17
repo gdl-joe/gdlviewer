@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<AttributeFile Mv="1" Sv="2">
+	<RegisteredAttributes>
+		<Attributes Type="Oberflächen">
+			<Material Idx="14" Name="Holz Kiefer">
+				<Name>Holz Kiefer</Name>
+				<ImageAttributes>
+					<SurfaceColor><Red>56026</Red><Green>51914</Green><Blue>44461</Blue></SurfaceColor>
+					<AmbientReflection>70</AmbientReflection><DiffuseReflection>70</DiffuseReflection>
+					<SpecularReflection>0</SpecularReflection><Transparency>0</Transparency><Shine>0</Shine>
+				</ImageAttributes>
+				<Name>Holz - Kiefer</Name><XSize>1.2</XSize><YSize>0.6</YSize><RotationAngle>0</RotationAngle>
+			</Material>
+			<Material Idx="30" Name="Glas">
+				<Name>Glas</Name>
+				<ImageAttributes>
+					<SurfaceColor><Red>0</Red><Green>32768</Green><Blue>65535</Blue></SurfaceColor>
+					<Transparency>80</Transparency>
+				</ImageAttributes>
+			</Material>
+		</Attributes>
+		<Attributes Type="Baustoffe">
+			<BuildingMaterial Idx="41" Name="Bauholz">
+				<ID>Holz</ID><CutFill>89</CutFill><CutFillPen>10</CutFillPen><CutFillBackgroundPen>91</CutFillBackgroundPen>
+				<CutMaterial>14</CutMaterial><ConnPriority>100</ConnPriority>
+			</BuildingMaterial>
+		</Attributes>
+		<Attributes Type="Stifte">
+			<PenTable Idx="1" Name="Test S/W">
+				<Pens>
+					<Pen><Index>1</Index><Width>0.13</Width><RGBColor><Red>0</Red><Green>0</Green><Blue>0</Blue></RGBColor></Pen>
+					<Pen><Index>2</Index><Width>0.25</Width><RGBColor><Red>65535</Red><Green>0</Green><Blue>0</Blue></RGBColor></Pen>
+				</Pens>
+			</PenTable>
+		</Attributes>
+		<Attributes Type="Schraffuren"><Fill Idx="89" Name="Holz"><FillType>VectorFill</FillType><Pattern>80403C02C1300E01</Pattern></Fill></Attributes>
+		<Attributes Type="Linien"><LineType Idx="1" Name="Durchgehend"/><LineType Idx="22" Name="Strichzweipunktlinie"><LinePeriod>6</LinePeriod><LineHeight>0</LineHeight><LineType>DashedLine</LineType><LineItemsData Mv="1" Sv="0"><LineItem><ItemType>CenterLineItemType</ItemType><CenterLineBegin>0</CenterLineBegin><CenterLineLength>4</CenterLineLength><CenterLineBegin>4.5</CenterLineBegin><CenterLineLength>0.25</CenterLineLength><CenterLineBegin>5.25</CenterLineBegin><CenterLineLength>0.25</CenterLineLength></LineItem></LineItemsData></LineType></Attributes>
+		<Attributes Type="Profile"><Profile Idx="12" Name="Holz Handlauf"><ProfileVectorImage><VectorImageData><Objects><hatchObjectsTable><hatchObjectsEntry><ExtendedPen><PenAtttributeIndex>10</PenAtttributeIndex></ExtendedPen><FillIdx>71</FillIdx><BuildMatIdx>119</BuildMatIdx><ExtendedPen><PenAtttributeIndex>2</PenAtttributeIndex></ExtendedPen><ContourVisible>true</ContourVisible><ContourLineType>1</ContourLineType><Coords><Vertex><X>0</X><Y>0</Y></Vertex><Vertex><X>-0.0147972383558721</X><Y>0.0256218299000625</Y></Vertex><Vertex><X>-0.0169012692431965</X><Y>0.0190436404189791</Y></Vertex><Vertex><X>-0.0164190941115009</X><Y>0.01592000147407</Y></Vertex><Vertex><X>-0.0152710476714652</X><Y>0.0129706797428604</Y></Vertex><Vertex><X>-0.0125</X><Y>8.67361737988404e-19</Y></Vertex><Vertex><X>-0.00900000000000001</X><Y>8.67361737988404e-19</Y></Vertex><Vertex><X>-0.00900000000000001</X><Y>0.00500000000000001</Y></Vertex><Vertex><X>0.00900000000000001</X><Y>0.00500000000000001</Y></Vertex><Vertex><X>0.00900000000000001</X><Y>8.67361737988404e-19</Y></Vertex><Vertex><X>0.0125</X><Y>8.67361737988404e-19</Y></Vertex><Vertex><X>0.0152710476714652</X><Y>0.0129706797428604</Y></Vertex><Vertex><X>0.0164190941115009</X><Y>0.01592000147407</Y></Vertex><Vertex><X>0.0169012692431965</X><Y>0.0190436404189791</Y></Vertex><Vertex><X>0.0147972383558721</X><Y>0.0256218299000625</Y></Vertex><Vertex><X>0.00913211476410314</X><Y>0.0290544458877565</Y></Vertex><Vertex><X>0</X><Y>0.03</Y></Vertex><Vertex><X>-0.00913211476410314</X><Y>0.0290544458877565</Y></Vertex><Vertex><X>-0.0147972383558721</X><Y>0.0256218299000625</Y></Vertex></Coords><Arcs><Arc><begIndex>1</begIndex><endIndex>2</endIndex><arcAngle>0.66507966505283</arcAngle></Arc><Arc><begIndex>2</begIndex><endIndex>3</endIndex><arcAngle>0.297796961376406</arcAngle></Arc><Arc><begIndex>3</begIndex><endIndex>4</endIndex><arcAngle>0.111268255715085</arcAngle></Arc><Arc><begIndex>4</begIndex><endIndex>5</endIndex><arcAngle>-0.407054070629681</arcAngle></Arc><Arc><begIndex>10</begIndex><endIndex>11</endIndex><arcAngle>-0.407054070629682</arcAngle></Arc><Arc><begIndex>11</begIndex><endIndex>12</endIndex><arcAngle>0.111268255715083</arcAngle></Arc><Arc><begIndex>12</begIndex><endIndex>13</endIndex><arcAngle>0.297796961376401</arcAngle></Arc><Arc><begIndex>13</begIndex><endIndex>14</endIndex><arcAngle>0.66507966505283</arcAngle></Arc><Arc><begIndex>14</begIndex><endIndex>15</endIndex><arcAngle>0.63489969723287</arcAngle></Arc><Arc><begIndex>15</begIndex><endIndex>16</endIndex><arcAngle>0.268805818047393</arcAngle></Arc><Arc><begIndex>16</begIndex><endIndex>17</endIndex><arcAngle>0.268805818047393</arcAngle></Arc><Arc><begIndex>17</begIndex><endIndex>18</endIndex><arcAngle>0.634899697232868</arcAngle></Arc></Arcs><Ends><EndIndex>0</EndIndex><EndIndex>18</EndIndex></Ends><SurfaceIndex>0</SurfaceIndex></hatchObjectsEntry><hatchObjectsEntry><ExtendedPen><PenAtttributeIndex>10</PenAtttributeIndex></ExtendedPen><FillIdx>77</FillIdx><BuildMatIdx>83</BuildMatIdx><ExtendedPen><PenAtttributeIndex>2</PenAtttributeIndex></ExtendedPen><ContourVisible>true</ContourVisible><ContourLineType>1</ContourLineType><Coords><Vertex><X>0</X><Y>0</Y></Vertex><Vertex><X>-0.00900000000000001</X><Y>0.00500000000000001</Y></Vertex><Vertex><X>-0.00900000000000001</X><Y>8.67361737988404e-19</Y></Vertex><Vertex><X>0.00900000000000001</X><Y>8.67361737988404e-19</Y></Vertex><Vertex><X>0.00900000000000001</X><Y>0.00500000000000001</Y></Vertex><Vertex><X>-0.00900000000000001</X><Y>0.00500000000000001</Y></Vertex></Coords><Ends><EndIndex>0</EndIndex><EndIndex>5</EndIndex></Ends><SurfaceIndex>0</SurfaceIndex></hatchObjectsEntry></hatchObjectsTable></Objects></VectorImageData></ProfileVectorImage></Profile><Profile Idx="13" Name="Test Halbrund"><ProfileVectorImage><VectorImageData><Objects><hatchObjectsTable><hatchObjectsEntry><ExtendedPen><PenAtttributeIndex>10</PenAtttributeIndex></ExtendedPen><FillIdx>89</FillIdx><BuildMatIdx>41</BuildMatIdx><ExtendedPen><PenAtttributeIndex>2</PenAtttributeIndex></ExtendedPen><ContourVisible>true</ContourVisible><ContourLineType>1</ContourLineType><Coords><Vertex><X>0</X><Y>0</Y></Vertex><Vertex><X>-0.05</X><Y>0</Y></Vertex><Vertex><X>0.05</X><Y>0</Y></Vertex><Vertex><X>0.05</X><Y>0.05</Y></Vertex><Vertex><X>-0.05</X><Y>0.05</Y></Vertex><Vertex><X>-0.05</X><Y>0</Y></Vertex></Coords><Arcs><Arc><begIndex>3</begIndex><endIndex>4</endIndex><arcAngle>3.14159265358979</arcAngle></Arc></Arcs><Ends><EndIndex>0</EndIndex><EndIndex>5</EndIndex></Ends><SurfaceIndex>0</SurfaceIndex></hatchObjectsEntry><hatchObjectsEntry><ExtendedPen><PenAtttributeIndex>10</PenAtttributeIndex></ExtendedPen><FillIdx>89</FillIdx><BuildMatIdx>41</BuildMatIdx><ExtendedPen><PenAtttributeIndex>3</PenAtttributeIndex></ExtendedPen><ContourVisible>true</ContourVisible><ContourLineType>1</ContourLineType><Coords><Vertex><X>0</X><Y>0</Y></Vertex><Vertex><X>0.1</X><Y>0</Y></Vertex><Vertex><X>0.2</X><Y>0</Y></Vertex><Vertex><X>0.2</X><Y>0.1</Y></Vertex><Vertex><X>0.1</X><Y>0.1</Y></Vertex><Vertex><X>0.1</X><Y>0</Y></Vertex><Vertex><X>0.13</X><Y>0.03</Y></Vertex><Vertex><X>0.13</X><Y>0.07</Y></Vertex><Vertex><X>0.17</X><Y>0.07</Y></Vertex><Vertex><X>0.17</X><Y>0.03</Y></Vertex><Vertex><X>0.13</X><Y>0.03</Y></Vertex></Coords><Arcs></Arcs><Ends><EndIndex>0</EndIndex><EndIndex>5</EndIndex><EndIndex>10</EndIndex></Ends><SurfaceIndex>14</SurfaceIndex></hatchObjectsEntry></hatchObjectsTable></Objects></VectorImageData></ProfileVectorImage></Profile></Attributes>
+	</RegisteredAttributes>
+</AttributeFile>

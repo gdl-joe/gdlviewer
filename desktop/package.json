@@ -1,0 +1,94 @@
+{
+  "name": "gdl-viewer",
+  "productName": "GDL Viewer",
+  "version": "0.5.8",
+  "description": "GDL Viewer: GDL-Objekte aus einem Hauptordner ansehen und bedienen – ohne Archicad, ohne Herd/MAMP",
+  "author": "Joachim Sühlo",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "./build.sh mac --signiert",
+    "dist:mac-unsigniert": "./build.sh mac",
+    "dist:win": "./build.sh win"
+  },
+  "devDependencies": {
+    "electron": "44.5.1",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "de.suehlo.gdl-viewer",
+    "productName": "GDL Viewer",
+    "directories": {
+      "output": "release",
+      "buildResources": "build-resources"
+    },
+    "files": [
+      "main.js",
+      "package.json",
+      "preload.js"
+    ],
+    "extraResources": [
+      {
+        "from": "app-server",
+        "to": "app-server"
+      },
+      {
+        "from": "php-dist/${os}-${arch}",
+        "to": "php"
+      },
+      {
+        "from": "../LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "../NOTICE.md",
+        "to": "NOTICE.md"
+      },
+      {
+        "from": "../GRAPHISOFT-PUBLIC-PERMISSIONS.pdf",
+        "to": "GRAPHISOFT-PUBLIC-PERMISSIONS.pdf"
+      },
+      {
+        "from": "../deploy-config/licenses/LICENSE-PHP.txt",
+        "to": "php/LICENSE-PHP.txt"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.graphics-design",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "GDL-Viewer-${version}-mac-${arch}.${ext}",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build-resources/entitlements.mac.plist",
+      "entitlementsInherit": "build-resources/entitlements.mac.inherit.plist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "GDL-Viewer-${version}-win-${arch}-setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "license": "../LICENSE"
+    },
+    "copyright": "© 2026 Joachim Sühlo · AGPL-3.0"
+  }
+}

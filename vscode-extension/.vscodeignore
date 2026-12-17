@@ -1,0 +1,13 @@
+.vscode/**
+src/**
+test/**
+node_modules/**
+**/*.ts
+**/*.map
+tsconfig.json
+vitest.config.ts
+.gitignore
+**/.DS_Store
+release/**
+build-standalone.sh
+*.vsix

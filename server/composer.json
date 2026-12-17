@@ -1,0 +1,33 @@
+{
+    "name": "suehlo/gdl-web",
+    "description": "Server-side GDL interpreter and API for GDL Viewer",
+    "type": "project",
+    "license": "AGPL-3.0-only",
+    "require": {
+        "php": ">=8.3",
+        "ext-json": "*",
+        "ext-simplexml": "*",
+        "ext-mbstring": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "GdlWeb\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "GdlWeb\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit --colors=always",
+        "serve": "php -S localhost:8080 -t public",
+        "regression": "php -d memory_limit=2G bin/regression.php"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

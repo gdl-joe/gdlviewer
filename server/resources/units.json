@@ -1,0 +1,18 @@
+{
+  "_hinweis": "Antworten der Einheiten-REQUESTs (Format für STR). In Archicad kommen sie aus Optionen > Projekteinstellungen > Einheiten/Bemaßung. Werte in Archicad bestätigt (2026-10-07); CALC_LENGTH_UNIT %.3m laut Archicad-Ausgabe „gef.OK: 0,110“.",
+  "LINEAR_DIMENSION": "%.2m",
+  "ANGULAR_DIMENSION": "%.2dd",
+  "ANGULAR_LENGTH_DIMENSION": "%.2m",
+  "RADIAL_DIMENSION": "%.2m",
+  "LEVEL_DIMENSION": "%.2m",
+  "ELEVATION_DIMENSION": "%.2m",
+  "WINDOW_DOOR_DIMENSION": "%.2m",
+  "SILL_HEIGHT_DIMENSION": "%.2m",
+  "AREA_DIMENSION": "%.2sqm",
+  "CALC_LENGTH_UNIT": "%.3m",
+  "CALC_AREA_UNIT": "%.2sqm",
+  "CALC_VOLUME_UNIT": "%.2cum",
+  "CALC_ANGLE_UNIT": "%.2dd",
+  "WORKING_LENGTH_UNIT": "%.3m",
+  "WORKING_ANGLE_UNIT": "%.2dd"
+}

@@ -1,0 +1,42 @@
+{
+  "_hinweis": "Projektumgebung für REQUEST(\"HOME_STORY\" / \"STORY\" / \"STORY_INFO\" / \"REFERENCE_LEVEL_DATA\"). Geschosshöhe 2,70 m (Vorgabe, 2026-10-07). Namen der Referenzhöhen nicht gemessen. Zone: Kategorie für REQUEST(\"ZONE_CATEGORY\") — gedachter Raum, nicht gemessen.",
+  "homeStory": 0,
+  "stories": [
+    {
+      "index": -1,
+      "name": "UG",
+      "elevation": -2.7,
+      "height": 2.7
+    },
+    {
+      "index": 0,
+      "name": "EG",
+      "elevation": 0.0,
+      "height": 2.7
+    },
+    {
+      "index": 1,
+      "name": "OG",
+      "elevation": 2.7,
+      "height": 2.7
+    }
+  ],
+  "referenceLevels": [
+    {
+      "name": "Projektnullpunkt",
+      "height": 0.0
+    },
+    {
+      "name": "Referenzhöhe 1",
+      "height": 0.0
+    },
+    {
+      "name": "Referenzhöhe 2",
+      "height": 0.0
+    }
+  ],
+  "zone": {
+    "categoryName": "Raum",
+    "categoryCode": ""
+  }
+}

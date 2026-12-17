@@ -1,0 +1,97 @@
+{
+  "name": "gdl-web-viewer",
+  "displayName": "GDL Viewer",
+  "description": "%description%",
+  "version": "0.5.8",
+  "publisher": "gdl-joe",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Linters"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gdlWebViewer.open",
+        "title": "%command.open%",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "gdlWebViewer.stopServer",
+        "title": "%command.stopServer%"
+      },
+      {
+        "command": "gdlWebViewer.licenses",
+        "title": "%command.licenses%"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "gdlWebViewer.open",
+          "when": "resourceExtname == .gdl",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "GDL Viewer",
+      "properties": {
+        "gdlWebViewer.serverScript": {
+          "type": "string",
+          "default": "",
+          "description": "%config.serverScript%",
+          "scope": "machine"
+        },
+        "gdlWebViewer.sourceRoot": {
+          "type": [
+            "string",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "%config.sourceRoot%",
+          "scope": "machine"
+        },
+        "gdlWebViewer.port": {
+          "type": "number",
+          "default": 8090,
+          "description": "%config.port%",
+          "scope": "machine"
+        },
+        "gdlWebViewer.followEditor": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.followEditor%"
+        },
+        "gdlWebViewer.autoOpen": {
+          "type": "boolean",
+          "default": false,
+          "description": "%config.autoOpen%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p ./",
+    "test": "vitest run",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.2",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  },
+  "license": "AGPL-3.0-only"
+}

@@ -1,0 +1,42 @@
+! Wall piece of the viewer around a door or window (ModelService::openingWall).
+! Runs in the wall's system — the opening's own system when it is neither mirrored nor rotated:
+! x along the wall, y up, z into the wall, skin 1 outside; the outer face lies at z = -WIDO_SILL
+! (Graphisoft macro WallholeCut: "addz -WIDO_SILL"). Skins and building
+! materials come from the context (WALL_SKINS_PARAMS, WALL_SKINS_BMAT_NAMES).
+! The wall stands on the floor: GLOB_ELEVATION (sill height chosen in the viewer) below the origin.
+! Position (reference run 6, Archicad 27): the wall stays, the opening turns. Its reveal face lies
+! WIDO_SILL from the opening's origin; with the reveal side flipped (WIDO_REVEAL_SIDE) or the opening
+! rotated (SYMB_ROTANGLE 180) — not both — on the other side of the wall, WALL_THICKNESS - WIDO_SILL away.
+
+_side = 0.6                         ! wall beside the opening
+_above = 0.5                        ! wall above the opening
+_below = GLOB_ELEVATION             ! down to the floor
+! opening on the floor: the wall starts 1 mm above it — holes that start at the floor (y = 0) then
+! reach below it; on the same plane the browser's boolean cut leaves a skin (door frame, 2026-10-07)
+IF _below < 0.001 THEN _below = -0.001
+_x0 = -A / 2 - _side
+_w = A + 2 * _side
+_y0 = -_below
+_h = B + _below + _above
+
+_face = WIDO_SILL
+IF WIDO_REVEAL_SIDE EXOR ABS(SYMB_ROTANGLE - 180) < 0.001 THEN _face = WALL_THICKNESS - WIDO_SILL
+ADDZ -_face
+IF WALL_SKINS_NUMBER > 0 THEN
+	_z = 0
+	FOR _i = 1 TO WALL_SKINS_NUMBER
+		_t = WALL_SKINS_PARAMS[_i][2]
+		IF _t > 0 THEN
+			BUILDING_MATERIAL WALL_SKINS_BMAT_NAMES[_i][1]
+			ADD _x0, _y0, _z
+			BLOCK _w, _h, _t
+			DEL 1
+		ENDIF
+		_z = _z + _t
+	NEXT _i
+ELSE
+	ADD _x0, _y0, 0
+	BLOCK _w, _h, WALL_THICKNESS
+	DEL 1
+ENDIF
+DEL 1

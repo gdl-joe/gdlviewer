@@ -1,0 +1,33 @@
+{
+  "name": "gdl-web-client",
+  "private": true,
+  "version": "0.5.8",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "prebuild": "node scripts/copy-manuals.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test:ui": "node tests/ui-test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "jspdf": "^4.2.1",
+    "polygon-clipping": "^0.15.7",
+    "svg2pdf.js": "^2.8.1",
+    "three": "^0.186.1",
+    "three-bvh-csg": "^0.0.18",
+    "three-mesh-bvh": "^0.9.15"
+  },
+  "devDependencies": {
+    "@types/three": "^0.186.0",
+    "puppeteer-core": "^24.43.1",
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0"
+  },
+  "overrides": {
+    "basic-ftp": "^6.2.1"
+  },
+  "license": "AGPL-3.0-only"
+}

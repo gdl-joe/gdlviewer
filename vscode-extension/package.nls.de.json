@@ -1,0 +1,11 @@
+{
+  "description": "Live-Vorschau des GDL-Objekts neben dem Editor (3D, Grundriss, Dialog); Interpreter-Fehler und unbekannte Befehle in der Skriptzeile, PRINT im Ausgabefenster.",
+  "command.open": "GDL Viewer: Vorschau öffnen",
+  "command.stopServer": "GDL Viewer: Vorschau-Server beenden",
+  "command.licenses": "GDL Viewer: Lizenzen und Graphisoft-Erlaubnis",
+  "config.serverScript": "Leer: der mitgelieferte Vorschau-Server (eigenes PHP, kein Herd nötig). Sonst ein eigenes Startskript, z. B. server/bin/dev-viewer.sh aus dem Quelltext (für die Entwicklung des Viewers). Nur in den Benutzereinstellungen wirksam (ein Arbeitsbereich darf kein Startskript vorgeben).",
+  "config.sourceRoot": "Freigegebene Ordner mit den GDL-Projekten (`*.project/02_source`), einer oder eine Liste, z. B. `[\"~/GDL\", \"~/GDL-HSF\"]`. Der Server zeigt nur Objekte darunter. Liegt ein Objekt außerhalb, bietet die Erweiterung an, seinen Ordner mit einem Klick freizugeben. Nur in den Benutzereinstellungen wirksam.",
+  "config.port": "Port des Vorschau-Servers (127.0.0.1).",
+  "config.followEditor": "Vorschau wechselt mit dem aktiven Editor zum Objekt der Datei. Makros desselben Projekts lassen das angezeigte Objekt stehen.",
+  "config.autoOpen": "Vorschau automatisch öffnen, sobald ein Skript aus 02_source aktiv wird."
+}

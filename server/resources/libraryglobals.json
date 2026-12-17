@@ -1,0 +1,14 @@
+{
+  "_comment": "LIBRARYGLOBAL answers for library global objects that are not part of an imported library (Graphisoft). Doors/windows: detail level 'full' = lod 50 (confirmed in Archicad, 2026-10-06). Codes from LibDev 28 LibraryGlobals: 3D 2 = Full, 3 = Simplified, 7 = Schematic; 2D/SE values as used by Zargentueren_Hauptmakro (2D 21 -> lod 50, SE 31 -> lod 50).",
+  "LG_DWSymbSettings": {
+    "iDoorMVODetlevel2D": 21,
+    "iDoorMVODetlevel3D": 2,
+    "iDoorMVODetlevelSE": 31,
+    "iWindowMVODetlevel2D": 21,
+    "iWindowMVODetlevel3D": 2,
+    "iWindowMVODetlevelSE": 31,
+    "iSkylightMVODetlevel2D": 21,
+    "iSkylightMVODetlevel3D": 2,
+    "iSkylightMVODetlevelSE": 31
+  }
+}

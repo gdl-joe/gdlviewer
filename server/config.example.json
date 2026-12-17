@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {
+      "path": "~/GDL/Meine-Bibliothek.project",
+      "title": "Meine Bibliothek"
+    },
+    {
+      "path": "~/GDL/HSF-Export",
+      "id": "hsf-export",
+      "title": "HSF-Export"
+    },
+    {
+      "path": "~/GDL/Projekte"
+    }
+  ],
+  "autoSync": 2,
+  "converter": "",
+  "upload": false,
+  "embed": [
+    "https://example.com",
+    "https://*.example.com"
+  ],
+  "package": "viewer",
+  "library": "~/GDL/Sammlungen",
+  "admin": { "local": true }
+}

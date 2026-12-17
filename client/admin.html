@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="./logo.svg">
+  <title>GDL Web Viewer – Verwaltung</title>
+  <style>
+    /* tokens of the viewer (index.html, design "Fokus"), fonts IBM Plex (src/fonts.ts) */
+    :root {
+      --bg: #f3f4f6; --panel: #ffffff; --panel2: #f5f6f8; --line: #e1e4e9; --text: #161a1f; --muted: #5d6876; --faint: #8b95a2;
+      --accent: #2463eb; --accentSoft: #e6eeff; --hover: #eef1f5; --input: #ffffff; --warn: #c2690a; --ok: #1f8a4c; --err: #c4302b;
+      --card-shadow: 0 4px 14px rgba(15,20,30,.08);
+      --sans: 'IBM Plex Sans', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0e1115; --panel: #161a20; --panel2: #1c2129; --line: #2a313b; --text: #e6eaef; --muted: #9ba6b4; --faint: #6e7988;
+      --accent: #6593ff; --accentSoft: #1e2b4a; --hover: #222934; --input: #11151a; --warn: #f0a03c; --ok: #4cc27f; --err: #f06a63;
+      --card-shadow: 0 4px 14px rgba(0,0,0,.35);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: var(--bg); color: var(--text); font: 13px/1.45 var(--sans); -webkit-font-smoothing: antialiased; }
+    button, select, input, textarea { font: inherit; color: inherit; }
+    [hidden] { display: none !important; }
+    :focus:not(:focus-visible) { outline: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .mono { font-family: var(--mono); }
+
+    header { display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
+    header .logo { width: 30px; height: 30px; border-radius: 7px; display: block; }
+    header h1 { font-size: 15px; font-weight: 600; margin: 0; flex: 1; }
+    header a { color: var(--accent); text-decoration: none; }
+    main { max-width: 1040px; margin: 0 auto; padding: 20px 16px 60px; display: grid; gap: 18px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .card h2 { font-size: 14px; font-weight: 600; margin: 0 0 4px; }
+    .card p.hint { margin: 0 0 12px; color: var(--muted); }
+    .btn { height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); cursor: pointer; white-space: nowrap; }
+    .btn:hover { background: var(--hover); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { filter: brightness(1.08); }
+    .btn.danger { color: var(--err); }
+    .btn.small { height: 26px; padding: 0 8px; font-size: 12px; }
+    input[type=text], input[type=password], select, textarea { height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--input); }
+    textarea { height: auto; padding: 8px 10px; width: 100%; resize: vertical; font-family: var(--mono); font-size: 12px; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .msg { margin-top: 10px; padding: 8px 10px; border-radius: 7px; background: var(--panel2); }
+    .msg.ok { color: var(--ok); }
+    .msg.err { color: var(--err); }
+
+    #login { max-width: 380px; margin: 60px auto 0; }
+    #login form { display: grid; gap: 10px; }
+
+    .folders { display: grid; gap: 8px; }
+    .folder { border: 1px solid var(--line); border-radius: 10px; }
+    .folder-head { display: grid; grid-template-columns: minmax(160px, 1fr) auto auto auto; gap: 10px; align-items: center; padding: 10px 12px; }
+    .folder-head .title { width: 100%; font-weight: 600; }
+    .folder-head .meta { color: var(--muted); font-size: 12px; }
+    .folder-head .meta .mono { color: var(--faint); }
+    .switch { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; color: var(--muted); }
+    .switch input { width: 16px; height: 16px; accent-color: var(--accent); }
+    .folder-tools { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 12px 10px; }
+    .objects { border-top: 1px solid var(--line); padding: 6px 12px 10px; display: grid; gap: 2px; }
+    .obj { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
+    .obj .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .obj .path { color: var(--faint); font-size: 12px; }
+    .badge { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--panel2); color: var(--muted); border: 1px solid var(--line); }
+    .badge.own { background: var(--accentSoft); color: var(--accent); border-color: transparent; }
+
+    .links { display: grid; grid-template-columns: 180px 1fr; gap: 10px 14px; align-items: start; }
+    .links label.k { color: var(--muted); padding-top: 6px; }
+    .checks { display: flex; flex-wrap: wrap; gap: 6px 14px; padding-top: 6px; }
+    .out { display: grid; gap: 6px; }
+    @media (max-width: 720px) {
+      .folder-head { grid-template-columns: 1fr; }
+      .links { grid-template-columns: 1fr; }
+      .links label.k { padding-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img class="logo" src="./logo.svg" alt="">
+    <h1>GDL Web Viewer · Verwaltung</h1>
+    <a href="./" id="to-viewer">Zum Viewer</a>
+    <button class="btn" id="logout" hidden>Abmelden</button>
+  </header>
+
+  <section id="off" class="card" hidden style="max-width:560px;margin:60px auto 0"></section>
+
+  <section id="login" class="card" hidden>
+    <h2>Anmelden</h2>
+    <p class="hint">Verwaltung der Objektsammlungen dieses Viewers.</p>
+    <form>
+      <input type="password" id="password" placeholder="Passwort" autocomplete="current-password" required>
+      <button class="btn primary" type="submit">Anmelden</button>
+      <div class="msg err" id="login-msg" hidden></div>
+    </form>
+  </section>
+
+  <main id="app" hidden>
+    <section class="card">
+      <h2>Sammlungen</h2>
+      <p class="hint">Jede Sammlung ist ein Ordner unter <span class="mono">bibliothek/</span> auf dem Server. Sichtbare Sammlungen erscheinen in der Ordnerwahl des Viewers; ausgeblendete nur über einen Link oder als einzelnes Objekt. Hochladen: Quellordner (02_source), HSF oder Library-XML – auch als ZIP. GSM-Dateien gehen nicht (auf dem Server gibt es keinen Konverter).</p>
+      <p class="hint" id="readonly-hint" hidden>Die Sammlungen sind die Unterordner Deines Hauptordners. Ordner und Dateien änderst Du im Finder bzw. Explorer; hier legst Du Namen und Sichtbarkeit fest.</p>
+      <div class="row" id="new-row" style="margin-bottom:12px">
+        <input type="text" id="new-title" placeholder="Name der neuen Sammlung" style="flex:1;min-width:200px">
+        <button class="btn primary" id="new-btn">Sammlung anlegen</button>
+      </div>
+      <div class="folders" id="folders"></div>
+      <div class="msg" id="folder-msg" hidden></div>
+    </section>
+
+    <section class="card" id="links-card">
+      <h2>Links und Einbettung</h2>
+      <p class="hint">Direktlink oder iframe-Code für eine oder mehrere Sammlungen oder für ein einzelnes Objekt.</p>
+      <div class="links">
+        <label class="k">Was</label>
+        <div class="row">
+          <label class="switch"><input type="radio" name="kind" value="ordner" checked> Sammlungen</label>
+          <label class="switch"><input type="radio" name="kind" value="objekt"> Ein Objekt</label>
+        </div>
+        <label class="k" id="pick-label">Sammlungen</label>
+        <div>
+          <div class="checks" id="pick-folders"></div>
+          <select id="pick-object" hidden style="max-width:100%"></select>
+        </div>
+        <label class="k">Oberfläche</label>
+        <select id="ui">
+          <option value="">Vorgabe (allein: voll, eingebettet: kompakt)</option>
+          <option value="voll">voll – alle Werkzeuge</option>
+          <option value="kompakt">Kompakt – Bereiche, ohne Entwicklerwerkzeuge</option>
+          <option value="schlicht">schlicht – Reiter, für Dokumentationsseiten</option>
+        </select>
+        <label class="k">Direktlink</label>
+        <div class="out"><textarea id="out-link" rows="2" readonly></textarea><div class="row"><button class="btn small" data-copy="out-link">Kopieren</button><a class="btn small" id="open-link" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">Öffnen</a></div></div>
+        <label class="k">iframe-Code</label>
+        <div class="out"><textarea id="out-iframe" rows="3" readonly></textarea><div class="row"><button class="btn small" data-copy="out-iframe">Kopieren</button></div>
+          <p class="hint" id="embed-hint" style="margin:4px 0 0"></p></div>
+      </div>
+    </section>
+  </main>
+
+  <input type="file" id="pick-dir" webkitdirectory multiple hidden>
+  <input type="file" id="pick-files" multiple accept=".zip,.gdl,.xml,.png,.jpg,.jpeg,.gif,.txt" hidden>
+  <script type="module" src="/src/admin.ts"></script>
+</body>
+</html>

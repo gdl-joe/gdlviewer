@@ -1,0 +1,11 @@
+{
+  "description": "Live preview of the GDL object beside the editor (3D, floor plan, dialog); interpreter errors and unknown commands at the script line, PRINT in the output window.",
+  "command.open": "GDL Viewer: Open preview",
+  "command.stopServer": "GDL Viewer: Stop preview server",
+  "command.licenses": "GDL Viewer: Licences and Graphisoft permissions",
+  "config.serverScript": "Empty: the bundled preview server (own PHP, no Herd needed). Otherwise an own start script, e.g. server/bin/dev-viewer.sh from the sources (for developing the viewer). Effective only in the user settings (a workspace may not set a start script).",
+  "config.sourceRoot": "Shared folders with the GDL projects (`*.project/02_source`), one or a list, e.g. `[\"~/GDL\", \"~/GDL-HSF\"]`. The server shows only objects below them. If an object lies outside, the extension offers to share its folder with one click. Effective only in the user settings.",
+  "config.port": "Port of the preview server (127.0.0.1).",
+  "config.followEditor": "The preview follows the active editor to the object of its file. Macros of the same project keep the shown object.",
+  "config.autoOpen": "Open the preview automatically as soon as a script from 02_source becomes active."
+}
