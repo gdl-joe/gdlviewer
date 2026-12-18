@@ -29,8 +29,8 @@ check_dmg() {
   xcrun stapler validate "$1" >/dev/null 2>&1 || fail "NICHT NOTARISIERT: $1"
   mkdir -p "$TMP/mnt"
   hdiutil attach "$1" -readonly -nobrowse -quiet -mountpoint "$TMP/mnt" || { fail "NICHT LESBAR: $1"; return; }
-  local app; app="$(find "$TMP/mnt" -maxdepth 1 -name '*.app' | head -1)"
-  if [[ -z "$app" ]]; then fail "KEINE APP IN: $1"; else
+  local app; app="$(find "$TMP/mnt" -maxdepth 1 -name '*.app')"
+  if [[ ! -d "$app" ]]; then fail "NICHT GENAU EINE APP IN: $1"; else
     codesign --verify --deep --strict "$app" 2>/dev/null && codesign -dv "$app" 2>&1 | grep -q "^TeamIdentifier=$TEAM$" || fail "NICHT MIT DEM EIGENEN ZERTIFIKAT SIGNIERT: $1"
     check_resources "$app/Contents/Resources" "$1"
   fi
@@ -39,7 +39,7 @@ check_dmg() {
 check_exe() {
   # electron-builder packs the setup from win-unpacked/ of the same run
   local dir="$D/win-unpacked"
-  [[ -d "$dir/resources" && ! "$dir/resources/app.asar" -nt "$1" ]] || { fail "win-unpacked passt nicht zu: $1"; return; }
+  [[ -f "$dir/resources/app.asar" && ! "$dir/resources/app.asar" -nt "$1" ]] || { fail "win-unpacked passt nicht zu: $1"; return; }
   check_resources "$dir/resources" "$1"
 }
 D="$ROOT/desktop/release" X="$ROOT/vscode-extension/release"
