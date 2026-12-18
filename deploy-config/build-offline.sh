@@ -46,10 +46,10 @@ cp "$ROOT/LICENSE" "$ROOT/NOTICE.md" "$ROOT/GRAPHISOFT-PUBLIC-PERMISSIONS.pdf" "
 
 find "$WORK" -name '.DS_Store' -delete
 # self-check: no personal configuration, no libraries, no paths of the build computer
-if [[ -e "$WORK/server/config.json" ]] || ls "$WORK/server/storage/objects" | grep -q .; then
+if [[ -e "$WORK/server/config.json" ]] || [[ -n "$(ls "$WORK/server/storage/objects")" ]]; then
   echo "FEHLER: config.json oder Bibliotheken im Paket" >&2; exit 1
 fi
-if grep -rl "$HOME" "$WORK/server/src" "$WORK/server/public" "$WORK/server/vendor" "$WORK/server/resources" | grep -q .; then
+if [[ -n "$(grep -rl "$HOME" "$WORK/server/src" "$WORK/server/public" "$WORK/server/vendor" "$WORK/server/resources")" ]]; then
   echo "FEHLER: Pfad des Bau-Rechners im Paket:" >&2; grep -rl "$HOME" "$WORK/server" >&2; exit 1
 fi
 

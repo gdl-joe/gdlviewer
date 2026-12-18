@@ -31,7 +31,9 @@ check_dmg() {
   hdiutil attach "$1" -readonly -nobrowse -quiet -mountpoint "$TMP/mnt" || { fail "NICHT LESBAR: $1"; return; }
   local app; app="$(find "$TMP/mnt" -maxdepth 1 -name '*.app')"
   if [[ ! -d "$app" ]]; then fail "NICHT GENAU EINE APP IN: $1"; else
-    codesign --verify --deep --strict "$app" 2>/dev/null && codesign -dv "$app" 2>&1 | grep -q "^TeamIdentifier=$TEAM$" || fail "NICHT MIT DEM EIGENEN ZERTIFIKAT SIGNIERT: $1"
+    # not "codesign … | grep -q": grep ends at the first hit, codesign dies of the closed pipe, pipefail makes it an error
+    local info; info="$(codesign -dv "$app" 2>&1)" || true
+    codesign --verify --deep --strict "$app" 2>/dev/null && grep -q "^TeamIdentifier=$TEAM$" <<<"$info" || fail "NICHT MIT DEM EIGENEN ZERTIFIKAT SIGNIERT: $1"
     check_resources "$app/Contents/Resources" "$1"
   fi
   hdiutil detach "$TMP/mnt" -quiet

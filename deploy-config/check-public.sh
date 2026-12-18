@@ -48,14 +48,16 @@ name_hits="$(echo "$name_hits" | grep -v -E "$ALLOWED" | grep -v -E "$GRAPHISOFT
 
 # ---- forbidden content; PDFs are compressed, so their text is read
 search() { # <description> <pattern> [extra grep option]
-  local hits="" f
+  local hits="" f text
   while IFS= read -r f; do
     [[ -z "$f" || ! -f "$BASE/$f" ]] && continue
     [[ "$f" =~ $ALLOWED ]] && continue
     [[ "$f" =~ $GRAPHISOFT ]] && continue
     [[ "$1" == 'Vorname und Kontaktdaten' && "$f" =~ $PERMISSIONS ]] && continue
     if [[ "$f" == *.pdf ]]; then
-      { pdftotext "$BASE/$f" - 2>/dev/null; pdfinfo "$BASE/$f" 2>/dev/null; } | grep -q -E ${3:-} "$2" && hits+="$f"$'\n'
+      # read completely first: in a pipe "grep -q" ends at the first hit, and with pipefail the hit would count as none
+      text="$(pdftotext "$BASE/$f" - 2>/dev/null; pdfinfo "$BASE/$f" 2>/dev/null)"
+      grep -q -E ${3:-} "$2" <<<"$text" && hits+="$f"$'\n'
     else
       LC_ALL=C grep -q -a -E ${3:-} "$2" "$BASE/$f" && hits+="$f"$'\n'
     fi

@@ -86,18 +86,18 @@ for d in "$OUT/src" "$OUT/resources" "$OUT/storage" "$OUT/vendor" "$OUT/biblioth
 done
 
 # self-check: no path of this computer in the package
-if grep -rlI "$HOME\|/$(id -un)/\|-$(id -un)-" "$OUT" | grep -q .; then
+if [[ -n "$(grep -rlI "$HOME\|/$(id -un)/\|-$(id -un)-" "$OUT")" ]]; then
   echo "FEHLER: Pfad des Bau-Rechners im Paket" >&2; grep -rlI "$HOME\|/$(id -un)/\|-$(id -un)-" "$OUT" >&2; exit 1
 fi
 # self-check: no GDL source, no server code inside the web root
-if find "$OUT/public" \( -name '*.gdl' -o -name 'Parameters.xml' -o -name '*.gsm' -o -name 'meta.json' \) | grep -q .; then
+if [[ -n "$(find "$OUT/public" \( -name '*.gdl' -o -name 'Parameters.xml' -o -name '*.gsm' -o -name 'meta.json' \))" ]]; then
   echo "FEHLER: Quelltext im Webroot" >&2; exit 1
 fi
 if [[ $TESTER == 1 ]]; then
-  if ls "$OUT/storage/objects" "$OUT/storage/libraries" "$OUT/storage/attributes" "$OUT/bibliothek" | grep -v '^$' | grep -qv ':$'; then
+  if [[ -n "$(ls "$OUT/storage/objects" "$OUT/storage/libraries" "$OUT/storage/attributes" "$OUT/bibliothek" | grep -v '^$' | grep -v ':$')" ]]; then
     echo "FEHLER: Objekte oder Attribute im Download-Paket" >&2; exit 1
   fi
-  if grep -rl "$HOME" "$OUT" | grep -q . || ! grep -q '"embed": \[\]' "$OUT/config.json" || grep -q "frame-ancestors 'self' " "$OUT/public/.htaccess"; then
+  if [[ -n "$(grep -rl "$HOME" "$OUT")" ]] || ! grep -q '"embed": \[\]' "$OUT/config.json" || grep -q "frame-ancestors 'self' " "$OUT/public/.htaccess"; then
     echo "FEHLER: Pfad oder Domain des Bau-Rechners im Download-Paket" >&2; exit 1
   fi
   cp "$ROOT/deploy-config/tester-INSTALLATION.md" "$OUT/INSTALLATION.md"
