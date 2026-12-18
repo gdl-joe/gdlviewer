@@ -16,7 +16,7 @@ if ($file === false || !str_starts_with($file, $dist . '/') || !is_file($file)) 
     return;
 }
 $types = ['html' => 'text/html; charset=utf-8', 'js' => 'text/javascript', 'css' => 'text/css', 'png' => 'image/png', 'jpg' => 'image/jpeg',
-    'svg' => 'image/svg+xml', 'json' => 'application/json', 'woff2' => 'font/woff2', 'woff' => 'font/woff', 'pdf' => 'application/pdf'];
+    'svg' => 'image/svg+xml', 'json' => 'application/json', 'woff2' => 'font/woff2', 'woff' => 'font/woff', 'pdf' => 'application/pdf', 'txt' => 'text/plain; charset=utf-8'];
 header('Content-Type: ' . ($types[pathinfo($file, PATHINFO_EXTENSION)] ?? 'application/octet-stream'));
 // only the hashed assets may be cached for good; index.html and the manuals are fresh after every build
 header('Cache-Control: ' . (str_starts_with($path, '/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache'));

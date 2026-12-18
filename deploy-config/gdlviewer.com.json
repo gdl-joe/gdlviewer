@@ -1,0 +1,4 @@
+{
+  "package": "gdlviewer-demo",
+  "embed": ["https://gdlviewer.com", "https://www.gdlviewer.com"]
+}

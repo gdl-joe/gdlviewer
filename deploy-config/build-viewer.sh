@@ -14,6 +14,10 @@
 # Graphisoft textures are left out by default until the licence question is answered.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# another configuration, e.g. the demo of gdlviewer.com: GDLWEB_CONFIG="$PWD/deploy-config/gdlviewer.com.json"
+if [[ -n "${GDLWEB_CONFIG:-}" && ! -f "$GDLWEB_CONFIG" ]]; then
+  echo "FEHLER: GDLWEB_CONFIG nicht gefunden: $GDLWEB_CONFIG" >&2; exit 1
+fi
 setting() { php -r 'require $argv[1]; echo GdlWeb\Settings::'"$1"';' "$ROOT/server/vendor/autoload.php"; }
 OUT="$ROOT/deploy/$(setting 'package()')"
 # frame-ancestors: " https://a.de https://*.a.de" (empty: only the viewer's own site)

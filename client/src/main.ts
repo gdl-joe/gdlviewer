@@ -1301,7 +1301,7 @@ function showInfo(res: ModelResponse): void {
   const dl = document.createElement('div');
   dl.className = 'info-list';
   for (const [k, v, mono] of rows) {
-    dl.append(Object.assign(document.createElement('span'), { className: 'k', textContent: k }), Object.assign(document.createElement('span'), { className: mono ? 'v mono' : 'v', textContent: v }));
+    dl.append(Object.assign(document.createElement('span'), { className: 'k', textContent: t(k) }), Object.assign(document.createElement('span'), { className: mono ? 'v mono' : 'v', textContent: v }));
   }
   const parts: HTMLElement[] = [dl];
   if (files.length) {
@@ -1333,9 +1333,50 @@ function showInfo(res: ModelResponse): void {
   }
   const wrap = document.createElement('div');
   wrap.className = 'info';
-  wrap.append(...parts);
+  wrap.append(...parts, legalNotice());
   $('#tab-info').replaceChildren(wrap);
 }
+
+/**
+ * Attribution and trademark notice (GRAPHISOFT-PUBLIC-PERMISSIONS.pdf, clauses 2.3 and 5) with the licence files and
+ * the source code (AGPL-3.0, section 13). The attribution is Graphisoft's wording and stays English.
+ */
+function legalNotice(): HTMLElement {
+  const box = document.createElement('div');
+  box.className = 'legal';
+  const p = (text: string) => Object.assign(document.createElement('p'), { textContent: text });
+  const attribution = p('Contains standard attribute data and/or library textures provided by Graphisoft SE. Used under the Graphisoft Public Permissions accompanying this distribution. Modifications, where applicable, have been made by the distributor. Graphisoft does not endorse this product.');
+  attribution.lang = 'en';
+  box.append(Object.assign(document.createElement('h3'), { textContent: t('Rechtliches') }), attribution,
+    p(t('GDL Viewer ist ein unabhängiges Projekt. Es wird nicht von der Graphisoft SE entwickelt, zertifiziert oder unterstützt. Graphisoft, Archicad und GDL sind Marken oder eingetragene Marken der Graphisoft SE.')));
+  if (vscodeHost()) {
+    // a page inside a VS Code webview cannot open files: the extension has its own command
+    box.append(p(t('Lizenztexte: Befehl „GDL Viewer: Lizenzen und Graphisoft-Erlaubnis“ in der Befehlspalette.')));
+    return box;
+  }
+  const links = document.createElement('p');
+  const files: [string, string][] = [
+    ['Graphisoft Public Permissions (PDF)', 'legal/GRAPHISOFT-PUBLIC-PERMISSIONS.pdf'],
+    [t('Hinweise und Änderungen (NOTICE)'), 'legal/NOTICE.txt'],
+    [t('Lizenz GNU AGPL-3.0'), 'legal/LICENSE.txt'],
+    [t('Quelltext'), 'https://github.com/gdl-joe/gdlviewer'],
+  ];
+  files.forEach(([label, href], i) => {
+    if (i) links.append(' · ');
+    links.append(Object.assign(document.createElement('a'), { href, target: '_blank', rel: 'noopener', textContent: label }));
+  });
+  box.append(links);
+  return box;
+}
+
+/** Info area before the first result (or without any object): the legal notice alone. */
+function showLegalOnly(): void {
+  const wrap = document.createElement('div');
+  wrap.className = 'info';
+  wrap.append(legalNotice());
+  $('#tab-info').replaceChildren(wrap);
+}
+showLegalOnly();
 
 /**
  * Local live preview: ask once a second which object to show and whether its project was saved;

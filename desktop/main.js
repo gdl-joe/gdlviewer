@@ -488,7 +488,7 @@ async function createWindow() {
   // the window title belongs to the app (name, progress), not to the page
   win.on('page-title-updated', e => { e.preventDefault(); win.setTitle(title); });
   win.webContents.setWindowOpenHandler(({ url }) => {
-    if (url.startsWith(base) && /\.pdf($|\?)/i.test(url)) {
+    if (url.startsWith(base) && /\.(pdf|txt)($|\?)/i.test(url)) {
       openWindow(url);
     } else if (/^https?:\/\//.test(url) && !url.startsWith(base)) {
       shell.openExternal(url);

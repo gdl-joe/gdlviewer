@@ -164,6 +164,10 @@
     .files .file { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
     .files .file > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .files small { color: var(--faint); }
+    .legal { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; }
+    .legal h3 { margin: 0; font-size: 11px; font-weight: 500; color: var(--faint); text-transform: uppercase; letter-spacing: .04em; }
+    .legal p { margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+    .legal a { color: var(--text); text-decoration-color: var(--faint); text-underline-offset: 2px; }
 
     /* ---- viewport and its floating cards */
     #viewport { flex: 1; min-width: 0; position: relative; background: var(--view); overflow: hidden; container: viewport / inline-size; }

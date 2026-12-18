@@ -3,6 +3,7 @@ node_modules/
 server/vendor/
 client/dist/
 client/public/handbuch/
+client/public/legal/
 client/tests/ui-out/
 deploy/
 
