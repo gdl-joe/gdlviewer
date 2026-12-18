@@ -1,4 +1,4 @@
-# GDL Viewer / GDL Web Viewer
+# GDL Viewer
 
 Copyright © 2026 Joachim Sühlo
 
@@ -12,12 +12,10 @@ under the same license. Contributions are welcome.
 
 ## Name und Logo / Name and logo
 
-Die Namen „GDL Viewer“ und „GDL Web Viewer“ sowie das Programmsymbol sind **nicht** Teil der
-Lizenz. Abgeleitete Fassungen bitte unter einem eigenen Namen und mit eigenem Symbol veröffentlichen und darin
+Der Name „GDL Viewer“ und das Programmsymbol sind **nicht** Teil der Lizenz. Abgeleitete Fassungen bitte unter einem eigenen Namen und mit eigenem Symbol veröffentlichen und darin
 angeben, wer sie weitergibt.
 
-The names "GDL Viewer" and "GDL Web Viewer" and the program icon are **not** covered by the
-license. Please publish derived versions under a name and icon of your own and state who distributes them.
+The name "GDL Viewer" and the program icon are **not** covered by the license. Please publish derived versions under a name and icon of your own and state who distributes them.
 
 ## Verwendete Komponenten / Third-party components
 

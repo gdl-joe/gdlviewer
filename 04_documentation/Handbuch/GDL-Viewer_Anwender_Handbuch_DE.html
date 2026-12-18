@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>GDL Web Viewer 0.5.8 — Anwenderhandbuch</title>
+<title>GDL Viewer 0.5.8 — Anwenderhandbuch</title>
 <!-- Schriften selbst gehostet (base64 in fonts.css). NIEMALS auf das Google-CDN
      zurückstellen: Chromium lädt beim Headless-PDF-Druck keine Webfonts
      zuverlässig — Archivo und IBM Plex Sans fielen im Test STILL auf Helvetica
@@ -202,17 +202,17 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="cover__top"><span class="wordmark">GDL Viewer</span><span class="cover__kicker">GDL FÜR ARCHICAD</span></div>
-  <div class="cover__art"><img src="assets/viewer-licht.png" alt="GDL Web Viewer mit einem Lüftungsrohr"></div>
+  <div class="cover__art"><img src="assets/viewer-licht.png" alt="GDL Viewer mit einem Lüftungsrohr"></div>
   <div class="cover__title">
     <div class="cover__label">ANWENDERHANDBUCH</div>
-    <h1>GDL Web Viewer</h1>
+    <h1>GDL Viewer</h1>
     <div class="cover__rule"></div>
     <p class="cover__claim">Archicad-Objekte ansehen und einstellen: 3D, Grundriss und der Einstellungsdialog wie in Archicad — im Browser oder als App, ohne Archicad.</p>
     <p class="cover__note">Für alle, die den Viewer auf einer Webseite oder als App GDL Viewer auf dem eigenen Rechner benutzen. Server und VS-Code-Erweiterung beschreibt das Handbuch für Entwickler und Betreiber.</p>
   </div>
   <dl class="specs">
     <div><dt>VERSION</dt><dd>0.5.8</dd></div>
-    <div><dt>STAND</dt><dd>21.10.2026</dd></div>
+    <div><dt>STAND</dt><dd>18.12.2026</dd></div>
     <div><dt>BROWSER</dt><dd>aktuell, mit WebGL</dd></div>
     <div><dt>APP</dt><dd>macOS · Windows</dd></div>
   </dl>
@@ -221,7 +221,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 </section>
 
 <section class="page">
-  <div class="runhead"><b>INHALT</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>INHALT</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
     <nav class="toc"><a class="row" href="#kap01"><span class="num">01</span><span class="ttl">Überblick</span><span class="hint">Was der Viewer zeigt, Browser oder App</span><span class="pg">3</span></a><a class="row" href="#kap02"><span class="num">02</span><span class="ttl">Schnellstart</span><span class="hint">Objekt wählen, einstellen, ansehen</span><span class="pg">5</span></a><a class="row" href="#kap03"><span class="num">03</span><span class="ttl">Bedienung</span><span class="hint">Bereiche, Panel, Werkzeuge, Sprache</span><span class="pg">6</span></a><a class="row" href="#kap04"><span class="num">04</span><span class="ttl">Fangpunkte</span><span class="hint">Werte im Grundriss ziehen</span><span class="pg">8</span></a><a class="row" href="#kap05"><span class="num">05</span><span class="ttl">Licht und Export</span><span class="hint">Sonne, Schatten, Spiegelungen, PNG, PDF, 3D</span><span class="pg">9</span></a><a class="row" href="#kap06"><span class="num">06</span><span class="ttl">Eigene Objekte öffnen <span class="new">NEU</span></span><span class="hint">In der App und im Browser</span><span class="pg">10</span></a><a class="row" href="#kap07"><span class="num">07</span><span class="ttl">Grenzen und Hinweise</span><span class="hint">Was der Viewer nicht zeigt</span><span class="pg">12</span></a><a class="row" href="#kap08"><span class="num">08</span><span class="ttl">Kurzreferenz</span><span class="hint">Maus, Tastatur, App</span><span class="pg">13</span></a><a class="row" href="#kap09"><span class="num">09</span><span class="ttl">Lieferumfang, Lizenz, Kontakt</span><span class="hint">Voraussetzungen, AGPL-3.0</span><span class="pg">14</span></a><a class="row" href="#kap10"><span class="num">10</span><span class="ttl">Versionshistorie und Support</span><span class="hint">Was neu ist</span><span class="pg">15</span></a></nav>
   </div>
@@ -230,11 +230,11 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap01">
   <div class="tabs"><i class="is-active"><span>01</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>01 ÜBERBLICK</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>01 ÜBERBLICK</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Archicad-Objekte im Browser</h2>
-    <p class="lead">Der GDL Web Viewer zeigt ein Archicad-Objekt so, wie es in Archicad aussieht — und Sie können es einstellen wie dort: Maße, Ausführung, Materialien.</p>
+    <p class="lead">Der GDL Viewer zeigt ein Archicad-Objekt so, wie es in Archicad aussieht — und Sie können es einstellen wie dort: Maße, Ausführung, Materialien.</p>
     <div class="cols"><div class="col"><p>Jede Änderung im Einstellungsdialog rechnet der Server mit den Skripten des Objekts neu; der Browser zeigt das Ergebnis als 3D-Modell und als Grundriss. Es ist dieselbe Rechnung, die Archicad ausführt — keine Nachbildung des Aussehens.</p></div><div class="col"><p>Im Browser brauchen Sie dafür nur einen aktuellen Browser. Das Objekt selbst, also die Archicad-Datei, verlässt den Server nicht: Zum Arbeiten in Archicad erhalten Sie es beim Anbieter. Eigene Bibliotheken zeigt die App <strong>GDL Viewer</strong> (nächste Seite).</p></div></div>
     <figure class="fig"><div class="fig__wrap"><img src="assets/viewer-uebersicht.png" alt="Lüftungsrohr im Viewer: links der Einstellungsdialog wie in Archicad, rechts das 3D-Modell."></div><figcaption class="figcap"><div class="full"><b>Abb. 01.1</b> · Lüftungsrohr im Viewer: links der Einstellungsdialog wie in Archicad, rechts das 3D-Modell.</div></figcaption></figure>
 
@@ -244,7 +244,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="tabs"><i class="is-active"><span>01</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>01 ÜBERBLICK</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>01 ÜBERBLICK</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Im Browser oder als App</h2>
@@ -258,7 +258,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap02">
   <div class="tabs"><i></i><i class="is-active"><span>02</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>02 SCHNELLSTART</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>02 SCHNELLSTART</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">In fünf Schritten zum eigenen Stand</h2>
@@ -272,7 +272,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap03">
   <div class="tabs"><i></i><i></i><i class="is-active"><span>03</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>03 BEDIENUNG</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>03 BEDIENUNG</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Die Oberfläche</h2>
@@ -285,7 +285,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="tabs"><i></i><i></i><i class="is-active"><span>03</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>03 BEDIENUNG</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>03 BEDIENUNG</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Bereiche und Werkzeuge</h2>
@@ -299,7 +299,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap04">
   <div class="tabs"><i></i><i></i><i></i><i class="is-active"><span>04</span></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>04 FANGPUNKTE</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>04 FANGPUNKTE</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Werte im Grundriss ziehen</h2>
@@ -313,7 +313,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap05">
   <div class="tabs"><i></i><i></i><i></i><i></i><i class="is-active"><span>05</span></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>05 LICHT UND EXPORT</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>05 LICHT UND EXPORT</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Licht, Schatten und Ausgabe</h2>
@@ -327,7 +327,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap06">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>06</span></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>06 EIGENE OBJEKTE ÖFFNEN</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>06 EIGENE OBJEKTE ÖFFNEN</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">In der App: der Hauptordner</h2>
@@ -343,7 +343,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>06</span></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>06 EIGENE OBJEKTE ÖFFNEN</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>06 EIGENE OBJEKTE ÖFFNEN</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Im Browser: Öffnen</h2>
@@ -359,7 +359,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap07">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>07</span></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>07 GRENZEN UND HINWEISE</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>07 GRENZEN UND HINWEISE</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Was der Viewer nicht zeigt</h2>
@@ -373,7 +373,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap08">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>08</span></i><i></i><i></i></div>
-  <div class="runhead"><b>08 KURZREFERENZ</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>08 KURZREFERENZ</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Der Viewer auf einen Blick</h2>
@@ -388,7 +388,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap09">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>09</span></i><i></i></div>
-  <div class="runhead"><b>09 LIEFERUMFANG, LIZENZ, KONTAKT</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>09 LIEFERUMFANG, LIZENZ, KONTAKT</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Lieferumfang, Lizenz, Kontakt</h2>
@@ -409,13 +409,13 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap10">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active dark"><span>HIST</span></i></div>
-  <div class="runhead"><b>10 VERSIONSHISTORIE UND SUPPORT</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>10 VERSIONSHISTORIE UND SUPPORT</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Versionshistorie und Support</h2>
     <div class="log">
       <div class="log__ver">
-        <div><h4>0.5.8</h4><time>21.10.2026</time><span class="new">AKTUELL</span></div>
+        <div><h4>0.5.8</h4><time>18.12.2026</time><span class="new">AKTUELL</span></div>
         <div class="log__items"><div class=""><span>NEU · 06</span><p>App: einen Ordner auf das Fenster ziehen — nach einer Rückfrage wird er zum Hauptordner.</p></div><div class=""><span>FIX · 07</span><p>Türdrücker, Handlaufhalter und andere runde Rohre fehlten bei manchen Objekten; halbe Becken aus Drehkörpern standen falsch.</p></div><div class=""><span>FIX · 03</span><p>Seitenknöpfe im Dialog des Objekts blättern wie ◀ ▶.</p></div></div>
       </div>
       <div class="log__ver">
@@ -433,7 +433,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
     </div>
     <div class="section section--soft"><div class="duo">
       <div><div class="section__label">SUPPORT</div><p>Per E-Mail an gdl@suehlo.de. Bei Fragen zu einem Objekt hilft der Link aus „Export“.</p></div>
-      <div><div class="section__label">DIESES HANDBUCH</div><p>Deutsche Fassung 0.5.8, Stand 21.10.2026. Die englische Fassung erscheint als eigenes Dokument <span class="mono">GDL-Web-Viewer_User_Manual_EN</span>. Einrichtung und Betrieb: Handbuch für Entwickler und Betreiber.</p></div>
+      <div><div class="section__label">DIESES HANDBUCH</div><p>Deutsche Fassung 0.5.8, Stand 18.12.2026. Die englische Fassung erscheint als eigenes Dokument <span class="mono">GDL-Viewer_User_Manual_EN</span>. Einrichtung und Betrieb: Handbuch für Entwickler und Betreiber.</p></div>
     </div></div>
 
   </div>

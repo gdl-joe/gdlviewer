@@ -13,7 +13,7 @@ calculated straight from `02_source`, without compiling.
   Macros of the same project keep the shown object (it calls them).
 - **Saving** calculates again; the values you set are kept.
 - **Click to the source:** a click (not a drag) on a body in 3D opens the script that made it, at that line —
-  also in a macro. Only files below `gdlWebViewer.sourceRoot`; the wall of the preview has no source.
+  also in a macro. Only files below `gdlViewer.sourceRoot`; the wall of the preview has no source.
 - **Hide the settings:** button "Einstellungen" in the header of the preview — more room for 3D and floor plan.
   The choice also applies to the next objects.
 
@@ -33,11 +33,11 @@ checking the compiler; both appear separately in the Problems panel (source "GDL
 
 | Setting | Default |
 |---|---|
-| `gdlWebViewer.serverScript` | empty: the bundled server |
-| `gdlWebViewer.sourceRoot` | empty — shared folders, one or a list (`["~/GDL", "~/GDL-HSF"]`); only objects below them. If an object lies outside, a click on "Ordner … freigeben" shares its folder |
-| `gdlWebViewer.port` | `8090` |
-| `gdlWebViewer.followEditor` | on |
-| `gdlWebViewer.autoOpen` | off |
+| `gdlViewer.serverScript` | empty: the bundled server |
+| `gdlViewer.sourceRoot` | empty — shared folders, one or a list (`["~/GDL", "~/GDL-HSF"]`); only objects below them. If an object lies outside, a click on "Ordner … freigeben" shares its folder |
+| `gdlViewer.port` | `8090` |
+| `gdlViewer.followEditor` | on |
+| `gdlViewer.autoOpen` | off |
 
 **GDL Viewer: Stop preview server** stops a server started by VS Code. A server started otherwise
 (e.g. `server/bin/dev-viewer.sh` in a terminal) keeps running and is shared.
@@ -78,7 +78,7 @@ GDL Viewer, gerechnet direkt aus `02_source`, ohne Kompilieren.
   Makros desselben Projekts lassen das angezeigte Objekt stehen (es ruft sie ja auf).
 - **Speichern** rechnet neu; eingestellte Werte bleiben.
 - **Klick zur Quelle:** Ein Klick (nicht Ziehen) auf einen Körper im 3D öffnet das Skript, das ihn erzeugt hat,
-  an dieser Zeile — auch in einem Makro. Nur Dateien unter `gdlWebViewer.sourceRoot`; die Wand der Vorschau hat keine Quelle.
+  an dieser Zeile — auch in einem Makro. Nur Dateien unter `gdlViewer.sourceRoot`; die Wand der Vorschau hat keine Quelle.
 - **Einstellungen ausblenden:** Knopf „Einstellungen“ in der Kopfzeile der Vorschau — mehr Platz für 3D und
   Grundriss. Die Wahl gilt auch für die nächsten Objekte.
 
@@ -98,11 +98,11 @@ Quelle der Meldungen ist der Interpreter des Viewers, nicht Archicad. Für die C
 
 | Einstellung | Vorgabe |
 |---|---|
-| `gdlWebViewer.serverScript` | leer: der mitgelieferte Server |
-| `gdlWebViewer.sourceRoot` | leer — freigegebene Ordner, einer oder eine Liste (`["~/GDL", "~/GDL-HSF"]`); nur Objekte darunter. Liegt ein Objekt außerhalb, gibt ein Klick auf „Ordner … freigeben“ seinen Ordner frei |
-| `gdlWebViewer.port` | `8090` |
-| `gdlWebViewer.followEditor` | an |
-| `gdlWebViewer.autoOpen` | aus |
+| `gdlViewer.serverScript` | leer: der mitgelieferte Server |
+| `gdlViewer.sourceRoot` | leer — freigegebene Ordner, einer oder eine Liste (`["~/GDL", "~/GDL-HSF"]`); nur Objekte darunter. Liegt ein Objekt außerhalb, gibt ein Klick auf „Ordner … freigeben“ seinen Ordner frei |
+| `gdlViewer.port` | `8090` |
+| `gdlViewer.followEditor` | an |
+| `gdlViewer.autoOpen` | aus |
 
 **GDL Viewer: Vorschau-Server beenden** beendet einen von VS Code gestarteten Server. Ein anders gestarteter
 Server (z. B. `server/bin/dev-viewer.sh` im Terminal) läuft weiter und wird mitbenutzt.

@@ -351,7 +351,7 @@ function updateLinks(): void {
   const url = viewerBase() + (q.toString() ? `?${q.toString().replace(/%2C/g, ',')}` : '');
   $<HTMLTextAreaElement>('#out-link').value = url;
   $<HTMLAnchorElement>('#open-link').href = url;
-  $<HTMLTextAreaElement>('#out-iframe').value = `<iframe src="${url}" width="100%" height="640" style="border:0" allow="fullscreen" loading="lazy" title="GDL Web Viewer"></iframe>`;
+  $<HTMLTextAreaElement>('#out-iframe').value = `<iframe src="${url}" width="100%" height="640" style="border:0" allow="fullscreen" loading="lazy" title="GDL Viewer"></iframe>`;
   $('#embed-hint').textContent = embedSites.length
     ? t('Einbetten erlaubt auf: {sites} – weitere Seiten in config.json „embed“ eintragen.', { sites: embedSites.join(', ').replace(/https:\/\//g, '') })
     : t('Einbetten ist auf diesem Server nur auf der eigenen Seite erlaubt – fremde Seiten in config.json „embed“ eintragen.');

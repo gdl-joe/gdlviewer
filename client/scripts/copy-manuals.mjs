@@ -9,7 +9,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const source = join(here, '../../04_documentation/Handbuch');
 const target = join(here, '../public/handbuch');
 mkdirSync(target, { recursive: true });
-for (const name of ['GDL-Web-Viewer_Anwender_Handbuch_DE.pdf', 'GDL-Web-Viewer_User_Manual_EN.pdf']) {
+for (const name of ['GDL-Viewer_Anwender_Handbuch_DE.pdf', 'GDL-Viewer_User_Manual_EN.pdf']) {
   // a copy without the documentation folder (e.g. unpacked test package) keeps what is already there
   if (existsSync(join(source, name))) copyFileSync(join(source, name), join(target, name));
   else if (!existsSync(join(target, name))) console.warn(`Handbuch fehlt: ${name}`);

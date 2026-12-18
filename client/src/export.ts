@@ -161,7 +161,7 @@ function titleBlock(doc: import('jspdf').jsPDF, pw: number, ph: number, name: st
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
   doc.text(what, 10, ph - TITLE_MM + 10.5);
-  doc.text(`GDL Web Viewer  ·  ${stamp()}`, pw - 10, ph - TITLE_MM + 10.5, { align: 'right' });
+  doc.text(`GDL Viewer  ·  ${stamp()}`, pw - 10, ph - TITLE_MM + 10.5, { align: 'right' });
 }
 
 function loadImage(url: string): Promise<HTMLImageElement> {

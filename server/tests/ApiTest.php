@@ -23,7 +23,7 @@ final class ApiTest extends TestCase
 
         self::assertSame(200, $status);
         self::assertTrue($payload['ok']);
-        self::assertSame('GDL Web Viewer', $payload['name']);
+        self::assertSame('GDL Viewer', $payload['name']);
     }
 
     public function testObjectsOnEmptyStore(): void

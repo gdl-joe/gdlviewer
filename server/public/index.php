@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Local start through Herd (http://GDL_Web_Viewer.test, `herd link` in server/) or MAMP: Herd serves the
+// Local start through Herd (http://gdl-viewer.test, `herd link` in server/) or MAMP: Herd serves the
 // files of public/ itself (api.php, textures/) and hands everything else to this file, which delivers the
 // built interface from client/dist (`npm run build` in client/). Not part of the live package —
 // deploy-config/build-viewer.sh copies client/dist into public/ there.

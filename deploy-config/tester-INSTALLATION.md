@@ -1,6 +1,6 @@
-# GDL Web Viewer für den eigenen Webserver
+# GDL Viewer für den eigenen Webserver
 
-Der GDL Web Viewer zeigt Archicad-Objekte im Browser: 3D, Grundriss und den Einstellungsdialog wie in Archicad.
+Der GDL Viewer zeigt Archicad-Objekte im Browser: 3D, Grundriss und den Einstellungsdialog wie in Archicad.
 Der Server rechnet die GDL-Skripte selbst; die Quelltexte verlassen den Server nie.
 
 Dieses Paket enthält **keine Objekte** und **keine Attribute aus Archicad**. Sie legen Ihre eigenen Objekte in den
@@ -95,7 +95,7 @@ Beispiel für den iframe-Code:
 
 ```html
 <iframe src="https://<ihre-domain>/?embed=1&gsm=Objektname" width="100%" height="640" style="border:0"
-        allow="fullscreen" loading="lazy" title="GDL Web Viewer"></iframe>
+        allow="fullscreen" loading="lazy" title="GDL Viewer"></iframe>
 ```
 
 Weitere Adressen (`?ordner=`, `?ui=schlicht`, `?lang=en` …) beschreibt das Handbuch, Kapitel 07.

@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>GDL Web Viewer 0.5.8 — Handbuch</title>
+<title>GDL Viewer 0.5.8 — Handbuch</title>
 <!-- Schriften selbst gehostet (base64 in fonts.css). NIEMALS auf das Google-CDN
      zurückstellen: Chromium lädt beim Headless-PDF-Druck keine Webfonts
      zuverlässig — Archivo und IBM Plex Sans fielen im Test STILL auf Helvetica
@@ -202,17 +202,17 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="cover__top"><span class="wordmark">GDL Viewer</span><span class="cover__kicker">GDL FÜR ARCHICAD</span></div>
-  <div class="cover__art"><img src="assets/viewer-licht.png" alt="GDL Web Viewer mit einem Lüftungsrohr"></div>
+  <div class="cover__art"><img src="assets/viewer-licht.png" alt="GDL Viewer mit einem Lüftungsrohr"></div>
   <div class="cover__title">
     <div class="cover__label">HANDBUCH FÜR ENTWICKLER UND BETREIBER</div>
-    <h1>GDL Web Viewer</h1>
+    <h1>GDL Viewer</h1>
     <div class="cover__rule"></div>
     <p class="cover__claim">GDL-Objekte im Browser: Der Server interpretiert die Skripte, der Browser zeigt 3D, Grundriss und den nachgebauten Einstellungsdialog — ohne dass ein Skript den Server verlässt.</p>
     <p class="cover__note">Drei Ausführungen: Web-Viewer, Desktop-App GDL Viewer und VS-Code-Erweiterung — Kapitel 01 zeigt, welche wofür gedacht ist. 02 und 04–07 genügen zum Ansehen und Einbetten; 03 und 08–12 richten sich an den, der den Viewer einrichtet, Objekte bereitstellt und betreibt.</p>
   </div>
   <dl class="specs">
     <div><dt>VERSION</dt><dd>0.5.8</dd></div>
-    <div><dt>STAND</dt><dd>21.10.2026</dd></div>
+    <div><dt>STAND</dt><dd>18.12.2026</dd></div>
     <div><dt>AUSFÜHRUNGEN</dt><dd>Web · App · VS Code</dd></div>
     <div><dt>LIZENZ</dt><dd>AGPL-3.0</dd></div>
   </dl>
@@ -221,7 +221,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 </section>
 
 <section class="page">
-  <div class="runhead"><b>INHALT</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>INHALT</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
     <nav class="toc"><a class="row" href="#kap01"><span class="num">01</span><span class="ttl">Überblick</span><span class="hint">Was der Viewer ist, drei Ausführungen</span><span class="pg">3</span></a><a class="row" href="#kap02"><span class="num">02</span><span class="ttl">Schnellstart</span><span class="hint">Je Ausführung zum ersten Objekt</span><span class="pg">5</span></a><a class="row" href="#kap03"><span class="num">03</span><span class="ttl">Installation <span class="new">NEU</span></span><span class="hint">App, eigener Server, config.json</span><span class="pg">6</span></a><a class="row" href="#kap04"><span class="num">04</span><span class="ttl">Bedienung</span><span class="hint">Bereiche, Panel, Werkzeuge, Sprache</span><span class="pg">9</span></a><a class="row" href="#kap05"><span class="num">05</span><span class="ttl">Hotspots und Fangpunkte</span><span class="hint">Werte im Grundriss ziehen</span><span class="pg">11</span></a><a class="row" href="#kap06"><span class="num">06</span><span class="ttl">Licht und Export</span><span class="hint">Sonne, Schatten, Spiegelungen, PNG, PDF</span><span class="pg">12</span></a><a class="row" href="#kap07"><span class="num">07</span><span class="ttl">Einbetten</span><span class="hint">Webseiten, Referenzen, Adressen</span><span class="pg">13</span></a><a class="row" href="#kap08"><span class="num">08</span><span class="ttl">Objekte bereitstellen</span><span class="hint">Quellpfade, Sammlungen, Verwaltung</span><span class="pg">15</span></a><a class="row" href="#kap09"><span class="num">09</span><span class="ttl">Live-Vorschau in VS Code</span><span class="hint">Speichern und sofort sehen</span><span class="pg">18</span></a><a class="row" href="#kap10"><span class="num">10</span><span class="ttl">Ordner öffnen</span><span class="hint">Im Browser, ohne Installation</span><span class="pg">20</span></a><a class="row" href="#kap11"><span class="num">11</span><span class="ttl">Grenzen und Meldungen</span><span class="hint">Was (noch) fehlt</span><span class="pg">21</span></a><a class="row" href="#kap12"><span class="num">12</span><span class="ttl">Auslieferung und Betrieb</span><span class="hint">Webpaket, App, Erweiterung, Sicherheit</span><span class="pg">22</span></a><a class="row" href="#kap13"><span class="num">13</span><span class="ttl">Kurzreferenz</span><span class="hint">Eine Seite zum Ausdrucken</span><span class="pg">24</span></a><a class="row" href="#kap14"><span class="num">14</span><span class="ttl">Glossar</span><span class="hint">Begriffe</span><span class="pg">25</span></a><a class="row" href="#kap15"><span class="num">15</span><span class="ttl">Lieferumfang, Lizenz, Kontakt</span><span class="hint">Voraussetzungen, AGPL-3.0</span><span class="pg">26</span></a><a class="row" href="#kap16"><span class="num">16</span><span class="ttl">Anhang: GDL-Befehle</span><span class="hint">Alles, was der Viewer ausführt</span><span class="pg">27</span></a><a class="row" href="#kap17"><span class="num">17</span><span class="ttl">Versionshistorie und Support</span><span class="hint">Was neu ist</span><span class="pg">32</span></a></nav>
   </div>
@@ -230,11 +230,11 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap01">
   <div class="tabs"><i class="is-active"><span>01</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>01 ÜBERBLICK</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>01 ÜBERBLICK</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Archicad-Objekte im Browser</h2>
-    <p class="lead">Der GDL Web Viewer ist ein Nachbau des früheren GDL WebControl von Graphisoft — mit einem eigenen GDL-Interpreter, der auf dem Webserver läuft.</p>
+    <p class="lead">Der GDL Viewer ist ein Nachbau des früheren GDL WebControl von Graphisoft — mit einem eigenen GDL-Interpreter, der auf dem Webserver läuft.</p>
     <div class="cols"><div class="col"><p>Der Server liest Master-, Parameter-, 2D-, 3D- und Interface-Skript eines Objekts und führt sie aus wie Archicad: Parameterwerte, Werteliste, Makroaufrufe, Attribute aus der Archicad-27-Standardvorlage.</p><p>Der Browser erhält nur das <strong>Ergebnis</strong>: Körper für das 3D-Fenster, Linien und Schraffuren für den Grundriss und eine Beschreibung des Einstellungsdialogs. GDL-Quelltext und GSM-Dateien verlassen den Server nie.</p></div><div class="col"><p>Daraus ergeben sich drei Einsatzwege, je einer Ausführung (nächste Seite). <strong>Vorschau</strong>: Webseiten und GDL-Referenzen wie selfGDL.de zeigen ein Objekt, das der Besucher einstellen kann. <strong>Ansehen</strong>: Die App GDL Viewer zeigt eigene Bibliotheken ohne Archicad. <strong>Entwicklung</strong>: In VS Code zeigt die Live-Vorschau jedes gespeicherte Skript sofort.</p><p>Maßstab für das Verhalten sind Messungen in Archicad 27, nicht die Dokumentation — mit dieser Version werden die Prüfobjekte gemessen. Befehle neuerer Versionen, die der Viewer nicht kennt, meldet er als „Befehl unbekannt“ (Kapitel 11).</p></div></div>
     <figure class="fig"><div class="fig__wrap"><img src="assets/viewer-uebersicht.png" alt="Lüftungsrohr im Viewer: links der nachgebaute Einstellungsdialog, rechts das 3D-Modell."></div><figcaption class="figcap"><div class="full"><b>Abb. 01.1</b> · Lüftungsrohr im Viewer: links der nachgebaute Einstellungsdialog, rechts das 3D-Modell.</div></figcaption></figure>
 
@@ -244,7 +244,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="tabs"><i class="is-active"><span>01</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>01 ÜBERBLICK</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>01 ÜBERBLICK</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Drei Ausführungen, ein Interpreter</h2>
@@ -258,7 +258,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap02">
   <div class="tabs"><i></i><i class="is-active"><span>02</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>02 SCHNELLSTART</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>02 SCHNELLSTART</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Je Ausführung zum ersten Objekt</h2>
@@ -272,7 +272,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap03">
   <div class="tabs"><i></i><i></i><i class="is-active"><span>03</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>03 INSTALLATION</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>03 INSTALLATION</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Die App GDL Viewer</h2>
@@ -288,12 +288,12 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="tabs"><i></i><i></i><i class="is-active"><span>03</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>03 INSTALLATION</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>03 INSTALLATION</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Eigener Server: Herd oder MAMP</h2>
     <p class="lead">Für die eigene Arbeit läuft der Viewer ohne Internet auf dem eigenen Rechner. Er liest die Bibliotheken aus den Ordnern, die in der Datei <span class="mono">config.json</span> stehen — ein Import von Hand entfällt.</p>
-    <div class="steps"><div class="step"><b>1</b><div><h4>Voraussetzungen</h4><p>macOS 12 oder neuer (das verlangen Herd und das aktuelle MAMP), Herd oder MAMP mit PHP ab 8.3. Windows ist noch nicht geprüft.</p></div></div><div class="step"><b>2</b><div><h4>Paket entpacken, anmelden</h4><p><span class="mono">GDL-Web-Viewer-…-offline.zip</span> ist fertig gebaut. Herd: im Ordner <span class="mono">server</span> <span class="mono">herd link GDL_Web_Viewer</span>; MAMP: Dokumentstamm <span class="mono">server/public</span>. Aus dem Quellcode: Composer, Node.js ab 20.</p></div></div><div class="step"><b>3</b><div><h4>Quellen eintragen</h4><p><span class="mono">server/config.example.json</span> als <span class="mono">server/config.json</span> kopieren und unter <span class="mono">sources</span> die Ordner mit den Bibliotheken eintragen.</p></div></div><div class="step"><b>4</b><div><h4>Browser öffnen</h4><p>Die Bibliotheken erscheinen in der Objektauswahl. Gespeicherte Änderungen liest der Viewer nach wenigen Sekunden von selbst ein.</p></div></div></div>
+    <div class="steps"><div class="step"><b>1</b><div><h4>Voraussetzungen</h4><p>macOS 12 oder neuer (das verlangen Herd und das aktuelle MAMP), Herd oder MAMP mit PHP ab 8.3. Windows ist noch nicht geprüft.</p></div></div><div class="step"><b>2</b><div><h4>Paket entpacken, anmelden</h4><p><span class="mono">GDL-Viewer-…-offline.zip</span> ist fertig gebaut. Herd: im Ordner <span class="mono">server</span> <span class="mono">herd link gdl-viewer</span>; MAMP: Dokumentstamm <span class="mono">server/public</span>. Aus dem Quellcode: Composer, Node.js ab 20.</p></div></div><div class="step"><b>3</b><div><h4>Quellen eintragen</h4><p><span class="mono">server/config.example.json</span> als <span class="mono">server/config.json</span> kopieren und unter <span class="mono">sources</span> die Ordner mit den Bibliotheken eintragen.</p></div></div><div class="step"><b>4</b><div><h4>Browser öffnen</h4><p>Die Bibliotheken erscheinen in der Objektauswahl. Gespeicherte Änderungen liest der Viewer nach wenigen Sekunden von selbst ein.</p></div></div></div>
     <figure class="fig"><div class="fig__wrap"><img src="assets/viewer-baum.png" alt="Objektauswahl als Baum: Bibliothek → Ordner → Objekt mit Vorschaubild."></div><figcaption class="figcap"><div class="full"><b>Abb. 03.1</b> · Objektauswahl als Baum: Bibliothek → Ordner → Objekt mit Vorschaubild.</div></figcaption></figure>
     <p>Die Objektauswahl zeigt die Bibliotheken als Liste oder als <strong>Baum</strong>: Bibliothek, Ordner wie in der Quelle, Objekt mit seinem Vorschaubild aus der Bibliothek. Objekte ohne Vorschaubild bekommen ein neutrales Symbol. Die Suche gilt für beide Ansichten.</p>
     <div class="box"><span class="box__label">TIPP</span><p><span class="mono">php bin/sync-sources.php --liste</span> zeigt, welche Bibliotheken der Viewer aus den Einträgen bildet; ohne <span class="mono">--liste</span> liest er sofort ein, was sich geändert hat.</p></div>
@@ -304,7 +304,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="tabs"><i></i><i></i><i class="is-active"><span>03</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>03 INSTALLATION</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>03 INSTALLATION</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Die Datei config.json</h2>
@@ -319,7 +319,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap04">
   <div class="tabs"><i></i><i></i><i></i><i class="is-active"><span>04</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>04 BEDIENUNG</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>04 BEDIENUNG</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Die Oberfläche</h2>
@@ -332,7 +332,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="tabs"><i></i><i></i><i></i><i class="is-active"><span>04</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>04 BEDIENUNG</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>04 BEDIENUNG</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Bereiche und Werkzeuge</h2>
@@ -346,7 +346,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap05">
   <div class="tabs"><i></i><i></i><i></i><i></i><i class="is-active"><span>05</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>05 HOTSPOTS UND FANGPUNKTE</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>05 HOTSPOTS UND FANGPUNKTE</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Werte im Grundriss ziehen</h2>
@@ -360,7 +360,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap06">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>06</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>06 LICHT UND EXPORT</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>06 LICHT UND EXPORT</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Licht, Schatten und Ausgabe</h2>
@@ -374,7 +374,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap07">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>07</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>07 EINBETTEN</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>07 EINBETTEN</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Auf Webseiten einbinden</h2>
@@ -389,11 +389,11 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>07</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>07 EINBETTEN</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>07 EINBETTEN</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">GDL-Referenzen: Vorschau auf Befehlsseiten</h2>
-    <div class="cols"><div class="col"><p>Möglich ist die Vorschau auch in GDL-Referenzen oder Kompendien wie z. B. selfGDL.de: Jede Befehlsseite mit eingetragenem GDL-Objekt zeigt unten den Abschnitt <strong>Vorschau</strong>. Der Viewer lädt, sobald man dorthin scrollt, und folgt dem Hell/Dunkel-Schalter der Seite. Er läuft dort in der schlichten Oberfläche (<span class="mono">?ui=schlicht</span>): 3D, Grundriss und aufklappbare Einstellungen.</p></div><div class="col"><p>Im CMS steuert das Feld <strong>„Vorschau im GDL Web Viewer“</strong> die erste Ansicht: automatisch, 3D, Grundriss, Dialog oder aus. Bibliotheken mit öffentlichen Beispielobjekten lassen sich als offen markieren — dann zeigt der Viewer auch Meldungen mit Zeilennummern.</p></div></div>
+    <div class="cols"><div class="col"><p>Möglich ist die Vorschau auch in GDL-Referenzen oder Kompendien wie z. B. selfGDL.de: Jede Befehlsseite mit eingetragenem GDL-Objekt zeigt unten den Abschnitt <strong>Vorschau</strong>. Der Viewer lädt, sobald man dorthin scrollt, und folgt dem Hell/Dunkel-Schalter der Seite. Er läuft dort in der schlichten Oberfläche (<span class="mono">?ui=schlicht</span>): 3D, Grundriss und aufklappbare Einstellungen.</p></div><div class="col"><p>Im CMS steuert das Feld <strong>„Vorschau im GDL Viewer“</strong> die erste Ansicht: automatisch, 3D, Grundriss, Dialog oder aus. Bibliotheken mit öffentlichen Beispielobjekten lassen sich als offen markieren — dann zeigt der Viewer auch Meldungen mit Zeilennummern.</p></div></div>
     <figure class="fig"><div class="fig__wrap"><img src="assets/selfgdl-vorschau.png" alt="Vorschau auf der Befehlsseite zu BLOCK in einem GDL-Kompendium, schlichte Oberfläche, helles Thema."></div><figcaption class="figcap"><div class="full"><b>Abb. 07.1</b> · Vorschau auf der Befehlsseite zu BLOCK in einem GDL-Kompendium, schlichte Oberfläche, helles Thema.</div></figcaption></figure>
     <div class="box box--info"><span class="box__label">INFO</span><p>Liegen Viewer und einbettende Seite beim selben Betreiber, werden keine Daten an Dritte übertragen.</p></div>
 
@@ -403,7 +403,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap08">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>08</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>08 OBJEKTE BEREITSTELLEN</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>08 OBJEKTE BEREITSTELLEN</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Bibliotheken aus Quellpfaden</h2>
@@ -416,7 +416,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>08</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>08 OBJEKTE BEREITSTELLEN</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>08 OBJEKTE BEREITSTELLEN</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Sammlungen und Verwaltung</h2>
@@ -430,7 +430,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>08</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>08 OBJEKTE BEREITSTELLEN</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>08 OBJEKTE BEREITSTELLEN</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Links und iframe-Code</h2>
@@ -445,12 +445,12 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap09">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>09</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>09 LIVE-VORSCHAU IN VS CODE</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>09 LIVE-VORSCHAU IN VS CODE</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Speichern und sofort sehen</h2>
     <p class="lead">Die Erweiterung <strong>GDL Viewer</strong> für VS Code zeigt das Objekt der aktiven GDL-Datei neben dem Editor — 3D, Grundriss und Einstellungsdialog, gerechnet direkt aus dem Quellordner, ohne Kompilieren.</p>
-    <div class="steps"><div class="step"><b>1</b><div><h4>Installieren</h4><p><span class="mono">code --install-extension gdl-web-viewer-darwin-arm64-&lt;Version&gt;.vsix</span> — ein Paket je Plattform, Server und PHP inklusive.</p></div></div><div class="step"><b>2</b><div><h4>Vorschau öffnen</h4><p>Auge-Symbol oben rechts im Editor einer <span class="mono">.gdl</span>-Datei, „GDL-Vorschau“ in der Statusleiste oder <span class="mono">⇧⌘P</span> → <strong>GDL Web Viewer: Vorschau öffnen</strong>. Der Server startet mit.</p></div></div><div class="step"><b>3</b><div><h4>Skript speichern</h4><p>Jedes Speichern rechnet neu; eingestellte Werte bleiben. Die Vorschau folgt dem Editor, Makros desselben Projekts lassen das Objekt stehen.</p></div></div><div class="step"><b>4</b><div><h4>Meldungen</h4><p>Fehler als rote Wellenlinie in der Skriptzeile (auch im Makro), unbekannte Befehle gelb, <span class="mono">PRINT</span> im Ausgabefenster.</p></div></div><div class="step"><b>5</b><div><h4>Zur Quelle springen</h4><p>Ein Klick auf Körper, Grundrisslinie oder einen Eintrag unter „Hinweise“ öffnet das Skript — auch im Makro — an der erzeugenden Zeile. Im Browser nennt die Statusleiste Skript und Zeile (nur bei offenen Quellen).</p></div></div></div>
+    <div class="steps"><div class="step"><b>1</b><div><h4>Installieren</h4><p><span class="mono">code --install-extension gdl-viewer-darwin-arm64-&lt;Version&gt;.vsix</span> — ein Paket je Plattform, Server und PHP inklusive.</p></div></div><div class="step"><b>2</b><div><h4>Vorschau öffnen</h4><p>Auge-Symbol oben rechts im Editor einer <span class="mono">.gdl</span>-Datei, „GDL-Vorschau“ in der Statusleiste oder <span class="mono">⇧⌘P</span> → <strong>GDL Viewer: Vorschau öffnen</strong>. Der Server startet mit.</p></div></div><div class="step"><b>3</b><div><h4>Skript speichern</h4><p>Jedes Speichern rechnet neu; eingestellte Werte bleiben. Die Vorschau folgt dem Editor, Makros desselben Projekts lassen das Objekt stehen.</p></div></div><div class="step"><b>4</b><div><h4>Meldungen</h4><p>Fehler als rote Wellenlinie in der Skriptzeile (auch im Makro), unbekannte Befehle gelb, <span class="mono">PRINT</span> im Ausgabefenster.</p></div></div><div class="step"><b>5</b><div><h4>Zur Quelle springen</h4><p>Ein Klick auf Körper, Grundrisslinie oder einen Eintrag unter „Hinweise“ öffnet das Skript — auch im Makro — an der erzeugenden Zeile. Im Browser nennt die Statusleiste Skript und Zeile (nur bei offenen Quellen).</p></div></div></div>
     <figure class="fig"><div class="fig__wrap"><img src="assets/viewer-vscode.png" alt="Die Vorschau in VS Code, dunkles Thema: Sie steht als Reiter neben dem Editor. Hinweise nennen ihre Anzahl, ein Klick springt zur Skriptzeile."></div><figcaption class="figcap"><div class="full"><b>Abb. 09.1</b> · Die Vorschau in VS Code, dunkles Thema: Sie steht als Reiter neben dem Editor. Hinweise nennen ihre Anzahl, ein Klick springt zur Skriptzeile.</div></figcaption></figure>
 
   </div>
@@ -459,11 +459,11 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>09</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>09 LIVE-VORSCHAU IN VS CODE</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>09 LIVE-VORSCHAU IN VS CODE</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Einstellungen und Sicherheit</h2>
-    <div class="tblhead">EINSTELLUNGEN (BENUTZEREINSTELLUNGEN VON VS CODE)</div><table><thead><tr><th>EINSTELLUNG gdlWebViewer.…</th><th>WIRKUNG · VORGABE</th></tr></thead><tbody><tr><td class="mono">.sourceRoot</td><td>Freigegebene Ordner mit den GDL-Projekten, einer oder eine Liste; der Server zeigt nur Objekte darunter · liegt ein Objekt außerhalb, gibt ein Klick in der Meldung seinen Ordner frei</td></tr><tr><td class="mono">.serverScript</td><td>Leer: der mitgelieferte Vorschau-Server · sonst ein eigenes Startskript, z. B. <span class="mono">server/bin/dev-viewer.sh</span> · leer</td></tr><tr><td class="mono">.port</td><td>Port des Vorschau-Servers auf 127.0.0.1 · 8090</td></tr><tr><td class="mono">.followEditor</td><td>Vorschau folgt dem aktiven Editor; Makros desselben Projekts lassen das Objekt stehen · an</td></tr><tr><td class="mono">.autoOpen</td><td>Vorschau öffnet sich selbst, sobald ein Skript aus einem Quellordner aktiv wird · aus</td></tr></tbody></table>
+    <div class="tblhead">EINSTELLUNGEN (BENUTZEREINSTELLUNGEN VON VS CODE)</div><table><thead><tr><th>EINSTELLUNG gdlViewer.…</th><th>WIRKUNG · VORGABE</th></tr></thead><tbody><tr><td class="mono">.sourceRoot</td><td>Freigegebene Ordner mit den GDL-Projekten, einer oder eine Liste; der Server zeigt nur Objekte darunter · liegt ein Objekt außerhalb, gibt ein Klick in der Meldung seinen Ordner frei</td></tr><tr><td class="mono">.serverScript</td><td>Leer: der mitgelieferte Vorschau-Server · sonst ein eigenes Startskript, z. B. <span class="mono">server/bin/dev-viewer.sh</span> · leer</td></tr><tr><td class="mono">.port</td><td>Port des Vorschau-Servers auf 127.0.0.1 · 8090</td></tr><tr><td class="mono">.followEditor</td><td>Vorschau folgt dem aktiven Editor; Makros desselben Projekts lassen das Objekt stehen · an</td></tr><tr><td class="mono">.autoOpen</td><td>Vorschau öffnet sich selbst, sobald ein Skript aus einem Quellordner aktiv wird · aus</td></tr></tbody></table>
     <div class="cols"><div class="col"><p><strong>Anordnung:</strong> In VS Code liegen Dialog, 3D und Grundriss übereinander. Die Schalter <strong>Dialog · 3D · Grundriss</strong> in der Werkzeugleiste (Tasten 0 · 1 · 2) blenden jeden Bereich ein und aus — alle drei, zwei oder einer; einer bleibt immer. Die Wahl merkt sich die Vorschau.</p><div class="box box--info"><span class="box__label">INFO</span><p>Nur lokal: Der Server antwortet nur auf 127.0.0.1 und zeigt nur Objekte unter dem Projektordner. Startskript und Projektordner gelten nur aus den Benutzereinstellungen — ein geöffneter Arbeitsbereich kann kein Startskript vorgeben.</p></div></div><div class="col"><figure class="fig"><div class="fig__wrap"><img src="assets/viewer_vs_code_neu.png" alt="VS-Code-Vorschau, helles Thema: Dialog und 3D übereinander."></div><figcaption class="figcap"><div class="full"><b>Abb. 09.2</b> · VS-Code-Vorschau, helles Thema: Dialog und 3D übereinander.</div></figcaption></figure></div></div>
 
   </div>
@@ -472,7 +472,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap10">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>10</span></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>10 ORDNER ÖFFNEN</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>10 ORDNER ÖFFNEN</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Eigene Objekte ohne Installation</h2>
@@ -487,7 +487,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap11">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>11</span></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>11 GRENZEN UND MELDUNGEN</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>11 GRENZEN UND MELDUNGEN</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Was der Viewer (noch) nicht kann</h2>
@@ -500,7 +500,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap12">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>12</span></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>12 AUSLIEFERUNG UND BETRIEB</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>12 AUSLIEFERUNG UND BETRIEB</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Paket bauen, sicher ausliefern</h2>
@@ -514,7 +514,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>12</span></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>12 AUSLIEFERUNG UND BETRIEB</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>12 AUSLIEFERUNG UND BETRIEB</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">App und Erweiterung bauen</h2>
@@ -528,13 +528,13 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap13">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>13</span></i><i></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>13 KURZREFERENZ</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>13 KURZREFERENZ</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Der Viewer auf einen Blick</h2>
     <div class="cols"><div class="col"><div class="tblhead">ADRESSE</div><div class="kv"><span>?gsm= · ?id=</span><b>Objekt</b><span>?ordner=</span><b>Sammlungen</b><span>?embed=1</span><b>eingebettet</b><span>?start=</span><b>auto · 3d · 2d · dialog</b><span>?theme= · ?lang=</span><b>light · dark · en</b><span>?src=</span><b>Live-Vorschau</b></div></div><div class="col"><div class="tblhead">MAUS</div><div class="kv"><span>Linke Taste</span><b>drehen</b><span>Rad</span><b>zoom</b><span>Rechte Taste</span><b>verschieben</b><span>Pinker Hotspot</span><b>Wert ziehen</b><span>Klick auf Teil</span><b>Skriptzeile (VS Code)</b></div></div></div>
     <div class="cols"><div class="col"><div class="tblhead">TASTATUR</div><div class="kv"><span>0 · 1 · 2</span><b>Dialog (Stapel) · 3D · Grundriss</b><span>F</span><b>einpassen</b><span>W · H · M</span><b>Wand · Hotspots · Bemaßung</b><span>L</span><b>Schatten</b></div></div><div class="col"><div class="tblhead">&nbsp;</div><div class="kv"><span>/</span><b>Parameter suchen</b><span>Strg Z · Strg ⇧ Z</span><b>rückgängig · wiederholen</b><span>T · ?</span><b>hell/dunkel · Kürzel</b><span>⌘O · ⌘1 · ⌘2</span><b>App: Ordner · Viewer · Verwaltung</b></div></div></div>
-    <div class="tblhead">BEFEHLE IM TERMINAL</div><table><thead><tr><th>BEFEHL</th><th>ZWECK</th></tr></thead><tbody><tr><td class="mono">herd link GDL_Web_Viewer · npm run build</td><td>Lokal einrichten: http://GDL_Web_Viewer.test</td></tr><tr><td class="mono">php bin/sync-sources.php</td><td>Quellen aus der config.json abgleichen</td></tr><tr><td class="mono">php bin/admin-password.php</td><td>Passwort der Verwaltung als Hash für die config.json</td></tr><tr><td class="mono">deploy-config/build-viewer.sh · npm run test:ui</td><td>Paket für den Webserver · Oberflächentest</td></tr><tr><td class="mono">desktop/build.sh · build-standalone.sh</td><td>App · VS-Code-Pakete bauen (Kapitel 12)</td></tr></tbody></table>
+    <div class="tblhead">BEFEHLE IM TERMINAL</div><table><thead><tr><th>BEFEHL</th><th>ZWECK</th></tr></thead><tbody><tr><td class="mono">herd link gdl-viewer · npm run build</td><td>Lokal einrichten: http://gdl-viewer.test</td></tr><tr><td class="mono">php bin/sync-sources.php</td><td>Quellen aus der config.json abgleichen</td></tr><tr><td class="mono">php bin/admin-password.php</td><td>Passwort der Verwaltung als Hash für die config.json</td></tr><tr><td class="mono">deploy-config/build-viewer.sh · npm run test:ui</td><td>Paket für den Webserver · Oberflächentest</td></tr><tr><td class="mono">desktop/build.sh · build-standalone.sh</td><td>App · VS-Code-Pakete bauen (Kapitel 12)</td></tr></tbody></table>
 
   </div>
   <div class="runfoot"><span>Kurzreferenz · zum Ausdrucken</span><span class="no"></span></div>
@@ -542,11 +542,11 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap14">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>14</span></i><i></i><i></i><i></i></div>
-  <div class="runhead"><b>14 GLOSSAR</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>14 GLOSSAR</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Begriffe</h2>
-    <div class="tblhead">BEGRIFFE</div><table><thead><tr><th>BEGRIFF</th><th>BEDEUTUNG</th></tr></thead><tbody><tr><td>AGPL-3.0</td><td>GNU Affero General Public License 3.0, die Lizenz des Viewers (Kapitel 15)</td></tr><tr><td>API</td><td>Schnittstelle des Servers (<span class="mono">api.php</span>); liefert nur Ergebnisse, nie Quelltext</td></tr><tr><td>Bibliothek</td><td>Alle Objekte eines GDL-Projekts oder Quellordners, Makros eingeschlossen</td></tr><tr><td>config.json</td><td>Einstellungsdatei des Viewers: Quellpfade, Hauptordner, Verwaltung, Einbetten (Kapitel 03)</td></tr><tr><td>CSG</td><td>Boolesche Körperoperation (Schnitte, Gruppen) — im Browser berechnet</td></tr><tr><td>CSP</td><td>Sicherheitsregel des Browsers; legt fest, wer den Viewer einbetten darf</td></tr><tr><td>Hauptordner</td><td>Ordner, dessen Unterordner die Sammlungen sind: <span class="mono">bibliothek/</span> auf dem Server, in der App frei gewählt</td></tr><tr><td>HSF</td><td>Hierarchisches Quellformat von Graphisoft (scripts/, paramlist.xml)</td></tr><tr><td>LP_XMLConverter</td><td>Graphisoft-Werkzeug zum Umwandeln von GSM, XML und HSF; Teil von Archicad, auch kostenlos unter <a class="mono" href="https://github.com/GRAPHISOFT/archicad-api-devkit/releases">github.com/GRAPHISOFT/archicad-api-devkit</a></td></tr><tr><td>LCF</td><td>Bibliothekscontainer von Archicad; die App packt ihn mit dem LP_XMLConverter aus</td></tr><tr><td>Live-Vorschau</td><td>Lokaler Modus, der Quellen direkt aus dem Quellordner liest</td></tr><tr><td>Offene Quellen</td><td>Bibliothek mit öffentlichen Skripten (z. B. Beispielobjekte einer GDL-Referenz) oder eigener Upload</td></tr><tr><td>Platzierbar</td><td><span class="mono">IsPlaceable</span>; nur solche Objekte erscheinen in der Auswahl</td></tr><tr><td>Sammlung</td><td>Ein Ordner unter dem Hauptordner, im Viewer eine Gruppe der Objektwahl; sichtbar oder ausgeblendet</td></tr><tr><td>Verwaltung</td><td><span class="mono">admin.html</span>: Sammlungen, Hochladen, Sichtbarkeit, Links und iframe-Code (Kapitel 08)</td></tr><tr><td>VS-Code-Erweiterung</td><td>Zusatzmodul für VS Code; hier <span class="mono">gdl-joe.gdl-web-viewer</span> mit der Live-Vorschau (Kapitel 09)</td></tr><tr><td>Webview</td><td>Ansicht innerhalb von VS Code, in der die Erweiterung den Viewer zeigt</td></tr><tr><td>Text-Add-on</td><td>GDL-Erweiterung von Archicad zum Lesen und Schreiben von Textdateien (<span class="mono">OPEN</span>, <span class="mono">INPUT</span>, <span class="mono">OUTPUT</span>, <span class="mono">CLOSE</span>); der Viewer bietet geschriebene Dateien zum Herunterladen an</td></tr></tbody></table>
+    <div class="tblhead">BEGRIFFE</div><table><thead><tr><th>BEGRIFF</th><th>BEDEUTUNG</th></tr></thead><tbody><tr><td>AGPL-3.0</td><td>GNU Affero General Public License 3.0, die Lizenz des Viewers (Kapitel 15)</td></tr><tr><td>API</td><td>Schnittstelle des Servers (<span class="mono">api.php</span>); liefert nur Ergebnisse, nie Quelltext</td></tr><tr><td>Bibliothek</td><td>Alle Objekte eines GDL-Projekts oder Quellordners, Makros eingeschlossen</td></tr><tr><td>config.json</td><td>Einstellungsdatei des Viewers: Quellpfade, Hauptordner, Verwaltung, Einbetten (Kapitel 03)</td></tr><tr><td>CSG</td><td>Boolesche Körperoperation (Schnitte, Gruppen) — im Browser berechnet</td></tr><tr><td>CSP</td><td>Sicherheitsregel des Browsers; legt fest, wer den Viewer einbetten darf</td></tr><tr><td>Hauptordner</td><td>Ordner, dessen Unterordner die Sammlungen sind: <span class="mono">bibliothek/</span> auf dem Server, in der App frei gewählt</td></tr><tr><td>HSF</td><td>Hierarchisches Quellformat von Graphisoft (scripts/, paramlist.xml)</td></tr><tr><td>LP_XMLConverter</td><td>Graphisoft-Werkzeug zum Umwandeln von GSM, XML und HSF; Teil von Archicad, auch kostenlos unter <a class="mono" href="https://github.com/GRAPHISOFT/archicad-api-devkit/releases">github.com/GRAPHISOFT/archicad-api-devkit</a></td></tr><tr><td>LCF</td><td>Bibliothekscontainer von Archicad; die App packt ihn mit dem LP_XMLConverter aus</td></tr><tr><td>Live-Vorschau</td><td>Lokaler Modus, der Quellen direkt aus dem Quellordner liest</td></tr><tr><td>Offene Quellen</td><td>Bibliothek mit öffentlichen Skripten (z. B. Beispielobjekte einer GDL-Referenz) oder eigener Upload</td></tr><tr><td>Platzierbar</td><td><span class="mono">IsPlaceable</span>; nur solche Objekte erscheinen in der Auswahl</td></tr><tr><td>Sammlung</td><td>Ein Ordner unter dem Hauptordner, im Viewer eine Gruppe der Objektwahl; sichtbar oder ausgeblendet</td></tr><tr><td>Verwaltung</td><td><span class="mono">admin.html</span>: Sammlungen, Hochladen, Sichtbarkeit, Links und iframe-Code (Kapitel 08)</td></tr><tr><td>VS-Code-Erweiterung</td><td>Zusatzmodul für VS Code; hier <span class="mono">gdl-joe.gdl-viewer</span> mit der Live-Vorschau (Kapitel 09)</td></tr><tr><td>Webview</td><td>Ansicht innerhalb von VS Code, in der die Erweiterung den Viewer zeigt</td></tr><tr><td>Text-Add-on</td><td>GDL-Erweiterung von Archicad zum Lesen und Schreiben von Textdateien (<span class="mono">OPEN</span>, <span class="mono">INPUT</span>, <span class="mono">OUTPUT</span>, <span class="mono">CLOSE</span>); der Viewer bietet geschriebene Dateien zum Herunterladen an</td></tr></tbody></table>
 
   </div>
   <div class="runfoot"><span>14 Glossar</span><span class="no"></span></div>
@@ -554,7 +554,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap15">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>15</span></i><i></i><i></i></div>
-  <div class="runhead"><b>15 LIEFERUMFANG, LIZENZ, KONTAKT</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>15 LIEFERUMFANG, LIZENZ, KONTAKT</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Lieferumfang, Lizenz, Kontakt</h2>
@@ -575,7 +575,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap16">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>16</span></i><i></i></div>
-  <div class="runhead"><b>16 ANHANG: GDL-BEFEHLE</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>16 ANHANG: GDL-BEFEHLE</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Unterstützte GDL-Befehle</h2>
@@ -589,7 +589,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>16</span></i><i></i></div>
-  <div class="runhead"><b>16 ANHANG: GDL-BEFEHLE</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>16 ANHANG: GDL-BEFEHLE</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 <div class="tblhead">3D Basic</div><table><thead><tr><th>GRUPPE</th><th>BEFEHLE</th></tr></thead><tbody><tr><td>Planare</td><td><span class="mono">PLANE</span> · <span class="mono">PLANE_</span> · <span class="mono">POLY</span> · <span class="mono">POLY_</span> · <span class="mono">ARC</span> · <span class="mono">CIRCLE</span> · <span class="mono">LIN_</span> · <span class="mono">RECT</span></td></tr><tr><td>Primitive</td><td><span class="mono">BASE</span> · <span class="mono">BODY</span> · <span class="mono">COOR</span> (Texturprojektion nicht ausgewertet) · <span class="mono">COOR{2}</span> (Texturprojektion nicht ausgewertet) · <span class="mono">COOR{3}</span> (Texturprojektion nicht ausgewertet) · <span class="mono">EDGE</span> · <span class="mono">PGON</span> · <span class="mono">PIPG</span> · <span class="mono">TEVE</span> (Texturkoordinaten nicht ausgewertet) · <span class="mono">VECT</span> (Normale wird neu berechnet) · <span class="mono">VERT</span></td></tr><tr><td>Schnittbefehle</td><td><span class="mono">CUTPLANE</span> · <span class="mono">CUTPLANE{2}</span> · <span class="mono">CUTPLANE{3}</span> · <span class="mono">CUTPOLY</span> · <span class="mono">CUTPOLYA</span> · <span class="mono">CUTFORM</span> · <span class="mono">CUTFORM{2}</span> · <span class="mono">CUTSHAPE</span> · <span class="mono">WALLHOLE</span> (ohne Wirkung: schneidet nur die Wand) · <span class="mono">WALLNICHE</span> (ohne Wirkung: schneidet nur die Wand)</td></tr><tr><td>Solidbefehle</td><td><span class="mono">GROUP</span> · <span class="mono">ADDGROUP</span> · <span class="mono">ADDGROUP{2}</span> (Stift und Material neuer Kanten nicht ausgewertet) · <span class="mono">ADDGROUP{3}</span> (Stift und Material neuer Kanten nicht ausgewertet) · <span class="mono">ISECTGROUP</span> · <span class="mono">ISECTGROUP{2}</span> (Stift und Material neuer Kanten nicht ausgewertet) · <span class="mono">ISECTGROUP{3}</span> (Stift und Material neuer Kanten nicht ausgewertet) · <span class="mono">SUBGROUP</span> · <span class="mono">SUBGROUP{2}</span> (Stift und Material neuer Kanten nicht ausgewertet) · <span class="mono">SUBGROUP{3}</span> (Stift und Material neuer Kanten nicht ausgewertet) · <span class="mono">SWEEPGROUP</span> (Farbe/Material der neuen Flächen ({3}+) nicht ausgewertet) · <span class="mono">SWEEPGROUP{2}</span> (Farbe/Material der neuen Flächen ({3}+) nicht ausgewertet) · <span class="mono">SWEEPGROUP{3}</span> (Farbe/Material der neuen Flächen ({3}+) nicht ausgewertet) · <span class="mono">SWEEPGROUP{4}</span> (Farbe/Material der neuen Flächen ({3}+) nicht ausgewertet) · <span class="mono">SWEEPGROUP{5}</span> (Farbe/Material der neuen Flächen ({3}+) nicht ausgewertet) · <span class="mono">PLACEGROUP</span> · <span class="mono">KILLGROUP</span></td></tr><tr><td>Diverse</td><td><span class="mono">TEXT</span> (3D: Umrisse aus der Browserschrift) · <span class="mono">LIGHT</span> (ohne Wirkung: nur Fotorendering) · <span class="mono">PICTURE</span> (Maske nicht ausgewertet) · <span class="mono">HOTSPOT</span> · <span class="mono">HOTLINE</span> (nicht ausgewertet (Bearbeitungshilfe)) · <span class="mono">HOTARC</span> (nicht ausgewertet (Bearbeitungshilfe))</td></tr></tbody></table><div class="tblhead">3D Körper</div><table><thead><tr><th>GRUPPE</th><th>BEFEHLE</th></tr></thead><tbody><tr><td>Grundkörper</td><td><span class="mono">BLOCK</span> · <span class="mono">CYLIND</span> · <span class="mono">CONE</span> · <span class="mono">SPHERE</span> · <span class="mono">ELLIPS</span> · <span class="mono">ELBOW</span> · <span class="mono">ARMC</span> · <span class="mono">ARME</span></td></tr><tr><td>Prismen</td><td><span class="mono">PRISM</span> · <span class="mono">PRISM_</span> · <span class="mono">CPRISM_</span> · <span class="mono">CPRISM_{2}</span> · <span class="mono">CPRISM_{3}</span> · <span class="mono">CPRISM_{4}</span> · <span class="mono">BPRISM_</span> · <span class="mono">FPRISM_</span> · <span class="mono">HPRISM_</span> · <span class="mono">SPRISM_</span> · <span class="mono">SPRISM_{2}</span> · <span class="mono">SPRISM_{3}</span> · <span class="mono">SPRISM_{4}</span></td></tr><tr><td>Komplexe</td><td><span class="mono">SLAB</span> · <span class="mono">SLAB_</span> · <span class="mono">CSLAB_</span> · <span class="mono">BEAM</span> · <span class="mono">MESH</span></td></tr><tr><td>aus Polylinien</td><td><span class="mono">PYRAMID</span> · <span class="mono">RULED</span> · <span class="mono">RULED{2}</span> · <span class="mono">EXTRUDE</span> · <span class="mono">SWEEP</span> · <span class="mono">TUBE</span> · <span class="mono">TUBEA</span> · <span class="mono">TUBE{2}</span> · <span class="mono">MASS</span> · <span class="mono">MASS{2}</span> · <span class="mono">COONS</span> · <span class="mono">EXTRUDEDSHELL</span> (Seitenmaterialien 2–4 nicht ausgewertet) · <span class="mono">EXTRUDEDSHELL{2}</span> (Seitenmaterialien 2–4 nicht ausgewertet) · <span class="mono">EXTRUDEDSHELL{3}</span> (Seitenmaterialien 2–4 nicht ausgewertet) · <span class="mono">COONS{2}</span></td></tr></tbody></table>
   </div>
@@ -598,7 +598,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>16</span></i><i></i></div>
-  <div class="runhead"><b>16 ANHANG: GDL-BEFEHLE</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>16 ANHANG: GDL-BEFEHLE</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 <div class="tblhead">3D Körper (Fortsetzung)</div><table><thead><tr><th>GRUPPE</th><th>BEFEHLE</th></tr></thead><tbody><tr><td>Rotationskörper</td><td><span class="mono">REVOLVE</span> · <span class="mono">REVOLVE{2}</span> · <span class="mono">REVOLVE{3}</span> · <span class="mono">REVOLVE{4}</span> · <span class="mono">REVOLVE{5}</span> · <span class="mono">REVOLVEDSHELL</span> (Seitenmaterialien 2–4 nicht ausgewertet; negativer Drehwinkel: Endflächen radial) · <span class="mono">REVOLVEDSHELL{2}</span> (Seitenmaterialien 2–4 nicht ausgewertet; negativer Drehwinkel: Endflächen radial) · <span class="mono">REVOLVEDSHELL{3}</span> (Seitenmaterialien 2–4 nicht ausgewertet; negativer Drehwinkel: Endflächen radial) · <span class="mono">REVOLVEDSHELLANGULAR</span> (Seitenmaterialien 2–4 nicht ausgewertet) · <span class="mono">REVOLVEDSHELLANGULAR{2}</span> (Seitenmaterialien 2–4 nicht ausgewertet) · <span class="mono">REVOLVEDSHELLANGULAR{3}</span> (Seitenmaterialien 2–4 nicht ausgewertet)</td></tr></tbody></table><div class="tblhead">Non-Geo Scripte</div><table><thead><tr><th>GRUPPE</th><th>BEFEHLE</th></tr></thead><tbody><tr><td>Parameter Script</td><td><span class="mono">VALUES</span> · <span class="mono">VALUES{2}</span> · <span class="mono">PARAMETERS</span> · <span class="mono">HIDEPARAMETER</span> · <span class="mono">LOCK</span></td></tr><tr><td>UI Script</td><td><span class="mono">UI_DIALOG</span> · <span class="mono">UI_PAGE</span> · <span class="mono">UI_CURRENT_PAGE</span> · <span class="mono">UI_BUTTON</span> · <span class="mono">UI_SEPARATOR</span> · <span class="mono">UI_GROUPBOX</span> · <span class="mono">UI_PICT</span> · <span class="mono">UI_STYLE</span> · <span class="mono">UI_TEXTSTYLE_INFIELD</span> · <span class="mono">UI_TEXTSTYLE_INFIELD{2}</span> · <span class="mono">UI_OUTFIELD</span> · <span class="mono">UI_INFIELD</span> · <span class="mono">UI_INFIELD{2}</span> · <span class="mono">UI_INFIELD{3}</span> · <span class="mono">UI_INFIELD{4}</span> · <span class="mono">UI_TOOLTIP</span> · <span class="mono">UI_PICT_BUTTON</span> · <span class="mono">UI_RADIOBUTTON</span> · <span class="mono">UI_RADIOBUTTON{2}</span> · <span class="mono">UI_COLORPICKER</span> · <span class="mono">UI_COLORPICKER{2}</span> · <span class="mono">UI_SLIDER</span> · <span class="mono">UI_SLIDER{2}</span> · <span class="mono">UI_LISTFIELD</span> · <span class="mono">UI_CUSTOM_POPUP_INFIELD</span> · <span class="mono">UI_CUSTOM_POPUP_INFIELD{2}</span> · <span class="mono">UI_CUSTOM_POPUP_LISTITEM</span> · <span class="mono">UI_CUSTOM_POPUP_LISTITEM{2}</span> · <span class="mono">UI_LISTITEM</span> · <span class="mono">UI_LISTITEM{2}</span> · <span class="mono">UI_PICT_PUSHCHECKBUTTON</span> · <span class="mono">UI_PICT_PUSHCHECKBUTTON{2}</span> · <span class="mono">UI_PICT_RADIOBUTTON</span> · <span class="mono">UI_PICT_RADIOBUTTON{2}</span></td></tr></tbody></table><div class="tblhead">Funktionen</div><table><thead><tr><th>GRUPPE</th><th>BEFEHLE</th></tr></thead><tbody><tr><td>Arithmetische</td><td><span class="mono">ABS</span> · <span class="mono">CEIL</span> · <span class="mono">INT</span> · <span class="mono">FRA</span> · <span class="mono">ROUND_INT</span> · <span class="mono">SGN</span></td></tr><tr><td>Kreisfunktionen</td><td><span class="mono">SIN</span> · <span class="mono">COS</span> · <span class="mono">TAN</span> · <span class="mono">ASN</span> · <span class="mono">ACS</span> · <span class="mono">ATN</span> · <span class="mono">PI</span></td></tr><tr><td>Mathematische</td><td><span class="mono">EXP</span> · <span class="mono">LGT</span> · <span class="mono">LOG</span> · <span class="mono">SQR</span></td></tr><tr><td>Statistische</td><td><span class="mono">MAX</span> · <span class="mono">MIN</span> · <span class="mono">RND</span></td></tr><tr><td>String</td><td><span class="mono">STR</span> · <span class="mono">STR{2}</span> · <span class="mono">SPLIT</span> · <span class="mono">STW</span> · <span class="mono">STRLEN</span> · <span class="mono">STRSTR</span> · <span class="mono">STRSUB</span> · <span class="mono">STRTOUPPER</span> · <span class="mono">STRTOLOWER</span></td></tr><tr><td>Array</td><td><span class="mono">VARDIM1</span> · <span class="mono">VARDIM2</span></td></tr><tr><td>Binäre</td><td><span class="mono">BITSET</span> · <span class="mono">BITTEST</span> · <span class="mono">NOT</span></td></tr></tbody></table>
   </div>
@@ -607,7 +607,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>16</span></i><i></i></div>
-  <div class="runhead"><b>16 ANHANG: GDL-BEFEHLE</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>16 ANHANG: GDL-BEFEHLE</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 <div class="tblhead">Funktionen (Fortsetzung)</div><table><thead><tr><th>GRUPPE</th><th>BEFEHLE</th></tr></thead><tbody><tr><td>Spezial</td><td><span class="mono">REQ</span> · <span class="mono">REQUEST</span> (nur ein Teil der Abfragen) · <span class="mono">REQUEST{2}</span> (nur ein Teil der Abfragen) · <span class="mono">IND</span> · <span class="mono">VARTYPE</span> · <span class="mono">NTR</span> · <span class="mono">LIBRARYGLOBAL</span> (Tabelle + MVO-Objekte) · <span class="mono">PARVALUE_DESCRIPTION</span></td></tr><tr><td>Dictionaries</td><td><span class="mono">DICT</span> · <span class="mono">HASKEY</span> · <span class="mono">REMOVEKEY</span></td></tr></tbody></table><div class="tblhead">Steuerbefehle</div><table><thead><tr><th>GRUPPE</th><th>BEFEHLE</th></tr></thead><tbody><tr><td>Programmablauf</td><td><span class="mono">GOTO</span> · <span class="mono">GOSUB</span> · <span class="mono">END_EXIT</span> · <span class="mono">IF_THEN_ELSE_ENDIF</span> · <span class="mono">BREAKPOINT</span> (ohne Wirkung: Debugger)</td></tr><tr><td>Schleifen</td><td><span class="mono">FOR</span> · <span class="mono">DO_WHILE</span> · <span class="mono">REPEAT_UNTIL</span> · <span class="mono">WHILE_DO_ENDWHILE</span></td></tr><tr><td>Ext. Verbindung</td><td><span class="mono">PRINT</span> · <span class="mono">OPEN</span> (nur TEXT-Add-on) · <span class="mono">INPUT</span> (nur Textdateien der Bibliothek (OPEN … LIBRARY)) · <span class="mono">OUTPUT</span> · <span class="mono">CLOSE</span> · <span class="mono">CALL</span></td></tr><tr><td>Umgebung</td><td><span class="mono">FILE_DEPENDENCE</span> (ohne Wirkung: Archivierung) · <span class="mono">APPLICATION_QUERY</span> (liefert 0)</td></tr></tbody></table><div class="tblhead">Attribute</div><table><thead><tr><th>GRUPPE</th><th>BEFEHLE</th></tr></thead><tbody><tr><td>Allgemein</td><td><span class="mono">PEN</span> · <span class="mono">RESOL</span> · <span class="mono">RADIUS</span> · <span class="mono">TOLER</span> · <span class="mono">MODEL</span> (gelesen, nicht ausgewertet) · <span class="mono">SHADOW</span> (gelesen, nicht ausgewertet) · <span class="mono">DRAWINDEX</span> (gelesen, nicht ausgewertet) · <span class="mono">SET</span> (STYLE/MATERIAL/FILL/LINE_TYPE/BUILDING_MATERIAL)</td></tr><tr><td>Linien</td><td><span class="mono">SET LINE_TYPE</span> · <span class="mono">LINE_PROPERTY</span> (gelesen, nicht ausgewertet) · <span class="mono">DEFINE_LINE_TYPE</span> · <span class="mono">DEFINE_SYMBOL_LINE</span> (als Volllinie)</td></tr><tr><td>Schraffuren</td><td><span class="mono">SET FILL</span> · <span class="mono">DEFINE_FILL</span> · <span class="mono">DEFINE_FILLA</span> · <span class="mono">DEFINE_SYMBOL_FILL</span> (Symbol als Bitmuster) · <span class="mono">DEFINE_EMPTY_FILL</span> · <span class="mono">DEFINE_SOLID_FILL</span> · <span class="mono">DEFINE LINEAR_GRADIENT_FILL</span> (als Vollfläche) · <span class="mono">DEFINE RADIAL_GRADIENT_FILL</span> (als Vollfläche) · <span class="mono">DEFINE TRANSLUCENT_FILL</span> (als Bitmuster) · <span class="mono">DEFINE IMAGE_FILL</span> (als Bitmuster) · <span class="mono">FILLTYPES_MASK</span> (gelesen, nicht ausgewertet) · <span class="mono">SECT_FILL</span> (ohne Wirkung: nur Schnittfenster)</td></tr><tr><td>Materialien</td><td><span class="mono">SET MATERIAL</span> · <span class="mono">DEFINE_MATERIAL</span> · <span class="mono">DEFINE_MATERIAL_BASED_ON</span> · <span class="mono">DEFINE_TEXTURE</span></td></tr><tr><td>Baustoffe</td><td><span class="mono">SET BUILDING_MATERIAL</span></td></tr><tr><td>Text</td><td><span class="mono">SET STYLE</span> · <span class="mono">DEFINE STYLE</span> · <span class="mono">DEFINE_STYLE{2}</span> · <span class="mono">TEXTBLOCK</span> · <span class="mono">PARAGRAPH</span></td></tr></tbody></table>
   </div>
@@ -616,7 +616,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active"><span>16</span></i><i></i></div>
-  <div class="runhead"><b>16 ANHANG: GDL-BEFEHLE</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>16 ANHANG: GDL-BEFEHLE</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 <div class="tblhead">Attribute (Fortsetzung)</div><table><thead><tr><th>GRUPPE</th><th>BEFEHLE</th></tr></thead><tbody><tr><td>erweitert</td><td><span class="mono">ADDITIONAL_DATA</span> (gelesen, nicht ausgewertet) · <span class="mono">SECT_ATTRS</span> (ohne Wirkung: nur Schnittfenster) · <span class="mono">SECT_ATTRS{2}</span> (ohne Wirkung: nur Schnittfenster)</td></tr></tbody></table><div class="tblhead">Diverses</div><table><thead><tr><th>GRUPPE</th><th>BEFEHLE</th></tr></thead><tbody><tr><td>Platzhalter</td><td><span class="mono">Variablen</span> · <span class="mono">Parameter</span> · <span class="mono">LET</span> · <span class="mono">DIM</span></td></tr><tr><td>Ausdrücke</td><td><span class="mono">string</span> · <span class="mono">numerisch</span> · <span class="mono">logische</span></td></tr><tr><td>Operatoren</td><td><span class="mono">ARITHMETIK</span> · <span class="mono">BEZIEHUNGEN</span> · <span class="mono">BOOLESCHE</span></td></tr><tr><td>Statuswerte</td><td><span class="mono">Sichtbarkeit</span> (im 2D; 3D-Kanten nach Flächenwinkel) · <span class="mono">Verlauf</span> · <span class="mono">Eigenschaft</span> (gelesen, nicht ausgewertet)</td></tr><tr><td>Pufferspeicher</td><td><span class="mono">PUT</span> · <span class="mono">GET</span> · <span class="mono">USE</span> · <span class="mono">NSP</span></td></tr></tbody></table><div class="tblhead">Addons</div><table><thead><tr><th>GRUPPE</th><th>BEFEHLE</th></tr></thead><tbody><tr><td>Text I/O</td><td><span class="mono">OPEN</span> (nur TEXT-Add-on) · <span class="mono">INPUT</span> (nur Textdateien der Bibliothek (OPEN … LIBRARY)) · <span class="mono">OUTPUT</span> · <span class="mono">CLOSE</span></td></tr><tr><td>PolyOperations</td><td><span class="mono">INITADDONSCOPE</span> · <span class="mono">PREPAREFUNCTION</span> (PolyOperations ohne StoreDictPolygon/StoreDictPolyline) · <span class="mono">CALLFUNCTION</span> (PolyOperations ohne Dictionary-Varianten; Startpunkt Boolescher Ergebnisse kann abweichen) · <span class="mono">CLOSEADDONSCOPE</span></td></tr></tbody></table>
   </div>
@@ -625,14 +625,14 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page" id="kap17">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active dark"><span>HIST</span></i></div>
-  <div class="runhead"><b>17 VERSIONSHISTORIE UND SUPPORT</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>17 VERSIONSHISTORIE UND SUPPORT</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Was sich geändert hat</h2>
     <p class="lead">Jede Zeile nennt einen Schwerpunkt und das Kapitel, in dem er beschrieben ist. 0.5.5 fasst die Zwischenstände 0.5.0 bis 0.5.4 zusammen, 0.5.8 schließt 0.5.7 ein.</p>
     <div class="log">
       <div class="log__ver">
-        <div><h4>0.5.8</h4><time>21.10.2026</time><span class="new">AKTUELL</span></div>
+        <div><h4>0.5.8</h4><time>18.12.2026</time><span class="new">AKTUELL</span></div>
         <div class="log__items"><div class=""><span>NEU · 03</span><p>App: einen Ordner auf das Fenster ziehen — nach einer Rückfrage wird er zum Hauptordner.</p></div><div class=""><span>FIX · 16</span><p>TUBE mit rundem Querschnitt aus Statuscodes (Mittelpunkt 900, Vollkreis 4000) fehlte ohne Meldung — Türdrücker, Handlaufhalter, Stangen.</p></div><div class=""><span>FIX · 16</span><p>REVOLVE mit Teilwinkel dreht wie Archicad von +y nach +z; ein vom Skript geschlossenes Profil bleibt geschlossen (Waschbecken).</p></div><div class=""><span>FIX · 04</span><p>Knöpfe UI_NEXT und UI_PREV im Dialog blättern die Seiten wie ◀ ▶.</p></div></div>
       </div>
       <div class="log__ver">
@@ -647,7 +647,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active dark"><span>HIST</span></i></div>
-  <div class="runhead"><b>17 VERSIONSHISTORIE UND SUPPORT</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>17 VERSIONSHISTORIE UND SUPPORT</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Frühere Versionen</h2>
@@ -668,7 +668,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active dark"><span>HIST</span></i></div>
-  <div class="runhead"><b>17 VERSIONSHISTORIE UND SUPPORT</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>17 VERSIONSHISTORIE UND SUPPORT</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Erste Ausgaben</h2>
@@ -689,7 +689,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
 
 <section class="page">
   <div class="tabs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-active dark"><span>HIST</span></i></div>
-  <div class="runhead"><b>17 VERSIONSHISTORIE UND SUPPORT</b><span>GDL Web Viewer 0.5.8</span></div>
+  <div class="runhead"><b>17 VERSIONSHISTORIE UND SUPPORT</b><span>GDL Viewer 0.5.8</span></div>
   <div class="page__body">
 
     <h2 class="chapter">Erste Ausgabe und Support</h2>
@@ -701,7 +701,7 @@ td.mono,.mono{font-family:'IBM Plex Mono',monospace}
     </div>
     <div class="section section--soft"><div class="duo">
       <div><div class="section__label">SUPPORT</div><p>Per E-Mail an gdl@suehlo.de.</p></div>
-      <div><div class="section__label">DIESES HANDBUCH</div><p>Deutsche Fassung 0.5.8, Stand 21.10.2026. Die englische Fassung erscheint als eigenes Dokument <span class="mono">GDL-Web-Viewer_Manual_EN</span>.</p></div>
+      <div><div class="section__label">DIESES HANDBUCH</div><p>Deutsche Fassung 0.5.8, Stand 18.12.2026. Die englische Fassung erscheint als eigenes Dokument <span class="mono">GDL-Viewer_Manual_EN</span>.</p></div>
     </div></div>
 
   </div>

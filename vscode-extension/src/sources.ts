@@ -47,7 +47,7 @@ const defaultReadHead: ReadHead = p => {
   }
 };
 
-/** Source folders from the setting gdlWebViewer.sourceRoot: one path or a list; "~" = home folder. */
+/** Source folders from the setting gdlViewer.sourceRoot: one path or a list; "~" = home folder. */
 export function sourceRoots(value: unknown, home: string): string[] {
   const list: unknown[] = Array.isArray(value) ? value : [value];
   return list
@@ -138,7 +138,7 @@ export function fileOf(script: string, objectDir: string, dirs: Record<string, s
 export interface ViewerMessage { script: string; line?: number | null; message: string; }
 export interface ViewerUnknown { view: string; cmd: string; n: number; at?: { script: string; line: number } }
 export interface ViewerResult {
-  type: "gdl-web-viewer:result";
+  type: "gdl-viewer:result";
   object: string;
   dir: string;
   dirs: Record<string, string>;

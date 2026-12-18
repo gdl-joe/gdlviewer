@@ -13,7 +13,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 
-const BASE = (process.env.GDLWEB_URL ?? 'http://GDL_Web_Viewer.test').replace(/\/$/, '');
+const BASE = (process.env.GDLWEB_URL ?? 'http://gdl-viewer.test').replace(/\/$/, '');
 // a stair object with handrail profiles, dialog pages and hotspots from your own library
 const STAIR = process.env.GDLWEB_UI_STAIR ?? 'pilot-stair';
 const OUT = join(dirname(fileURLToPath(import.meta.url)), 'ui-out');

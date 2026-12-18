@@ -299,8 +299,8 @@ const EN: Record<string, string> = {
   'Grundriss  ·  Maßstab 1:{scale}  ·  {sheet}': 'Floor plan  ·  scale 1:{scale}  ·  {sheet}',
   'Bild konnte nicht erzeugt werden': 'The image could not be made',
   // ---- admin page
-  'GDL Web Viewer – Verwaltung': 'GDL Web Viewer – Administration',
-  'GDL Web Viewer · Verwaltung': 'GDL Web Viewer · Administration',
+  'GDL Viewer – Verwaltung': 'GDL Viewer – Administration',
+  'GDL Viewer · Verwaltung': 'GDL Viewer · Administration',
   'Zum Viewer': 'To the viewer',
   'Abmelden': 'Log out',
   'Anmelden': 'Log in',

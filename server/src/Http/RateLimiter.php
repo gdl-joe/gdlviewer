@@ -14,7 +14,7 @@ final class RateLimiter
     public function __construct(
         private readonly string $dir,
         private readonly int $perMinute = 120,
-        private readonly string $salt = 'gdl-web-viewer',
+        private readonly string $salt = 'gdl-viewer',
     ) {
     }
 

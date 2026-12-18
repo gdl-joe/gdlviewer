@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GDL Web Viewer</title>
+  <title>GDL Viewer</title>
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <style>
-    /* Design "Fokus" (design_handoff_gdl_web_viewer): tokens light / dark; fonts IBM Plex, served with the app (src/fonts.ts) */
+    /* Design "Fokus": tokens light / dark; fonts IBM Plex, served with the app (src/fonts.ts) */
     :root {
       --bg: #f3f4f6; --panel: #ffffff; --panel2: #f5f6f8; --line: #e1e4e9; --text: #161a1f; --muted: #5d6876; --faint: #8b95a2;
       --accent: #2463eb; --accentSoft: #e6eeff; --hover: #eef1f5; --input: #ffffff; --warn: #c2690a; --view: #eff1f3; --grid: #dcdfe4;
@@ -432,7 +432,7 @@
   <div class="app">
     <div class="main-row">
       <nav class="rail" aria-label="Bereiche">
-        <img class="logo" src="/logo.svg" alt="GDL Web Viewer" title="GDL Web Viewer">
+        <img class="logo" src="/logo.svg" alt="GDL Viewer" title="GDL Viewer">
         <button type="button" class="rail-item on" data-tab="ui" title="Oberfläche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Oberfläche</span></button>
         <button type="button" class="rail-item" data-tab="par" title="Parameter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Parameter</span><span class="badge" id="badge-par" hidden></span></button>
         <button type="button" class="rail-item" data-tab="hin" title="Hinweise" id="rail-hin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>Hinweise</span><span class="badge warn" id="badge-hin" hidden></span></button>
@@ -441,7 +441,7 @@
         <div class="grow"></div>
         <button type="button" class="rail-tool" id="theme-btn" title="Hell/Dunkel (T)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
         <button type="button" class="rail-tool" id="keys-btn" title="Tastaturkürzel (?)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></button>
-        <a class="rail-tool" id="manual-btn" href="handbuch/GDL-Web-Viewer_Anwender_Handbuch_DE.pdf" target="_blank" rel="noopener" title="Anwenderhandbuch (PDF)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M12 7.5a1.6 1.6 0 1 1 1.6 1.6c-.9 0-1.6.6-1.6 1.4v.5M12 13.5h.01"/></svg></a>
+        <a class="rail-tool" id="manual-btn" href="handbuch/GDL-Viewer_Anwender_Handbuch_DE.pdf" target="_blank" rel="noopener" title="Anwenderhandbuch (PDF)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M12 7.5a1.6 1.6 0 1 1 1.6 1.6c-.9 0-1.6.6-1.6 1.4v.5M12 13.5h.01"/></svg></a>
         <span class="menu">
           <button type="button" class="rail-tool" id="settings-btn" title="Einstellungen" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
           <div id="settings-panel" class="popover right-of" hidden>
@@ -601,7 +601,7 @@
         <span>Hell / Dunkel</span><span><span class="kbd">T</span></span>
         <span>Schließen</span><span><span class="kbd">Esc</span></span>
       </div>
-      <p class="keys-foot">Alles Weitere im <a href="handbuch/GDL-Web-Viewer_Anwender_Handbuch_DE.pdf" target="_blank" rel="noopener">Anwenderhandbuch (PDF)</a> · <a href="handbuch/GDL-Web-Viewer_User_Manual_EN.pdf" target="_blank" rel="noopener" lang="en">User manual (EN)</a></p>
+      <p class="keys-foot">Alles Weitere im <a href="handbuch/GDL-Viewer_Anwender_Handbuch_DE.pdf" target="_blank" rel="noopener">Anwenderhandbuch (PDF)</a> · <a href="handbuch/GDL-Viewer_User_Manual_EN.pdf" target="_blank" rel="noopener" lang="en">User manual (EN)</a></p>
     </div>
   </div>
   <script type="module" src="/src/main.ts"></script>

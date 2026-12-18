@@ -165,7 +165,7 @@ $table = function (string $kind) use ($use, $state, $own): array {
 $count = fn (array $rows, int $o) => count(array_filter($rows, fn ($r) => $r[0] === $o));
 $head = "| Befehl | Stand | Objekte Projekte | Objekte selfGDL | Vorkommen | Hinweis | Prio | Notiz |\n|---|---|---:|---:|---:|---|---|---|\n";
 
-$md = "# Befehlsabdeckung des GDL Web Viewers\n\n"
+$md = "# Befehlsabdeckung des GDL Viewers\n\n"
     . 'Erzeugt am ' . date('Y-m-d') . ' mit `php server/bin/command-coverage.php` aus ' . count($objects['projekte'] ?? []) . ' Projektobjekten ('
     . "`<gdl-root>/*/02_source`) und " . count($objects['selfgdl'] ?? []) . " selfGDL-Objekten.\n"
     . "Der Stand kommt aus dem Code des Viewers. **Prio** und **Notiz** sind Deine Spalten — sie bleiben beim nächsten Lauf erhalten.\n"

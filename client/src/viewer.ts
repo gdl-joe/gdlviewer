@@ -110,7 +110,7 @@ export class Viewer {
     if (!this.model) return null;
     this.model.updateMatrixWorld(true);
     const root = new THREE.Group();
-    root.name = 'GDL Web Viewer';
+    root.name = 'GDL Viewer';
     this.model.traverse(o => {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh || !this.shown(mesh)) return;

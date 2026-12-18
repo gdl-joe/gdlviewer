@@ -47,9 +47,9 @@ PAIRS=(
   "$D/GDL-Viewer-$V-mac-arm64.dmg|GDL-Viewer-mac-arm64.dmg"
   "$D/GDL-Viewer-$V-mac-x64.dmg|GDL-Viewer-mac-x64.dmg"
   "$D/GDL-Viewer-$V-win-x64-setup.exe|GDL-Viewer-win-x64-setup.exe"
-  "$X/gdl-web-viewer-darwin-arm64-$V.vsix|GDL-Viewer-vscode-darwin-arm64.vsix"
-  "$X/gdl-web-viewer-darwin-x64-$V.vsix|GDL-Viewer-vscode-darwin-x64.vsix"
-  "$X/gdl-web-viewer-win32-x64-$V.vsix|GDL-Viewer-vscode-win32-x64.vsix"
+  "$X/gdl-viewer-darwin-arm64-$V.vsix|GDL-Viewer-vscode-darwin-arm64.vsix"
+  "$X/gdl-viewer-darwin-x64-$V.vsix|GDL-Viewer-vscode-darwin-x64.vsix"
+  "$X/gdl-viewer-win32-x64-$V.vsix|GDL-Viewer-vscode-win32-x64.vsix"
 )
 bad=0
 for p in "${PAIRS[@]}"; do

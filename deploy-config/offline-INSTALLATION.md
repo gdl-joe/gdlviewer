@@ -1,4 +1,4 @@
-# GDL Web Viewer — Installation auf dem eigenen Rechner
+# GDL Viewer — Installation auf dem eigenen Rechner
 
 Dieses Paket ist fertig gebaut. Sie brauchen nur **Herd** (oder MAMP) mit **PHP 8.3 oder neuer** —
 kein Composer, kein Node.js, kein Internet.
@@ -11,10 +11,10 @@ kein Composer, kein Node.js, kein Internet.
 
 ## In vier Schritten
 
-1. **Entpacken** an einen festen Ort, z. B. `~/Programme/GDL-Web-Viewer`. Der Ordner bleibt dort liegen.
+1. **Entpacken** an einen festen Ort, z. B. `~/Programme/GDL-Viewer`. Der Ordner bleibt dort liegen.
 2. **Im Webserver anmelden**
-   - Herd: Terminal öffnen, in den Ordner `server` wechseln und `herd link GDL_Web_Viewer` eingeben.
-     Adresse: `http://GDL_Web_Viewer.test`
+   - Herd: Terminal öffnen, in den Ordner `server` wechseln und `herd link gdl-viewer` eingeben.
+     Adresse: `http://gdl-viewer.test`
    - MAMP: Dokumentstamm auf den Ordner `server/public` setzen. Adresse: die von MAMP angezeigte.
 3. **Quellen eintragen:** `server/config.example.json` kopieren als `server/config.json` und unter
    `sources` die Ordner mit Ihren Bibliotheken eintragen, z. B.

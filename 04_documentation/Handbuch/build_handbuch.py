@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds GDL-Web-Viewer_Handbuch_DE.html and GDL-Web-Viewer_Manual_EN.html from one page
+"""Builds GDL-Viewer_Handbuch_DE.html and GDL-Viewer_Manual_EN.html from one page
 description, so both languages keep the same structure. Stylesheet and building blocks come
 from handbuch-template.html next to this file.
 
@@ -15,8 +15,8 @@ import befehle_anhang
 HERE = pathlib.Path(__file__).parent
 TEMPLATE = HERE / 'handbuch-template.html'
 VERSION = '0.5.8'
-DATE = '21.10.2026'
-OBJ = 'GDL Web Viewer'
+DATE = '18.12.2026'
+OBJ = 'GDL Viewer'
 
 HEAD = TEMPLATE.read_text(encoding='utf-8').split('<body>')[0]
 
@@ -210,7 +210,7 @@ def build(lang):
     # ---- cover
     out.append(f'''<section class="page">
   <div class="cover__top"><span class="wordmark">GDL Viewer</span><span class="cover__kicker">{L("GDL FÜR ARCHICAD", "GDL FOR ARCHICAD")}</span></div>
-  <div class="cover__art"><img src="assets/viewer-licht.png" alt="{L("GDL Web Viewer mit einem Lüftungsrohr", "GDL Web Viewer showing a roof vent pipe")}"></div>
+  <div class="cover__art"><img src="assets/viewer-licht.png" alt="{L("GDL Viewer mit einem Lüftungsrohr", "GDL Viewer showing a roof vent pipe")}"></div>
   <div class="cover__title">
     <div class="cover__label">{L("HANDBUCH FÜR ENTWICKLER UND BETREIBER", "MANUAL FOR DEVELOPERS AND OPERATORS")}</div>
     <h1>{OBJ}</h1>
@@ -248,8 +248,8 @@ def build(lang):
     # ---- 01 overview
     out.append(page(lang, '01', f'''
     <h2 class="chapter">{L("Archicad-Objekte im Browser", "Archicad objects in the browser")}</h2>
-    <p class="lead">{L("Der GDL Web Viewer ist ein Nachbau des früheren GDL WebControl von Graphisoft — mit einem eigenen GDL-Interpreter, der auf dem Webserver läuft.",
-                      "The GDL Web Viewer re-creates Graphisoft's former GDL WebControl — with its own GDL interpreter running on the web server.")}</p>
+    <p class="lead">{L("Der GDL Viewer ist ein Nachbau des früheren GDL WebControl von Graphisoft — mit einem eigenen GDL-Interpreter, der auf dem Webserver läuft.",
+                      "The GDL Viewer re-creates Graphisoft's former GDL WebControl — with its own GDL interpreter running on the web server.")}</p>
     {cols(P(L("Der Server liest Master-, Parameter-, 2D-, 3D- und Interface-Skript eines Objekts und führt sie aus wie Archicad: Parameterwerte, Werteliste, Makroaufrufe, Attribute aus der Archicad-27-Standardvorlage.",
               "The server reads the master, parameter, 2D, 3D and interface script of an object and runs them the way Archicad does: parameter values, value lists, macro calls, attributes from the Archicad 27 standard template."),
             L("Der Browser erhält nur das <strong>Ergebnis</strong>: Körper für das 3D-Fenster, Linien und Schraffuren für den Grundriss und eine Beschreibung des Einstellungsdialogs. GDL-Quelltext und GSM-Dateien verlassen den Server nie.",
@@ -321,7 +321,7 @@ def build(lang):
                       "For your own work the viewer runs on your own computer without the internet. It reads the libraries from the folders listed in the file <span class=\"mono\">config.json</span> — no import by hand.")}</p>
     {steps([
         (1, L("Voraussetzungen", "Requirements"), L("macOS 12 oder neuer (das verlangen Herd und das aktuelle MAMP), Herd oder MAMP mit PHP ab 8.3. Windows ist noch nicht geprüft.", "macOS 12 or later (required by Herd and the current MAMP), Herd or MAMP with PHP 8.3 or later. Windows has not been tested yet.")),
-        (2, L("Paket entpacken, anmelden", "Unpack, register"), L("<span class=\"mono\">GDL-Web-Viewer-…-offline.zip</span> ist fertig gebaut. Herd: im Ordner <span class=\"mono\">server</span> <span class=\"mono\">herd link GDL_Web_Viewer</span>; MAMP: Dokumentstamm <span class=\"mono\">server/public</span>. Aus dem Quellcode: Composer, Node.js ab 20.", "<span class=\"mono\">GDL-Web-Viewer-…-offline.zip</span> comes ready built. Herd: in the <span class=\"mono\">server</span> folder <span class=\"mono\">herd link GDL_Web_Viewer</span>; MAMP: document root <span class=\"mono\">server/public</span>. From the source code: Composer, Node.js 20 or later.")),
+        (2, L("Paket entpacken, anmelden", "Unpack, register"), L("<span class=\"mono\">GDL-Viewer-…-offline.zip</span> ist fertig gebaut. Herd: im Ordner <span class=\"mono\">server</span> <span class=\"mono\">herd link gdl-viewer</span>; MAMP: Dokumentstamm <span class=\"mono\">server/public</span>. Aus dem Quellcode: Composer, Node.js ab 20.", "<span class=\"mono\">GDL-Viewer-…-offline.zip</span> comes ready built. Herd: in the <span class=\"mono\">server</span> folder <span class=\"mono\">herd link gdl-viewer</span>; MAMP: document root <span class=\"mono\">server/public</span>. From the source code: Composer, Node.js 20 or later.")),
         (3, L("Quellen eintragen", "Enter the sources"), L("<span class=\"mono\">server/config.example.json</span> als <span class=\"mono\">server/config.json</span> kopieren und unter <span class=\"mono\">sources</span> die Ordner mit den Bibliotheken eintragen.", "Copy <span class=\"mono\">server/config.example.json</span> to <span class=\"mono\">server/config.json</span> and list the folders with the libraries under <span class=\"mono\">sources</span>.")),
         (4, L("Browser öffnen", "Open the browser"), L("Die Bibliotheken erscheinen in der Objektauswahl. Gespeicherte Änderungen liest der Viewer nach wenigen Sekunden von selbst ein.", "The libraries appear in the object choice. The viewer reads saved changes on its own within a few seconds.")),
     ])}
@@ -444,8 +444,8 @@ def build(lang):
     <h2 class="chapter">{L("GDL-Referenzen: Vorschau auf Befehlsseiten", "GDL references: a preview on command pages")}</h2>
     {cols(P(L("Möglich ist die Vorschau auch in GDL-Referenzen oder Kompendien wie z. B. selfGDL.de: Jede Befehlsseite mit eingetragenem GDL-Objekt zeigt unten den Abschnitt <strong>Vorschau</strong>. Der Viewer lädt, sobald man dorthin scrollt, und folgt dem Hell/Dunkel-Schalter der Seite. Er läuft dort in der schlichten Oberfläche (<span class=\"mono\">?ui=schlicht</span>): 3D, Grundriss und aufklappbare Einstellungen.",
               "The preview is also possible in GDL references or compendiums such as selfGDL.de: every command page with a GDL object shows the section <strong>Preview</strong> at the bottom. The viewer loads when you scroll there and follows the page's light/dark switch. It runs there in the plain interface (<span class=\"mono\">?ui=schlicht</span>): 3D, floor plan and fold-out settings.")),
-           P(L("Im CMS steuert das Feld <strong>„Vorschau im GDL Web Viewer“</strong> die erste Ansicht: automatisch, 3D, Grundriss, Dialog oder aus. Bibliotheken mit öffentlichen Beispielobjekten lassen sich als offen markieren — dann zeigt der Viewer auch Meldungen mit Zeilennummern.",
-              "In the CMS the field <strong>“Preview in GDL Web Viewer”</strong> sets the first view: automatic, 3D, floor plan, dialog or off. Libraries with public example objects can be marked open — the viewer then also shows messages with line numbers.")))}
+           P(L("Im CMS steuert das Feld <strong>„Vorschau im GDL Viewer“</strong> die erste Ansicht: automatisch, 3D, Grundriss, Dialog oder aus. Bibliotheken mit öffentlichen Beispielobjekten lassen sich als offen markieren — dann zeigt der Viewer auch Meldungen mit Zeilennummern.",
+              "In the CMS the field <strong>“Preview in GDL Viewer”</strong> sets the first view: automatic, 3D, floor plan, dialog or off. Libraries with public example objects can be marked open — the viewer then also shows messages with line numbers.")))}
     {fig("selfgdl-vorschau.png", "Abb. 07.1" if de else "Fig. 07.1", L("Vorschau auf der Befehlsseite zu BLOCK in einem GDL-Kompendium, schlichte Oberfläche, helles Thema.", "Preview on the command page for BLOCK in a GDL compendium, plain interface, light theme."))}
     {box('info', "INFO", L("Liegen Viewer und einbettende Seite beim selben Betreiber, werden keine Daten an Dritte übertragen.", "If the viewer and the embedding page are run by the same operator, no data is passed on to third parties."))}
 ''', L("Weiter mit 08 Objekte bereitstellen →", "Next: 08 Providing objects →")))
@@ -495,14 +495,14 @@ def build(lang):
     {box('info', "INFO", L("Einbetten erlaubt der Server nur auf den Seiten aus <span class=\"mono\">embed</span> in der config.json (Kapitel 12) — die Verwaltung nennt sie unter dem iframe-Code.", "The server allows embedding only on the sites in <span class=\"mono\">embed</span> in config.json (chapter 12) — the admin page lists them below the iframe code."))}
 ''', L("Weiter mit 09 Live-Vorschau →", "Next: 09 Live preview →")))
 
-    # ---- 09 live preview (VS Code extension gdl-joe.gdl-web-viewer)
+    # ---- 09 live preview (VS Code extension gdl-joe.gdl-viewer)
     out.append(page(lang, '09', f'''
     <h2 class="chapter">{L("Speichern und sofort sehen", "Save and see it at once")}</h2>
     <p class="lead">{L("Die Erweiterung <strong>GDL Viewer</strong> für VS Code zeigt das Objekt der aktiven GDL-Datei neben dem Editor — 3D, Grundriss und Einstellungsdialog, gerechnet direkt aus dem Quellordner, ohne Kompilieren.",
                       "The <strong>GDL Viewer</strong> extension for VS Code shows the object of the active GDL file next to the editor — 3D, floor plan and settings dialog, calculated straight from the source folder, without compiling.")}</p>
     {steps([
-        (1, L("Installieren", "Install"), L("<span class=\"mono\">code --install-extension gdl-web-viewer-darwin-arm64-&lt;Version&gt;.vsix</span> — ein Paket je Plattform, Server und PHP inklusive.", "<span class=\"mono\">code --install-extension gdl-web-viewer-darwin-arm64-&lt;Version&gt;.vsix</span> — one package per platform, server and PHP included.")),
-        (2, L("Vorschau öffnen", "Open the preview"), L("Auge-Symbol oben rechts im Editor einer <span class=\"mono\">.gdl</span>-Datei, „GDL-Vorschau“ in der Statusleiste oder <span class=\"mono\">⇧⌘P</span> → <strong>GDL Web Viewer: Vorschau öffnen</strong>. Der Server startet mit.", "Eye icon at the top right of a <span class=\"mono\">.gdl</span> editor, “GDL-Vorschau” in the status bar or <span class=\"mono\">⇧⌘P</span> → <strong>GDL Web Viewer: Vorschau öffnen</strong>. The server starts with it.")),
+        (1, L("Installieren", "Install"), L("<span class=\"mono\">code --install-extension gdl-viewer-darwin-arm64-&lt;Version&gt;.vsix</span> — ein Paket je Plattform, Server und PHP inklusive.", "<span class=\"mono\">code --install-extension gdl-viewer-darwin-arm64-&lt;Version&gt;.vsix</span> — one package per platform, server and PHP included.")),
+        (2, L("Vorschau öffnen", "Open the preview"), L("Auge-Symbol oben rechts im Editor einer <span class=\"mono\">.gdl</span>-Datei, „GDL-Vorschau“ in der Statusleiste oder <span class=\"mono\">⇧⌘P</span> → <strong>GDL Viewer: Vorschau öffnen</strong>. Der Server startet mit.", "Eye icon at the top right of a <span class=\"mono\">.gdl</span> editor, “GDL-Vorschau” in the status bar or <span class=\"mono\">⇧⌘P</span> → <strong>GDL Viewer: Vorschau öffnen</strong>. The server starts with it.")),
         (3, L("Skript speichern", "Save a script"), L("Jedes Speichern rechnet neu; eingestellte Werte bleiben. Die Vorschau folgt dem Editor, Makros desselben Projekts lassen das Objekt stehen.", "Every save recalculates; adjusted values stay. The preview follows the editor, macros of the same project keep the object in view.")),
         (4, L("Meldungen", "Messages"), L("Fehler als rote Wellenlinie in der Skriptzeile (auch im Makro), unbekannte Befehle gelb, <span class=\"mono\">PRINT</span> im Ausgabefenster.", "Errors as a red squiggle at the script line (macros too), unknown commands in yellow, <span class=\"mono\">PRINT</span> in the output channel.")),
         (5, L("Zur Quelle springen", "Jump to the source"), L("Ein Klick auf Körper, Grundrisslinie oder einen Eintrag unter „Hinweise“ öffnet das Skript — auch im Makro — an der erzeugenden Zeile. Im Browser nennt die Statusleiste Skript und Zeile (nur bei offenen Quellen).", "A click on a body in 3D, on a line in the floor plan (projected ones too) or on an entry under “Hints” opens the script — macros too — at the line that creates it. In the browser the status bar names script and line (open sources only).")),
@@ -511,7 +511,7 @@ def build(lang):
 ''', L("09 Live-Vorschau · Ablauf", "09 Live preview · workflow")))
     out.append(page(lang, '09', f'''
     <h2 class="chapter">{L("Einstellungen und Sicherheit", "Settings and security")}</h2>
-    {table(L("EINSTELLUNGEN (BENUTZEREINSTELLUNGEN VON VS CODE)", "SETTINGS (VS CODE USER SETTINGS)"), [L("EINSTELLUNG gdlWebViewer.…", "SETTING gdlWebViewer.…"), L("WIRKUNG · VORGABE", "EFFECT · DEFAULT")], [
+    {table(L("EINSTELLUNGEN (BENUTZEREINSTELLUNGEN VON VS CODE)", "SETTINGS (VS CODE USER SETTINGS)"), [L("EINSTELLUNG gdlViewer.…", "SETTING gdlViewer.…"), L("WIRKUNG · VORGABE", "EFFECT · DEFAULT")], [
         (".sourceRoot", L("Freigegebene Ordner mit den GDL-Projekten, einer oder eine Liste; der Server zeigt nur Objekte darunter · liegt ein Objekt außerhalb, gibt ein Klick in der Meldung seinen Ordner frei", "Shared folders with the GDL projects, one or a list; the server shows objects below them only · for an object outside, one click in the message shares its folder")),
         (".serverScript", L("Leer: der mitgelieferte Vorschau-Server · sonst ein eigenes Startskript, z. B. <span class=\"mono\">server/bin/dev-viewer.sh</span> · leer", "Empty: the bundled preview server · otherwise a start script of your own, e.g. <span class=\"mono\">server/bin/dev-viewer.sh</span> · empty")),
         (".port", L("Port des Vorschau-Servers auf 127.0.0.1 · 8090", "Port of the preview server on 127.0.0.1 · 8090")),
@@ -598,7 +598,7 @@ def build(lang):
     {cols(f'<div class="tblhead">{L("TASTATUR", "KEYBOARD")}</div>' + kv([("0 · 1 · 2", L("Dialog (Stapel) · 3D · Grundriss", "dialog (stacked) · 3D · floor plan")), ("F", L("einpassen", "fit")), ("W · H · M", L("Wand · Hotspots · Bemaßung", "wall · hotspots · dimensions")), ("L", L("Schatten", "shadows"))]),
           f'<div class="tblhead">&nbsp;</div>' + kv([("/", L("Parameter suchen", "search parameters")), (L("Strg Z · Strg ⇧ Z", "Ctrl Z · Ctrl ⇧ Z"), L("rückgängig · wiederholen", "undo · redo")), ("T · ?", L("hell/dunkel · Kürzel", "light/dark · shortcuts")), ("⌘O · ⌘1 · ⌘2", L("App: Ordner · Viewer · Verwaltung", "app: folder · viewer · admin"))]))}
     {table(L("BEFEHLE IM TERMINAL", "TERMINAL COMMANDS"), [L("BEFEHL", "COMMAND"), L("ZWECK", "PURPOSE")], [
-        ("herd link GDL_Web_Viewer · npm run build", L("Lokal einrichten: http://GDL_Web_Viewer.test", "Set up locally: http://GDL_Web_Viewer.test")),
+        ("herd link gdl-viewer · npm run build", L("Lokal einrichten: http://gdl-viewer.test", "Set up locally: http://gdl-viewer.test")),
         ("php bin/sync-sources.php", L("Quellen aus der config.json abgleichen", "Sync the sources of config.json")),
         ("php bin/admin-password.php", L("Passwort der Verwaltung als Hash für die config.json", "Admin password as a hash for config.json")),
         ("deploy-config/build-viewer.sh · npm run test:ui", L("Paket für den Webserver · Oberflächentest", "Package for the web server · interface test")),
@@ -625,7 +625,7 @@ def build(lang):
         (L("Platzierbar", "Placeable"), L("<span class=\"mono\">IsPlaceable</span>; nur solche Objekte erscheinen in der Auswahl", "<span class=\"mono\">IsPlaceable</span>; only such objects appear in the selection")),
         (L("Sammlung", "Collection"), L("Ein Ordner unter dem Hauptordner, im Viewer eine Gruppe der Objektwahl; sichtbar oder ausgeblendet", "A folder below the main folder, a group of the object choice in the viewer; visible or hidden")),
         (L("Verwaltung", "Admin page"), L("<span class=\"mono\">admin.html</span>: Sammlungen, Hochladen, Sichtbarkeit, Links und iframe-Code (Kapitel 08)", "<span class=\"mono\">admin.html</span>: collections, upload, visibility, links and iframe code (chapter 08)")),
-        (L("VS-Code-Erweiterung", "VS Code extension"), L("Zusatzmodul für VS Code; hier <span class=\"mono\">gdl-joe.gdl-web-viewer</span> mit der Live-Vorschau (Kapitel 09)", "Add-on module for VS Code; here <span class=\"mono\">gdl-joe.gdl-web-viewer</span> with the live preview (chapter 09)")),
+        (L("VS-Code-Erweiterung", "VS Code extension"), L("Zusatzmodul für VS Code; hier <span class=\"mono\">gdl-joe.gdl-viewer</span> mit der Live-Vorschau (Kapitel 09)", "Add-on module for VS Code; here <span class=\"mono\">gdl-joe.gdl-viewer</span> with the live preview (chapter 09)")),
         ("Webview", L("Ansicht innerhalb von VS Code, in der die Erweiterung den Viewer zeigt", "View inside VS Code in which the extension shows the viewer")),
     (L("Text-Add-on", "Text add-on"), L("GDL-Erweiterung von Archicad zum Lesen und Schreiben von Textdateien (<span class=\"mono\">OPEN</span>, <span class=\"mono\">INPUT</span>, <span class=\"mono\">OUTPUT</span>, <span class=\"mono\">CLOSE</span>); der Viewer bietet geschriebene Dateien zum Herunterladen an", "Archicad's GDL extension for reading and writing text files (<span class=\"mono\">OPEN</span>, <span class=\"mono\">INPUT</span>, <span class=\"mono\">OUTPUT</span>, <span class=\"mono\">CLOSE</span>); the viewer offers written files for download")),
     ])}
@@ -772,7 +772,7 @@ def build(lang):
     </div>
     <div class="section section--soft"><div class="duo">
       <div><div class="section__label">SUPPORT</div><p>{L("Per E-Mail an gdl@suehlo.de.", "By e-mail to gdl@suehlo.de.")}</p></div>
-      <div><div class="section__label">{L("DIESES HANDBUCH", "THIS MANUAL")}</div><p>{L(f"Deutsche Fassung {VERSION}, Stand {DATE}. Die englische Fassung erscheint als eigenes Dokument <span class=\"mono\">GDL-Web-Viewer_Manual_EN</span>.", f"English version {VERSION}, as of {DATE}. The German version is a separate document <span class=\"mono\">GDL-Web-Viewer_Handbuch_DE</span>.")}</p></div>
+      <div><div class="section__label">{L("DIESES HANDBUCH", "THIS MANUAL")}</div><p>{L(f"Deutsche Fassung {VERSION}, Stand {DATE}. Die englische Fassung erscheint als eigenes Dokument <span class=\"mono\">GDL-Viewer_Manual_EN</span>.", f"English version {VERSION}, as of {DATE}. The German version is a separate document <span class=\"mono\">GDL-Viewer_Handbuch_DE</span>.")}</p></div>
     </div></div>
 ''', L("Versionshistorie · GDL Viewer", "Version history · GDL Viewer")))
 
@@ -783,6 +783,6 @@ def build(lang):
 
 
 if __name__ == '__main__':
-    for lang, name in (('de', 'GDL-Web-Viewer_Handbuch_DE.html'), ('en', 'GDL-Web-Viewer_Manual_EN.html')):
+    for lang, name in (('de', 'GDL-Viewer_Handbuch_DE.html'), ('en', 'GDL-Viewer_Manual_EN.html')):
         (HERE / name).write_text(build(lang), encoding='utf-8')
         print('→', name)

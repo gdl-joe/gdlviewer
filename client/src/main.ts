@@ -1,4 +1,4 @@
-// GDL Web Viewer: object selection, settings dialog, parameter list, 3D view and floor plan.
+// GDL Viewer: object selection, settings dialog, parameter list, 3D view and floor plan.
 //
 // Addressing (also for embedding, e.g. an iframe on a web page):
 //   ?gsm=<GSM name>        show this object (name as in Archicad, without .gsm)
@@ -9,7 +9,7 @@
 //                          interface, parameters, info; schlicht (selfGDL) = the view with a small bar,
 //                          settings fold out, hints in a drawer
 //   ?theme=light|dark      interface colours (embedding pages can switch it later by
-//                          postMessage({ type: 'gdl-web-viewer:theme', theme }))
+//                          postMessage({ type: 'gdl-viewer:theme', theme }))
 //   ?start=auto|3d|2d|dialog   first view; auto: 3D if the object has bodies, else the floor
 //                          plan, else only the settings dialog (default)
 //   ?id=<object id>        internal id (alternative to gsm)
@@ -86,7 +86,8 @@ window.addEventListener('message', e => {
   // only the page this viewer is embedded in; the message carries nothing but the theme name
   if (e.source !== window.parent || e.source === window) return;
   const d = e.data as { type?: string; theme?: string } | null;
-  if (d && d.type === 'gdl-web-viewer:theme') applyTheme(d.theme ?? null);
+  // '…web-viewer:theme' is the former message name, still sent by pages that embed the viewer
+  if (d && (d.type === 'gdl-viewer:theme' || d.type === 'gdl-web-viewer:theme')) applyTheme(d.theme ?? null);
 });
 
 const planView = new PlanView($('#planport'));
@@ -511,7 +512,7 @@ function setPanelOpen(open: boolean, remember = true): void {
   if (!remember) return;
   try { localStorage.setItem('gdlweb.sideHidden', open ? '0' : '1'); } catch { /* storage blocked */ }
   const host = vscodeHost();
-  if (host) window.parent.postMessage({ type: 'gdl-web-viewer:panel', hidden: !open }, host);
+  if (host) window.parent.postMessage({ type: 'gdl-viewer:panel', hidden: !open }, host);
 }
 
 /** Rail: a click selects the area; on the active one it folds the panel, on a folded panel it opens it. */
@@ -874,7 +875,7 @@ async function init(): Promise<void> {
     status.textContent = t('{what} aus {script}, Zeile {line}', { what: t(what), script: scriptLabel(script), line });
     status.classList.remove('error');
     const host = vscodeHost();
-    if (devInfo && host) window.parent.postMessage({ type: 'gdl-web-viewer:source', script, line }, host);
+    if (devInfo && host) window.parent.postMessage({ type: 'gdl-viewer:source', script, line }, host);
   };
   viewer.onPick = showSource('Körper');
   // the same in the floor plan: 2D elements and lines projected from 3D bodies (PROJECT2)
@@ -924,7 +925,7 @@ async function init(): Promise<void> {
     (window as unknown as { gdlDesktop?: { setLanguage?: (l: string) => void } }).gdlDesktop?.setLanguage?.(l);
     setLang(l);
   });
-  if (lang === 'en') $('#manual-btn').setAttribute('href', 'handbuch/GDL-Web-Viewer_User_Manual_EN.pdf');
+  if (lang === 'en') $('#manual-btn').setAttribute('href', 'handbuch/GDL-Viewer_User_Manual_EN.pdf');
   // ?light=1: white background without grid (screenshots for the manual)
   if (query.get('light') === '1') viewer.setLightBackground(true);
   $('#reset').addEventListener('click', resetAll);
@@ -1167,7 +1168,7 @@ function notifyHost(res: ModelResponse, unknown: Unknown[]): void {
   if (!devInfo || !host) return;
   const errors = [res.error, res.scene?.error, res.plan?.error, res.ui?.error].filter((e): e is NonNullable<typeof e> => Boolean(e));
   window.parent.postMessage({
-    type: 'gdl-web-viewer:result',
+    type: 'gdl-viewer:result',
     object: objectId,
     dir: devInfo.dir,
     dirs: devInfo.dirs,
@@ -1259,7 +1260,7 @@ function renderHints(): void {
     // in VS Code a click opens the script at the line (like a click on a body)
     if (devInfo && host2 && h.line) {
       row.classList.add('link');
-      row.addEventListener('click', () => window.parent.postMessage({ type: 'gdl-web-viewer:source', script: h.script, line: h.line }, host2));
+      row.addEventListener('click', () => window.parent.postMessage({ type: 'gdl-viewer:source', script: h.script, line: h.line }, host2));
     }
     return row;
   });
@@ -1616,7 +1617,7 @@ function initSection(): void {
   show();
 }
 
-const LIGHT_KEY = 'gdl-web-viewer.lighting';
+const LIGHT_KEY = 'gdlweb.lighting';
 
 /** key L: shadows on/off (set by initLighting) */
 let toggleShadows: () => void = () => {};

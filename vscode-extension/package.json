@@ -1,5 +1,5 @@
 {
-  "name": "gdl-web-viewer",
+  "name": "gdl-viewer",
   "displayName": "GDL Viewer",
   "description": "%description%",
   "version": "0.5.8",
@@ -19,23 +19,23 @@
   "contributes": {
     "commands": [
       {
-        "command": "gdlWebViewer.open",
+        "command": "gdlViewer.open",
         "title": "%command.open%",
         "icon": "$(eye)"
       },
       {
-        "command": "gdlWebViewer.stopServer",
+        "command": "gdlViewer.stopServer",
         "title": "%command.stopServer%"
       },
       {
-        "command": "gdlWebViewer.licenses",
+        "command": "gdlViewer.licenses",
         "title": "%command.licenses%"
       }
     ],
     "menus": {
       "editor/title": [
         {
-          "command": "gdlWebViewer.open",
+          "command": "gdlViewer.open",
           "when": "resourceExtname == .gdl",
           "group": "navigation"
         }
@@ -44,13 +44,13 @@
     "configuration": {
       "title": "GDL Viewer",
       "properties": {
-        "gdlWebViewer.serverScript": {
+        "gdlViewer.serverScript": {
           "type": "string",
           "default": "",
           "description": "%config.serverScript%",
           "scope": "machine"
         },
-        "gdlWebViewer.sourceRoot": {
+        "gdlViewer.sourceRoot": {
           "type": [
             "string",
             "array"
@@ -62,18 +62,18 @@
           "markdownDescription": "%config.sourceRoot%",
           "scope": "machine"
         },
-        "gdlWebViewer.port": {
+        "gdlViewer.port": {
           "type": "number",
           "default": 8090,
           "description": "%config.port%",
           "scope": "machine"
         },
-        "gdlWebViewer.followEditor": {
+        "gdlViewer.followEditor": {
           "type": "boolean",
           "default": true,
           "description": "%config.followEditor%"
         },
-        "gdlWebViewer.autoOpen": {
+        "gdlViewer.autoOpen": {
           "type": "boolean",
           "default": false,
           "description": "%config.autoOpen%"

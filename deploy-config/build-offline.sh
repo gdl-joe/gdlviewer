@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the offline package (own computer, Herd or MAMP) into deploy/offline/GDL-Web-Viewer-<version>-offline.zip:
+# Builds the offline package (own computer, Herd or MAMP) into deploy/offline/GDL-Viewer-<version>-offline.zip:
 # everything already built — the user only needs PHP 8.3, no Composer, no Node.js, no internet.
 #
 #   deploy-config/build-offline.sh
@@ -16,7 +16,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 VERSION="$(php -r 'require $argv[1]; echo GdlWeb\Version::VERSION;' "$ROOT/server/vendor/autoload.php")"
-NAME="GDL-Web-Viewer-$VERSION"
+NAME="GDL-Viewer-$VERSION"
 WORK="$ROOT/deploy/offline/$NAME"
 ZIP="$ROOT/deploy/offline/$NAME-offline.zip"
 
@@ -38,7 +38,7 @@ mkdir -p "$WORK/server/storage/objects" "$WORK/server/storage/attributes"
 # autoloader without development packages (no runtime packages are needed)
 composer dump-autoload --no-dev --optimize --working-dir="$WORK/server" --quiet
 
-for f in GDL-Web-Viewer_Anwender_Handbuch_DE GDL-Web-Viewer_User_Manual_EN GDL-Web-Viewer_Handbuch_DE GDL-Web-Viewer_Manual_EN; do
+for f in GDL-Viewer_Anwender_Handbuch_DE GDL-Viewer_User_Manual_EN GDL-Viewer_Handbuch_DE GDL-Viewer_Manual_EN; do
   cp "$ROOT/04_documentation/Handbuch/$f.pdf" "$WORK/handbuch/"
 done
 cp "$ROOT/deploy-config/offline-INSTALLATION.md" "$WORK/INSTALLATION.md"

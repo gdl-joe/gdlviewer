@@ -6,6 +6,6 @@ namespace GdlWeb;
 
 final class Version
 {
-    public const string NAME = 'GDL Web Viewer';
+    public const string NAME = 'GDL Viewer';
     public const string VERSION = '0.5.8';
 }

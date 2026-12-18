@@ -227,13 +227,13 @@ final class LibrarySync
             $problems = [];
             foreach ($this->run(foldersOnly: $foldersOnly) as $r) {
                 if ($r['status'] === 'fehler' || $r['status'] === 'fehlt') {
-                    error_log("GDL Web Viewer, Bibliothek {$r['id']}: {$r['message']}");
+                    error_log("GDL Viewer, Bibliothek {$r['id']}: {$r['message']}");
                     $problems[] = "{$r['title']}: {$r['message']}";
                 }
             }
             file_put_contents("$stateDir/sync-problems.json", json_encode($problems, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
         } catch (Throwable $e) {
-            error_log('GDL Web Viewer, Abgleich: ' . $e->getMessage());
+            error_log('GDL Viewer, Abgleich: ' . $e->getMessage());
         } finally {
             flock($fh, LOCK_UN);
             fclose($fh);

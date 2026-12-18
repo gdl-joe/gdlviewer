@@ -3,7 +3,7 @@
 # from server/config.json ("package", "embed"; see config.example.json)
 #
 #   deploy-config/build-viewer.sh [--mit-texturen] [--mit-upload]
-#   deploy-config/build-viewer.sh --fuer-tester   → deploy/GDL-Web-Viewer-<version>-web.zip, for download: the same web package
+#   deploy-config/build-viewer.sh --fuer-tester   → deploy/GDL-Viewer-<version>-web.zip, for download: the same web package
 #       without the libraries, the attribute table of Archicad, the own embedding sites and admin password, with an empty bibliothek/,
 #       bin/admin-password.php, bin/import-attributes.php, INSTALLATION.md (deploy-config/tester-INSTALLATION.md), LICENSE, NOTICE.md, GRAPHISOFT-PUBLIC-PERMISSIONS.pdf, manuals
 #
@@ -33,7 +33,7 @@ for a in "$@"; do
 done
 if [[ $TESTER == 1 ]]; then
   VERSION="$(php -r 'require $argv[1]; echo GdlWeb\Version::VERSION;' "$ROOT/server/vendor/autoload.php")"
-  OUT="$ROOT/deploy/GDL-Web-Viewer-$VERSION-web"
+  OUT="$ROOT/deploy/GDL-Viewer-$VERSION-web"
   EMBED=""
 fi
 
@@ -103,7 +103,7 @@ if [[ $TESTER == 1 ]]; then
   cp "$ROOT/deploy-config/tester-INSTALLATION.md" "$OUT/INSTALLATION.md"
   cp "$ROOT/LICENSE" "$ROOT/NOTICE.md" "$ROOT/GRAPHISOFT-PUBLIC-PERMISSIONS.pdf" "$OUT/"
   mkdir -p "$OUT/handbuch"
-  for f in GDL-Web-Viewer_Anwender_Handbuch_DE GDL-Web-Viewer_User_Manual_EN GDL-Web-Viewer_Handbuch_DE GDL-Web-Viewer_Manual_EN; do
+  for f in GDL-Viewer_Anwender_Handbuch_DE GDL-Viewer_User_Manual_EN GDL-Viewer_Handbuch_DE GDL-Viewer_Manual_EN; do
     cp "$ROOT/04_documentation/Handbuch/$f.pdf" "$OUT/handbuch/"
   done
   rm -f "$OUT.zip"

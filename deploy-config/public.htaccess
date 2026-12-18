@@ -1,4 +1,4 @@
-# GDL Web Viewer — web root (public/), Apache 2.4
+# GDL Viewer — web root (public/), Apache 2.4
 Options -Indexes
 DirectoryIndex index.html
 

@@ -24,7 +24,7 @@ let lastPrints = "";
 /** folders of the last result: needed to find the file of a clicked body (fileOf) */
 let lastFolders: { dir: string; dirs: Record<string, string> } | undefined;
 
-const cfg = () => vscode.workspace.getConfiguration("gdlWebViewer");
+const cfg = () => vscode.workspace.getConfiguration("gdlViewer");
 /**
  * Settings that start a program or choose what it serves: only from the user / machine settings,
  * never from a workspace (.vscode/settings.json of an opened folder could otherwise run any script).
@@ -35,7 +35,7 @@ function machineSetting<T>(key: string, fallback: T): T {
 }
 const port = () => machineSetting<number>("port", 8090);
 const home = (p: string) => p.replace(/^~(?=\/|$)/, os.homedir());
-/** Folders with the GDL projects (gdlWebViewer.sourceRoot: one or a list). */
+/** Folders with the GDL projects (gdlViewer.sourceRoot: one or a list). */
 const roots = () => sourceRoots(machineSetting<unknown>("sourceRoot", []), os.homedir());
 /** Roots the own server was started with: a changed setting restarts it. */
 let serverRoots = "";
@@ -44,19 +44,19 @@ export function activate(context: vscode.ExtensionContext) {
   state = context.globalState;
   extensionDir = context.extensionPath;
   storageDir = context.globalStorageUri.fsPath;
-  collection = vscode.languages.createDiagnosticCollection("gdl-web-viewer");
+  collection = vscode.languages.createDiagnosticCollection("gdl-viewer");
   channel = vscode.window.createOutputChannel("GDL Viewer");
   status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
-  status.command = "gdlWebViewer.open";
+  status.command = "gdlViewer.open";
   context.subscriptions.push(
     collection, channel, status,
-    vscode.commands.registerCommand("gdlWebViewer.open", () => open()),
-    vscode.commands.registerCommand("gdlWebViewer.stopServer", () => stopServer(true)),
-    vscode.commands.registerCommand("gdlWebViewer.licenses", () => showLicenses()),
+    vscode.commands.registerCommand("gdlViewer.open", () => open()),
+    vscode.commands.registerCommand("gdlViewer.stopServer", () => stopServer(true)),
+    vscode.commands.registerCommand("gdlViewer.licenses", () => showLicenses()),
     vscode.window.onDidChangeActiveTextEditor(e => onEditor(e)),
     vscode.window.onDidChangeActiveColorTheme(() => panel?.webview.postMessage({ type: "theme", theme: theme() })),
     vscode.workspace.onDidChangeConfiguration(e => {
-      if (e.affectsConfiguration("gdlWebViewer.sourceRoot")) void restartForRoots().then(reloadPanel);
+      if (e.affectsConfiguration("gdlViewer.sourceRoot")) void restartForRoots().then(reloadPanel);
     }),
   );
   onEditor(vscode.window.activeTextEditor);
@@ -133,7 +133,7 @@ async function open(dir = activeObject()) {
     return;
   }
   if (!(await ensureServer())) return;
-  panel = vscode.window.createWebviewPanel("gdlWebViewer", "GDL-Vorschau", { viewColumn: vscode.ViewColumn.Beside, preserveFocus: true }, {
+  panel = vscode.window.createWebviewPanel("gdlViewer", "GDL-Vorschau", { viewColumn: vscode.ViewColumn.Beside, preserveFocus: true }, {
     enableScripts: true,
     retainContextWhenHidden: true,
   });
@@ -167,7 +167,7 @@ async function outsideRoots(dir: string, once = false) {
     : `GDL Viewer: Noch kein Quellordner freigegeben. ${folder ? `${folder} für die Vorschau freigeben?` : ""}`;
   const a = await vscode.window.showWarningMessage(text, ...(share ? [share] : []), "Einstellung öffnen");
   if (a === "Einstellung öffnen") {
-    void vscode.commands.executeCommand("workbench.action.openSettings", "gdlWebViewer.sourceRoot");
+    void vscode.commands.executeCommand("workbench.action.openSettings", "gdlViewer.sourceRoot");
   } else if (a && a === share && folder) {
     const value = addRoot(cfg().inspect<unknown>("sourceRoot")?.globalValue, folder, os.homedir());
     await cfg().update("sourceRoot", value, vscode.ConfigurationTarget.Global);
@@ -247,12 +247,12 @@ async function html(url: string): Promise<string> {
     if (!d || typeof d.type !== 'string') return;
     if (e.source === frame.contentWindow) {
       // viewer → extension: results and the state of the settings column
-      if (d.type.startsWith('gdl-web-viewer:')) vscode.postMessage(d);
+      if (d.type.startsWith('gdl-viewer:')) vscode.postMessage(d);
       return;
     }
     // extension → viewer
     if (d.type === 'navigate') frame.src = d.url;
-    else if (d.type === 'theme') frame.contentWindow.postMessage({ type: 'gdl-web-viewer:theme', theme: d.theme }, '*');
+    else if (d.type === 'theme') frame.contentWindow.postMessage({ type: 'gdl-viewer:theme', theme: d.theme }, '*');
   });
 </script>
 </body></html>`;
@@ -282,15 +282,15 @@ function escapeAttr(s: string): string {
 }
 
 function onViewerMessage(m: { type?: string; hidden?: boolean; script?: unknown; line?: unknown }) {
-  if (m.type === "gdl-web-viewer:panel" && typeof m.hidden === "boolean") {
+  if (m.type === "gdl-viewer:panel" && typeof m.hidden === "boolean") {
     void state.update("settingsHidden", m.hidden);
     return;
   }
-  if (m.type === "gdl-web-viewer:source" && typeof m.script === "string" && typeof m.line === "number") {
+  if (m.type === "gdl-viewer:source" && typeof m.script === "string" && typeof m.line === "number") {
     void openSource(m.script, m.line);
     return;
   }
-  if (m.type !== "gdl-web-viewer:result") return;
+  if (m.type !== "gdl-viewer:result") return;
   const r = m as unknown as ViewerResult;
   lastFolders = { dir: r.dir, dirs: r.dirs };
   const { diagnostics, unplaced } = buildDiagnostics(r);
@@ -374,7 +374,7 @@ async function ensureServer(): Promise<boolean> {
       env: { ...process.env, GDLWEB_DEV_ROOT: root, GDLWEB_STORAGE: path.join(storageDir, "storage"), GDLWEB_CONFIG: path.join(storageDir, "config.json") },
     });
   } else {
-    void vscode.window.showErrorMessage("GDL Viewer: kein Vorschau-Server – Erweiterung für dieses System installieren oder „gdlWebViewer.serverScript“ setzen.");
+    void vscode.window.showErrorMessage("GDL Viewer: kein Vorschau-Server – Erweiterung für dieses System installieren oder „gdlViewer.serverScript“ setzen.");
     return false;
   }
   server.stdout?.on("data", b => channel.append(String(b)));

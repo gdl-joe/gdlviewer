@@ -100,7 +100,7 @@ describe("fileOf", () => {
 
 describe("buildDiagnostics", () => {
   const base: ViewerResult = {
-    type: "gdl-web-viewer:result", object: "dev--kg-rohr", dir: `${P}/02_source/kg-rohr`,
+    type: "gdl-viewer:result", object: "dev--kg-rohr", dir: `${P}/02_source/kg-rohr`,
     dirs: { "dev--kg-muffe": `${P}/02_source/_kg_muffe` }, errors: [], warnings: [], prints: [], unknown: [],
   };
   it("errors → error at the line (0-based), warnings → information", () => {

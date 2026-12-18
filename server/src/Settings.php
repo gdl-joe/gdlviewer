@@ -56,7 +56,7 @@ final class Settings
                 // a broken file must not take the viewer down: it runs as without one; the log, the CLI tools
                 // and (local requests only) the status bar say where the mistake is
                 self::$error = 'config.json ist kein gültiges JSON und wird ignoriert – ' . self::jsonMistake((string) $raw);
-                $msg = 'GDL Web Viewer: ' . self::$error . ' (' . self::file() . ')';
+                $msg = 'GDL Viewer: ' . self::$error . ' (' . self::file() . ')';
                 PHP_SAPI === 'cli' ? fwrite(STDERR, "$msg\n") : error_log($msg);
                 $json = [];
             }

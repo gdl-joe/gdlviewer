@@ -40,7 +40,7 @@ register_shutdown_function(static function (): void {
     if ($e === null || !in_array($e['type'], [E_ERROR, E_CORE_ERROR, E_COMPILE_ERROR, E_PARSE], true) || headers_sent()) {
         return;
     }
-    error_log('GDL Web Viewer API: ' . $e['message']);
+    error_log('GDL Viewer API: ' . $e['message']);
     http_response_code(500);
     header('Content-Type: application/json; charset=utf-8');
     // the step limit of the interpreter is high (generated objects): an endless loop now usually ends here
@@ -185,7 +185,7 @@ if (in_array($action, ['model', 'parameters'], true)
 try {
     [$status, $payload] = $api->handle($_SERVER['REQUEST_METHOD'] ?? 'GET', $_GET, $body);
 } catch (Throwable $e) {
-    error_log('GDL Web Viewer API: ' . $e->getMessage());
+    error_log('GDL Viewer API: ' . $e->getMessage());
     [$status, $payload] = [500, ['ok' => false, 'error' => 'Interner Fehler']];
 }
 // why sources are missing (broken config.json, path not found) — names paths, so for this computer only

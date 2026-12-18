@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the user manual (GDL-Web-Viewer_Anwender_Handbuch_DE.html, GDL-Web-Viewer_User_Manual_EN.html):
+"""Builds the user manual (GDL-Viewer_Anwender_Handbuch_DE.html, GDL-Viewer_User_Manual_EN.html):
 only what someone needs who uses the viewer on a web page or as the app GDL Viewer — no server, no VS Code.
 Building blocks, pictures and version come from build_handbuch.py (the manual for developers and operators).
 
@@ -38,7 +38,7 @@ def build(lang):
     # ---- cover
     out.append(f'''<section class="page">
   <div class="cover__top"><span class="wordmark">GDL Viewer</span><span class="cover__kicker">{L("GDL FÜR ARCHICAD", "GDL FOR ARCHICAD")}</span></div>
-  <div class="cover__art"><img src="assets/viewer-licht.png" alt="{L("GDL Web Viewer mit einem Lüftungsrohr", "GDL Web Viewer showing a roof vent pipe")}"></div>
+  <div class="cover__art"><img src="assets/viewer-licht.png" alt="{L("GDL Viewer mit einem Lüftungsrohr", "GDL Viewer showing a roof vent pipe")}"></div>
   <div class="cover__title">
     <div class="cover__label">{L("ANWENDERHANDBUCH", "USER MANUAL")}</div>
     <h1>{OBJ}</h1>
@@ -74,8 +74,8 @@ def build(lang):
     # ---- 01 overview
     out.append(page(lang, '01', f'''
     <h2 class="chapter">{L("Archicad-Objekte im Browser", "Archicad objects in the browser")}</h2>
-    <p class="lead">{L("Der GDL Web Viewer zeigt ein Archicad-Objekt so, wie es in Archicad aussieht — und Sie können es einstellen wie dort: Maße, Ausführung, Materialien.",
-                      "The GDL Web Viewer shows an Archicad object as it looks in Archicad — and you can adjust it as you would there: sizes, design, materials.")}</p>
+    <p class="lead">{L("Der GDL Viewer zeigt ein Archicad-Objekt so, wie es in Archicad aussieht — und Sie können es einstellen wie dort: Maße, Ausführung, Materialien.",
+                      "The GDL Viewer shows an Archicad object as it looks in Archicad — and you can adjust it as you would there: sizes, design, materials.")}</p>
     {cols(P(L("Jede Änderung im Einstellungsdialog rechnet der Server mit den Skripten des Objekts neu; der Browser zeigt das Ergebnis als 3D-Modell und als Grundriss. Es ist dieselbe Rechnung, die Archicad ausführt — keine Nachbildung des Aussehens.",
               "The server recalculates every change in the settings dialog with the object's scripts; the browser shows the result as a 3D model and as a floor plan. It is the same calculation Archicad runs — not an imitation of its look.")),
            P(L("Im Browser brauchen Sie dafür nur einen aktuellen Browser. Das Objekt selbst, also die Archicad-Datei, verlässt den Server nicht: Zum Arbeiten in Archicad erhalten Sie es beim Anbieter. Eigene Bibliotheken zeigt die App <strong>GDL Viewer</strong> (nächste Seite).",
@@ -315,7 +315,7 @@ def build(lang):
     </div>
     <div class="section section--soft"><div class="duo">
       <div><div class="section__label">SUPPORT</div><p>{L("Per E-Mail an gdl@suehlo.de. Bei Fragen zu einem Objekt hilft der Link aus „Export“.", "By e-mail to gdl@suehlo.de. For questions about an object, the link from “Export” helps.")}</p></div>
-      <div><div class="section__label">{L("DIESES HANDBUCH", "THIS MANUAL")}</div><p>{L(f"Deutsche Fassung {VERSION}, Stand {DATE}. Die englische Fassung erscheint als eigenes Dokument <span class=\"mono\">GDL-Web-Viewer_User_Manual_EN</span>. Einrichtung und Betrieb: Handbuch für Entwickler und Betreiber.", f"English version {VERSION}, as of {DATE}. The German version is a separate document <span class=\"mono\">GDL-Web-Viewer_Anwender_Handbuch_DE</span>. Set-up and operation: manual for developers and operators.")}</p></div>
+      <div><div class="section__label">{L("DIESES HANDBUCH", "THIS MANUAL")}</div><p>{L(f"Deutsche Fassung {VERSION}, Stand {DATE}. Die englische Fassung erscheint als eigenes Dokument <span class=\"mono\">GDL-Viewer_User_Manual_EN</span>. Einrichtung und Betrieb: Handbuch für Entwickler und Betreiber.", f"English version {VERSION}, as of {DATE}. The German version is a separate document <span class=\"mono\">GDL-Viewer_Anwender_Handbuch_DE</span>. Set-up and operation: manual for developers and operators.")}</p></div>
     </div></div>
 ''', L("Versionshistorie · GDL Viewer", "Version history · GDL Viewer")))
 
@@ -326,6 +326,6 @@ def build(lang):
 
 
 if __name__ == '__main__':
-    for lang, name in (('de', 'GDL-Web-Viewer_Anwender_Handbuch_DE.html'), ('en', 'GDL-Web-Viewer_User_Manual_EN.html')):
+    for lang, name in (('de', 'GDL-Viewer_Anwender_Handbuch_DE.html'), ('en', 'GDL-Viewer_User_Manual_EN.html')):
         (HERE / name).write_text(build(lang), encoding='utf-8')
         print('→', name)

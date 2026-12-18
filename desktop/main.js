@@ -1,4 +1,4 @@
-// GDL Viewer — the GDL Web Viewer as a desktop app: starts the viewer's PHP server (a static PHP comes with the app,
+// GDL Viewer as a desktop app: starts the viewer's PHP server (a static PHP comes with the app,
 // no Herd/MAMP/Archicad needed) on a free local port and shows the viewer in a window. The user chooses a main folder;
 // its collections (projects, subfolders — Storage\LibraryFolders) are read in a separate process
 // (bin/sync-sources.php --ordner) with progress in the title bar and the dock, never inside a request of the viewer.
@@ -438,7 +438,7 @@ function menu() {
     {
       label: T('Hilfe'),
       submenu: [
-        { label: T('Anwenderhandbuch'), click: () => openWindow(`${base}/handbuch/${LANG === 'en' ? 'GDL-Web-Viewer_User_Manual_EN.pdf' : 'GDL-Web-Viewer_Anwender_Handbuch_DE.pdf'}`) },
+        { label: T('Anwenderhandbuch'), click: () => openWindow(`${base}/handbuch/${LANG === 'en' ? 'GDL-Viewer_User_Manual_EN.pdf' : 'GDL-Viewer_Anwender_Handbuch_DE.pdf'}`) },
         {
           label: T('Lizenzen'),
           submenu: [

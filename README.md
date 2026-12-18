@@ -83,7 +83,7 @@ cd server && php bin/import-attributes.php "<export.xml>" ac27-standard "<pen se
 deploy-config/build-viewer.sh                 # web package → deploy/<package>/ (document root: public/)
                                               # with the objects in server/storage/objects, e.g. a single demo object:
                                               # cd server && php bin/import-gsm.php <folder with the .gsm> --lib demo --title Demo --offen
-deploy-config/build-viewer.sh --fuer-tester   # web package for download, no objects → deploy/GDL-Web-Viewer-<v>-web.zip
+deploy-config/build-viewer.sh --fuer-tester   # web package for download, no objects → deploy/GDL-Viewer-<v>-web.zip
 desktop/build.sh mac | win                    # desktop app (static PHP from static-php-cli, downloaded once)
 vscode-extension/build-standalone.sh          # VS Code extension, one VSIX per platform
 ```
@@ -94,8 +94,8 @@ Signing and notarizing the macOS app needs your own Apple Developer ID (`desktop
 
 ## Licence
 
-GNU Affero General Public License 3.0 (`LICENSE`, SPDX `AGPL-3.0-only`). The names „GDL Viewer“ and
-„GDL Web Viewer“ and the program icon are not covered by the licence — see `NOTICE.md`, which
+GNU Affero General Public License 3.0 (`LICENSE`, SPDX `AGPL-3.0-only`). The name „GDL Viewer“ and
+the program icon are not covered by the licence — see `NOTICE.md`, which
 also lists the third-party components.
 
 Contains standard attribute data and/or library textures provided by Graphisoft SE. Used under the Graphisoft

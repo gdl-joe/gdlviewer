@@ -15,7 +15,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 
-const BASE = (process.env.GDLWEB_URL ?? 'http://GDL_Web_Viewer.test').replace(/\/$/, '');
+const BASE = (process.env.GDLWEB_URL ?? 'http://gdl-viewer.test').replace(/\/$/, '');
 const STORE = join(dirname(fileURLToPath(import.meta.url)), '../../server/storage/objects');
 const SIZE = 320; // px; the choice shows 40 px (80 px on sharp screens)
 const all = process.argv.includes('--alle');
