@@ -26,7 +26,7 @@ export type Body =
   | (BodyBase & { t: 'sphere'; r: number; seg: number })
   | (BodyBase & { t: 'ellips'; h: number; r: number; seg: number })
   | (BodyBase & { t: 'extrude'; contours: Vec2[][]; d: Vec3 })
-  | (BodyBase & { t: 'revolve'; profile: Vec2[]; alpha: number; seg: number })
+  | (BodyBase & { t: 'revolve'; profile: Vec2[]; alpha: number; seg: number; /** disc at the first / last point, side face at the start / end angle */ caps?: boolean[] })
   | (BodyBase & { t: 'tube'; rings: Vec3[][]; cross: Vec2[]; caps: [boolean, boolean]; /** side edge visible per cross-section point (TUBE status) */ lateral?: boolean[] })
   /** triangles computed on the server (PLANE, POLY, PGON, SLAB, ELBOW …); closed = solid */
   /** triMat: material per triangle (index into mats) — SPRISM_{2}…, REVOLVE{2}… */

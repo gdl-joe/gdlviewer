@@ -31,6 +31,9 @@ final class Shapes
         }
         foreach ($contours as $ci => $c) {
             $n = count($c);
+            // bottom and top are always turned the same way (outline counter-clockwise, holes clockwise): the sides of
+            // a contour given the other way round are flipped, the roles keep the edge numbers of the script
+            $flip = (self::area($c) > 0) !== ($ci === 0);
             for ($i = 0; $i < $n; $i++) {
                 [$x1, $y1] = $c[$i];
                 [$x2, $y2] = $c[($i + 1) % $n];
@@ -38,8 +41,8 @@ final class Shapes
                 $b2 = [$x2, $y2, $bottom($x2, $y2)];
                 $t1 = [$x1, $y1, $top($x1, $y1)];
                 $t2 = [$x2, $y2, $top($x2, $y2)];
-                $tris[] = [$b1, $b2, $t2];
-                $tris[] = [$b1, $t2, $t1];
+                $tris[] = $flip ? [$b1, $t2, $b2] : [$b1, $b2, $t2];
+                $tris[] = $flip ? [$b1, $t1, $t2] : [$b1, $t2, $t1];
                 array_push($roles, [$ci, $i], [$ci, $i]);
             }
         }
@@ -384,8 +387,10 @@ final class Shapes
             $tris[] = [$b1, $top[$j], $top[$i]];
         }
         if (($mask & 1) !== 0) {
+            // polygon2d() always turns counter-clockwise, the sides follow the base as given
+            $ccw = self::area($base) > 0;
             foreach (Triangulate::polygon2d($base) as $t) {
-                $tris[] = array_map(fn ($q) => [$q[0], $q[1], 0.0], [$t[0], $t[2], $t[1]]);
+                $tris[] = array_map(fn ($q) => [$q[0], $q[1], 0.0], $ccw ? [$t[0], $t[2], $t[1]] : $t);
             }
         }
         if (($mask & 2) !== 0) {

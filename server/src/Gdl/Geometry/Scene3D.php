@@ -286,7 +286,11 @@ final class Scene3D
                     if (count($profile) > 2 && abs($first[0] - $last[0]) < 1e-9 && abs($first[1] - $last[1]) < 1e-9 && $profile[0] !== $profile[count($profile) - 1]) {
                         $profile[] = $profile[0];
                     }
-                    $this->body($e, ['t' => 'revolve', 'profile' => $profile, 'alpha' => $num(1), 'seg' => $resol]);
+                    // mask 1 / 2: closing disc at the first / last point, 4 / 8: side face in the profile plane / at the
+                    // end of the turn; the bits for edges (16 …) have no effect on the shape
+                    $mask = (int) $num(2);
+                    $caps = array_map(fn (int $bit): bool => ($mask & $bit) !== 0, [1, 2, 4, 8]);
+                    $this->body($e, ['t' => 'revolve', 'profile' => $profile, 'alpha' => $num(1), 'seg' => $resol, 'caps' => $caps]);
                 }
                 return;
             case 'EXTRUDEDSHELL':
@@ -787,9 +791,13 @@ final class Scene3D
             }
         }
         if ($mask & 4) {
+            $cw = Triangulate::area($ring) < 0;
             for ($k = 0; $k < $cnt; $k++) {
                 $t1 = $pts[$k];
                 $t2 = $pts[($k + 1) % $cnt];
+                if ($cw) { // top and bottom always turn the same way, the sides follow the outline as given
+                    [$t1, $t2] = [$t2, $t1];
+                }
                 array_push($tris, [[$t1[0], $t1[1], $h], [$t2[0], $t2[1], $h], $t2], [[$t1[0], $t1[1], $h], $t2, $t1]);
                 array_push($roles, 'S', 'S');
             }
@@ -949,26 +957,7 @@ final class Scene3D
             return;
         }
         $z = fn (array $q) => $plane[0] * $q[0] + $plane[1] * $q[1] + $plane[2];
-        $tris = [];
-        foreach (Triangulate::polygon2d($contours[0], array_slice($contours, 1)) as $t) {
-            $bottom = array_map(fn ($q) => [$q[0], $q[1], $z($q)], $t);
-            $top = array_map(fn ($q) => [$q[0], $q[1], $z($q) + $h], $t);
-            $tris[] = [$bottom[0], $bottom[2], $bottom[1]];
-            $tris[] = $top;
-        }
-        foreach ($contours as $ci => $c) {
-            $m = count($c);
-            for ($i = 0; $i < $m; $i++) {
-                $q1 = $c[$i];
-                $q2 = $c[($i + 1) % $m];
-                $b1 = [$q1[0], $q1[1], $z($q1)];
-                $b2 = [$q2[0], $q2[1], $z($q2)];
-                $t1 = [$q1[0], $q1[1], $z($q1) + $h];
-                $t2 = [$q2[0], $q2[1], $z($q2) + $h];
-                $tris[] = [$b1, $b2, $t2];
-                $tris[] = [$b1, $t2, $t1];
-            }
-        }
+        $tris = Shapes::prism($contours, fn (float $x, float $y): float => $z([$x, $y]) + $h, fn (float $x, float $y): float => $z([$x, $y]));
         $this->body($e, ['t' => 'mesh', 'pos' => self::flat($tris), 'closed' => true] + ($faceRefs !== null ? ['faceRefs' => $faceRefs] : []));
     }
 
@@ -1036,7 +1025,7 @@ final class Scene3D
         foreach ([0, $steps] as $end) {
             $c = $rings[$end];
             for ($k = 1; $k < $seg - 1; $k++) {
-                $tris[] = $end === 0 ? [$c[0], $c[$k + 1], $c[$k]] : [$c[0], $c[$k], $c[$k + 1]];
+                $tris[] = $end === 0 ? [$c[0], $c[$k], $c[$k + 1]] : [$c[0], $c[$k + 1], $c[$k]];
             }
         }
         $this->body($e, ['t' => 'mesh', 'pos' => self::flat($tris), 'closed' => true]);
@@ -1057,8 +1046,10 @@ final class Scene3D
             $tris[] = [[$p[0], $p[1], 0.0], [$q[0], $q[1], 0.0], $apex];
         }
         if ($base) {
+            // polygon2d() always turns counter-clockwise, the sides follow the points as given
+            $ccw = Triangulate::area($c) > 0;
             foreach (Triangulate::polygon2d($c) as $t) {
-                $tris[] = array_map(fn ($v) => [$v[0], $v[1], 0.0], [$t[0], $t[2], $t[1]]);
+                $tris[] = array_map(fn ($v) => [$v[0], $v[1], 0.0], $ccw ? [$t[0], $t[2], $t[1]] : $t);
             }
         }
         // closed solid with base (orientation fixed in the viewer), otherwise an open shell

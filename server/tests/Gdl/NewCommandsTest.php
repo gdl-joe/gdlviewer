@@ -127,6 +127,58 @@ final class NewCommandsTest extends TestCase
         $s = self::scene("GROUP \"a\"\nBLOCK 1,1,1\nGROUP \"b\"\nBLOCK 1,1,1\nENDGROUP\nENDGROUP\nr = ADDGROUP(\"a\", \"b\")\nPLACEGROUP r\n");
         self::assertSame('csg', $s['bodies'][0]['t']);
     }
+
+    /**
+     * Points clockwise or counter-clockwise: the same solid with all faces turned the same way. Mixed faces leave
+     * parts standing when the body is cut out of another one (SUBGROUP; a vent cone as PYRAMID, 2026-12-20).
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('solidsInBothDirections')]
+    public function testFacesOfASolidTurnTheSameWay(string $src, float $volume): void
+    {
+        $b = self::scene("RESOL 24\n$src\n")['bodies'][0];
+        self::assertTrue($b['closed']);
+        $edges = [];
+        $v = 0.0;
+        foreach (array_chunk(array_chunk($b['pos'], 3), 3) as [$p, $q, $r]) {
+            $v += ($p[0] * ($q[1] * $r[2] - $q[2] * $r[1]) + $p[1] * ($q[2] * $r[0] - $q[0] * $r[2]) + $p[2] * ($q[0] * $r[1] - $q[1] * $r[0])) / 6;
+            foreach ([[$p, $q], [$q, $r], [$r, $p]] as [$s, $t]) {
+                $k = fn (array $x): string => implode('/', array_map(fn ($c) => (string) (round($c, 5) + 0.0), $x));
+                if ($k($s) !== $k($t)) {
+                    $edges[$k($s) . '>' . $k($t)] = ($edges[$k($s) . '>' . $k($t)] ?? 0) + 1;
+                }
+            }
+        }
+        foreach ($edges as $key => $n) {
+            [$s, $t] = explode('>', $key);
+            self::assertSame($n, $edges["$t>$s"] ?? 0, "edge $key: neighbouring faces turn against each other");
+        }
+        self::assertEqualsWithDelta($volume, abs($v), 1e-3);
+    }
+
+    /** @return iterable<string, array{0: string, 1: float}> */
+    public static function solidsInBothDirections(): iterable
+    {
+        $square = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+        $hole = [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]];
+        $list = fn (array $pts, string $rest): string => implode(', ', array_map(fn ($p) => "$p[0],$p[1]$rest", $pts));
+        foreach (['ccw' => false, 'cw' => true] as $dir => $turn) {
+            $q = $turn ? array_reverse($square) : $square;
+            yield "PYRAMID $dir" => ['PYRAMID 4, 3, 21, ' . $list($q, ',0'), 4.0];
+            yield "SLAB $dir" => ['SLAB 4, 0.5, ' . $list($q, ',1'), 2.0];
+            yield "SPRISM_ $dir" => ['SPRISM_ 1,1,1, 4, 0,0, 1,0, 2, 10, ' . $list($q, ',15'), 8.0];
+            yield "BPRISM_ $dir" => ['BPRISM_ 1,1,1, 4, 1, 1000, ' . $list($q, ',15'), 4.002];
+            yield "RULED $dir" => ['RULED 4, 7, ' . $list($q, ',0') . ', ' . $list($q, ',2'), 8.0];
+            yield "MASS $dir" => ['MASS 1,1,1, 4, 0, 5, -0.5, ' . $list($q, ',1,15'), 6.0];
+            foreach (['ccw' => false, 'cw' => true] as $dir2 => $turn2) {
+                $h = $turn2 ? array_reverse($hole) : $hole;
+                yield "SLAB_ $dir, hole $dir2" => ['SLAB_ 10, 0.5, ' . $list($q, ',1,15') . ", {$q[0][0]},{$q[0][1]},1,-1, " . $list($h, ',1,15') . ", {$h[0][0]},{$h[0][1]},1,-1", 1.5];
+                yield "SPRISM_ $dir, hole $dir2" => ['SPRISM_ 1,1,1, 10, 0,0, 1,0, 2, 10, ' . $list($q, ',15') . ", {$q[0][0]},{$q[0][1]},-1, " . $list($h, ',15') . ", {$h[0][0]},{$h[0][1]},-1", 6.0];
+            }
+        }
+        // 24-sided section, six straight pieces of 15°
+        yield 'ELBOW' => ['ELBOW 2, 90, 0.3', 0.5 * 24 * 0.09 * sin(2 * M_PI / 24) * 2 * 6 * sin(M_PI / 12)];
+    }
+
     public function testBodiesCarryTheSurfaceOfTheirBuildingMaterialForSections(): void
     {
         $attributes = new AttributeTable([
@@ -139,5 +191,15 @@ final class NewCommandsTest extends TestCase
         self::assertSame('s:4', $s['bodies'][1]['mat']);     // MATERIAL after BUILDING_MATERIAL: the body is red …
         self::assertSame('s:3', $s['bodies'][1]['cut']);     // … its cut faces show the building material's surface
         self::assertSame('Beton', $s['materials']['s:3']['name']);
+    }
+
+    /** REVOLVE mask: closing discs (1, 2) and side faces (4, 8) reach the viewer, edge bits do not count */
+    public function testRevolveMask(): void
+    {
+        $caps = fn (int $mask): array => self::scene("REVOLVE 3, 90, $mask, 0, 1, 0, 2, 1.5, 0, 3, 0.5, 0\n")['bodies'][0]['caps'];
+        self::assertSame([false, false, false, false], $caps(16 + 32 + 64));
+        self::assertSame([true, false, false, true], $caps(1 + 8 + 16));
+        self::assertSame([false, true, true, false], $caps(2 + 4));
+        self::assertSame([true, true, true, true], $caps(63));
     }
 }

@@ -55,10 +55,13 @@ function tubeGeometry(rings: number[][][], cross: Vec2[], caps: [boolean, boolea
       tri(a, d, c);
     }
   }
-  const capTris = THREE.ShapeUtils.triangulateShape(cross.map(([u, w]) => new THREE.Vector2(u, w)), []);
+  const section = cross.map(([u, w]) => new THREE.Vector2(u, w));
+  const capTris = THREE.ShapeUtils.triangulateShape(section, []);
+  // the cap triangles always turn counter-clockwise, the sides follow the cross-section as given
+  const clockwise = THREE.ShapeUtils.isClockWise(section);
   const cap = (ring: number[][], flip: boolean) => {
     for (const [a, b, c] of capTris) {
-      if (flip) tri(ring[a], ring[b], ring[c]);
+      if (flip !== clockwise) tri(ring[a], ring[b], ring[c]);
       else tri(ring[a], ring[c], ring[b]);
     }
   };
@@ -69,6 +72,61 @@ function tubeGeometry(rings: number[][][], cross: Vec2[], caps: [boolean, boolea
   // orientation depends on the cross-section winding: make it outward
   if (signedVolume(g) < 0) flipWinding(g);
   return g;
+}
+
+/**
+ * REVOLVE mask: closing discs at the first / last point (from the axis to the point) and side faces at the start /
+ * end of a partial turn — the area between the profile and the axis, for a closed profile the area inside it.
+ * `g` is the turned surface (ring k of the turn = vertices k·n …), its vertices are reused so that the edges match;
+ * the new triangles turn the same way as the surface.
+ * ASSUMPTION: no discs where the profile is closed (first = last point), both would lie in the same place.
+ */
+function revolveCaps(g: THREE.BufferGeometry, pts: THREE.Vector2[], steps: number, full: boolean, negative: boolean, caps: boolean[]): THREE.BufferGeometry {
+  const p = g.getAttribute('position');
+  const n = pts.length;
+  const at = (ring: number, i: number): number[] => [p.getX(ring * n + i), p.getY(ring * n + i), p.getZ(ring * n + i)];
+  const extra: number[] = [];
+  const closed = pts[0].distanceTo(pts[n - 1]) < 1e-9;
+  const EPS = 1e-9;
+  if (!closed) {
+    for (const [on, i] of [[caps[0], 0], [caps[1], n - 1]] as [boolean, number][]) {
+      if (!on || pts[i].x < EPS) continue;
+      const centre = [pts[i].y, 0, 0];
+      for (let k = 0; k < steps; k++) {
+        const [a, b] = i === 0 ? [at(k + 1, i), at(k, i)] : [at(k, i), at(k + 1, i)];
+        extra.push(...centre, ...a, ...b);
+      }
+    }
+  }
+  if (!full && (caps[2] || caps[3])) {
+    // outline of the side face: index into the profile, or a point on the axis
+    const outline: { v: THREE.Vector2; i: number }[] = pts.map((v, i) => ({ v, i }));
+    if (closed) outline.pop();
+    else {
+      if (pts[0].x >= EPS) outline.unshift({ v: new THREE.Vector2(0, pts[0].y), i: -1 });
+      if (pts[n - 1].x >= EPS) outline.push({ v: new THREE.Vector2(0, pts[n - 1].y), i: -1 });
+    }
+    const flat = outline.map((o) => o.v);
+    const area = THREE.ShapeUtils.area(flat);
+    const tris = outline.length >= 3 && Math.abs(area) > 1e-12 ? THREE.ShapeUtils.triangulateShape(flat, []) : [];
+    const corner = (ring: number, o: { v: THREE.Vector2; i: number }) => (o.i < 0 ? [o.v.y, 0, 0] : at(ring, o.i));
+    // the turn of the surface always runs from ring 0 upwards; with a negative angle it ends in the profile plane
+    for (const [on, ring] of [[negative ? caps[3] : caps[2], 0], [negative ? caps[2] : caps[3], steps]] as [boolean, number][]) {
+      if (!on) continue;
+      for (const t of tris) {
+        const [a, b, c] = t.map((i) => outline[i]);
+        const ccw = (b.v.x - a.v.x) * (c.v.y - a.v.y) - (b.v.y - a.v.y) * (c.v.x - a.v.x) > 0;
+        const along = ccw === area > 0; // triangle runs in the direction of the outline
+        const [q, r] = along === (ring === 0) ? [b, c] : [c, b];
+        extra.push(...corner(ring, a), ...corner(ring, q), ...corner(ring, r));
+      }
+    }
+  }
+  if (!extra.length) return g;
+  const flatG = g.toNonIndexed();
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.Float32BufferAttribute([...(flatG.getAttribute('position').array as Float32Array), ...extra], 3));
+  return out;
 }
 
 function localGeometry(b: Body): THREE.BufferGeometry | null {
@@ -104,12 +162,18 @@ function localGeometry(b: Body): THREE.BufferGeometry | null {
       if (pts.length < 2) return null;
       const alpha = Math.min(360, Math.abs(b.alpha)) || 360;
       const rad = (alpha * Math.PI) / 180;
-      const g = new THREE.LatheGeometry(pts, Math.max(6, Math.round(b.seg * alpha / 360)), 0, rad);
+      const steps = Math.max(6, Math.round(b.seg * alpha / 360));
+      let g: THREE.BufferGeometry = new THREE.LatheGeometry(pts, steps, 0, rad);
       g.rotateZ(-Math.PI / 2); // lathe axis +Y → GDL x axis; the turn now runs from +z over −y
       // GDL: the profile lies in the x-y plane (angle 0 = +y) and turns towards +z by alpha, towards −z when alpha
       // is negative — as REVOLVE{2}… and REVOLVEDSHELL on the server. Matters for parts of a turn: two halves of
       // 180°, the second one mirrored (MULz −1), give a whole basin (KEUCO colorboards, compared with Archicad)
       g.rotateX(-Math.PI / 2 - (b.alpha < 0 ? rad : 0));
+      g = revolveCaps(g, pts, steps, alpha >= 360, b.alpha < 0, b.caps ?? []);
+      // outward-facing whichever way the profile runs: ∫ y² dx along it is negative for a body turned inside out
+      let dir = 0;
+      for (let i = 0; i + 1 < pts.length; i++) dir += (pts[i + 1].y - pts[i].y) * (pts[i].x ** 2 + pts[i].x * pts[i + 1].x + pts[i + 1].x ** 2);
+      if (dir < 0) flipWinding(g);
       return g;
     }
     case 'tube':
