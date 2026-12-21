@@ -342,7 +342,10 @@
     .ui-picpopup.m9 .arrow, .ui-picpopup.m2 .arrow { position: static; margin-left: auto; }
     .ui-picpopup .label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ui-picpopup:not(:has(.label)) { gap: 0; padding: 0 1px; } /* narrow field: picture and arrow only, like Archicad */
-    .ui-catalogue { flex-wrap: wrap; align-content: flex-start; overflow-y: scroll; border: 1px solid #a9a9a9; background: #fff; }
+    .ui-catalogue { flex-wrap: wrap; align-content: flex-start; gap: 0; overflow-y: scroll; border: 1px solid #a9a9a9; background: #fff; }
+    /* Archicad: cells of exactly the script's size side by side (field = n × cell + scroll bar); the selection must not widen a cell */
+    .ui-catalogue .ui-cell { flex: none; padding: 0; border: 0; }
+    .ui-catalogue .ui-cell.on { outline: 2px solid #2563eb; outline-offset: -2px; }
     .ui-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 2px; border: 1px solid transparent; background: none; color: #111; font: inherit; cursor: pointer; }
     .ui-cell.on { border-color: #2563eb; background: #dbeafe; }
     .ui-cell span { font-size: 10px; text-align: center; }
