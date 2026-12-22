@@ -67,7 +67,7 @@ above; path in `config.json` → `"converter"`).
 ### Attribute table
 
 Repository and all packages hold the Archicad 27 standard attributes (`server/resources/attributes-ac27.json`) and
-their textures (`server/public/textures/`), used with Graphisoft's permission (see `NOTICE.md`). If that table is
+their textures (`server/public/textures/`), used with Graphisoft's permission (see [`NOTICE.md`](NOTICE.md)). If that table is
 missing, `server/resources/attributes-neutral.json` takes over, calculated by `server/bin/make-neutral-attributes.php`
 without any data from Archicad. A table of your own in `server/storage/attributes/ac27-standard.json` wins over both:
 export the attributes as XML with the Attribute Manager, then
@@ -94,14 +94,14 @@ Signing and notarizing the macOS app needs your own Apple Developer ID (`desktop
 
 ## Licence
 
-GNU Affero General Public License 3.0 (`LICENSE`, SPDX `AGPL-3.0-only`). The name „GDL Viewer“ and
-the program icon are not covered by the licence — see `NOTICE.md`, which
+GNU Affero General Public License 3.0 ([`LICENSE`](LICENSE), SPDX `AGPL-3.0-only`). The name „GDL Viewer“ and
+the program icon are not covered by the licence — see [`NOTICE.md`](NOTICE.md), which
 also lists the third-party components.
 
 Contains standard attribute data and/or library textures provided by Graphisoft SE. Used under the Graphisoft
 Public Permissions accompanying this distribution. Modifications, where applicable, have been made by the
-distributor. Graphisoft does not endorse this product. The files and the modifications are listed in `NOTICE.md`,
-the permissions themselves in `GRAPHISOFT-PUBLIC-PERMISSIONS.pdf`.
+distributor. Graphisoft does not endorse this product. The files and the modifications are listed in [`NOTICE.md`](NOTICE.md),
+the permissions themselves in [`GRAPHISOFT-PUBLIC-PERMISSIONS.pdf`](GRAPHISOFT-PUBLIC-PERMISSIONS.pdf).
 
 GDL Viewer is an independent project. It is not developed, certified or supported by Graphisoft SE. Graphisoft, Archicad and GDL are trademarks or registered trademarks of Graphisoft SE.
 

@@ -3,10 +3,10 @@
 Copyright © 2026 Joachim Sühlo
 
 Dieses Programm ist freie Software: Sie können es unter den Bedingungen der **GNU Affero General Public License,
-Version 3** (AGPL-3.0, Datei `LICENSE`) weitergeben und verändern. Wer eine veränderte Fassung weitergibt oder als
+Version 3** (AGPL-3.0, Datei [`LICENSE`](LICENSE)) weitergeben und verändern. Wer eine veränderte Fassung weitergibt oder als
 Dienst im Netz betreibt, muss deren Quelltext unter derselben Lizenz zugänglich machen. Beiträge sind willkommen.
 
-This program is free software under the **GNU Affero General Public License, version 3** (file `LICENSE`).
+This program is free software under the **GNU Affero General Public License, version 3** (file [`LICENSE`](LICENSE)).
 Anyone who distributes a modified version, or runs one as a network service, must make its source available
 under the same license. Contributions are welcome.
 
@@ -35,9 +35,9 @@ Public Permissions accompanying this distribution. Modifications, where applicab
 distributor. Graphisoft does not endorse this product.
 
 Die Graphisoft Public Permissions (Schedule 1 der unterzeichneten Vereinbarung zwischen der Graphisoft SE und dem
-Entwickler) liegen als `GRAPHISOFT-PUBLIC-PERMISSIONS.pdf` bei. / The Graphisoft Public Permissions (Schedule 1 of
+Entwickler) liegen als [`GRAPHISOFT-PUBLIC-PERMISSIONS.pdf`](GRAPHISOFT-PUBLIC-PERMISSIONS.pdf) bei. / The Graphisoft Public Permissions (Schedule 1 of
 the signed agreement between Graphisoft SE and the developer) accompany this distribution as
-`GRAPHISOFT-PUBLIC-PERMISSIONS.pdf`.
+[`GRAPHISOFT-PUBLIC-PERMISSIONS.pdf`](GRAPHISOFT-PUBLIC-PERMISSIONS.pdf).
 
 Betroffen sind / Covered files:
 
