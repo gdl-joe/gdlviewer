@@ -209,7 +209,7 @@ def build(lang):
 
     # ---- cover
     out.append(f'''<section class="page">
-  <div class="cover__top"><span class="wordmark">GDL Viewer</span><span class="cover__kicker">{L("GDL FÜR ARCHICAD", "GDL FOR ARCHICAD")}</span></div>
+  <div class="cover__top"><span class="wordmark">GDL Viewer</span><span class="cover__kicker">{L("GDL OHNE ARCHICAD", "GDL WITHOUT ARCHICAD")}</span></div>
   <div class="cover__art"><img src="assets/viewer-licht.png" alt="{L("GDL Viewer mit einem Lüftungsrohr", "GDL Viewer showing a roof vent pipe")}"></div>
   <div class="cover__title">
     <div class="cover__label">{L("HANDBUCH FÜR ENTWICKLER UND BETREIBER", "MANUAL FOR DEVELOPERS AND OPERATORS")}</div>
