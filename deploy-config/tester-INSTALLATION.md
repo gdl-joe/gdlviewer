@@ -6,7 +6,7 @@ Der Server rechnet die GDL-Skripte selbst; die Quelltexte verlassen den Server n
 Dieses Paket enthält **keine Objekte** und **keine Attribute aus Archicad**. Sie legen Ihre eigenen Objekte in den
 Ordner `bibliothek/` (siehe unten).
 
-Rückmeldungen, Fehler und Wünsche bitte an **gdl@suehlo.de**.
+Rückmeldungen, Fehler und Wünsche bitte an **viewer@suehlo.de**.
 
 ## Voraussetzungen
 

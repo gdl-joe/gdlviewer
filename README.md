@@ -105,4 +105,4 @@ the permissions themselves in [`GRAPHISOFT-PUBLIC-PERMISSIONS.pdf`](GRAPHISOFT-P
 
 GDL Viewer is an independent project. It is not developed, certified or supported by Graphisoft SE. Graphisoft, Archicad and GDL are trademarks or registered trademarks of Graphisoft SE.
 
-Contact: gdl@suehlo.de
+Contact: viewer@suehlo.de
