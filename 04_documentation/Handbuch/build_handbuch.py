@@ -651,8 +651,8 @@ def build(lang):
                            L("Der Viewer ist Open Source unter der <strong>GNU Affero General Public License 3.0</strong> (AGPL-3.0-only): Nutzen, Ändern und Weitergeben sind erlaubt. Wer eine veränderte Fassung weitergibt oder im Netz betreibt, legt deren Quelltext unter derselben Lizenz offen. Name und Symbol gehören nicht zur Lizenz; Fremdbestandteile und die Attributtabelle von Graphisoft (Kapitel 03) nennt <span class=\"mono\">NOTICE.md</span>.",
                              "The viewer is open source under the <strong>GNU Affero General Public License 3.0</strong> (AGPL-3.0-only): using, changing and passing it on are permitted. Whoever passes on or runs a changed version on the network makes its source code available under the same licence. Name and icon are not covered by the licence; third-party parts and Graphisoft's attribute table (chapter 03) are listed in <span class=\"mono\">NOTICE.md</span>."))}</div></div>
     <div class="section section--soft"><div class="section__label">{L("FRAGEN UND ANREGUNGEN", "QUESTIONS AND SUGGESTIONS")}</div>
-      <div class="flow">{P(L("Fragen, Ideen und Verbesserungswünsche sind jederzeit willkommen. Wie nutzen Sie den Viewer, was fehlt Ihnen, was könnte einfacher sein? Schreiben Sie einfach an <strong>gdl@suehlo.de</strong>.",
-                             "Questions, ideas and suggestions are always welcome. How do you use the viewer, what is missing, what could be simpler? Just write to <strong>gdl@suehlo.de</strong>."))}</div></div>
+      <div class="flow">{P(L("Fragen, Ideen und Verbesserungswünsche sind jederzeit willkommen. Wie nutzen Sie den Viewer, was fehlt Ihnen, was könnte einfacher sein? Schreiben Sie einfach an <strong>viewer@suehlo.de</strong>.",
+                             "Questions, ideas and suggestions are always welcome. How do you use the viewer, what is missing, what could be simpler? Just write to <strong>viewer@suehlo.de</strong>."))}</div></div>
 ''', L("15 Lieferumfang, Lizenz, Kontakt", "15 Scope, licence, contact")))
 
     # ---- 16 appendix: supported commands (befehle_anhang.py)
@@ -771,7 +771,7 @@ def build(lang):
       </div>
     </div>
     <div class="section section--soft"><div class="duo">
-      <div><div class="section__label">SUPPORT</div><p>{L("Per E-Mail an gdl@suehlo.de.", "By e-mail to gdl@suehlo.de.")}</p></div>
+      <div><div class="section__label">SUPPORT</div><p>{L("Per E-Mail an viewer@suehlo.de.", "By e-mail to viewer@suehlo.de.")}</p></div>
       <div><div class="section__label">{L("DIESES HANDBUCH", "THIS MANUAL")}</div><p>{L(f"Deutsche Fassung {VERSION}, Stand {DATE}. Die englische Fassung erscheint als eigenes Dokument <span class=\"mono\">GDL-Viewer_Manual_EN</span>.", f"English version {VERSION}, as of {DATE}. The German version is a separate document <span class=\"mono\">GDL-Viewer_Handbuch_DE</span>.")}</p></div>
     </div></div>
 ''', L("Versionshistorie · GDL Viewer", "Version history · GDL Viewer")))

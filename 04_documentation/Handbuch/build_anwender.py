@@ -266,8 +266,8 @@ def build(lang):
                            L("Der Viewer ist Open Source unter der GNU Affero General Public License 3.0 (AGPL-3.0): Sie dürfen ihn nutzen, ändern und weitergeben. Die angezeigten Objekte gehören nicht dazu — für sie gelten die Bedingungen ihres Anbieters.",
                              "The viewer is open source under the GNU Affero General Public License 3.0 (AGPL-3.0): you may use, change and pass it on. The objects shown are not part of it — the terms of their provider apply to them."))}</div></div>
     <div class="section section--soft"><div class="section__label">{L("FRAGEN UND ANREGUNGEN", "QUESTIONS AND SUGGESTIONS")}</div>
-      <div class="flow">{P(L("Fragen, Ideen und Verbesserungswünsche sind jederzeit willkommen. Wie nutzen Sie den Viewer, was fehlt Ihnen, was könnte einfacher sein? Schreiben Sie einfach an <strong>gdl@suehlo.de</strong>.",
-                             "Questions, ideas and suggestions are always welcome. How do you use the viewer, what is missing, what could be simpler? Just write to <strong>gdl@suehlo.de</strong>."))}</div></div>
+      <div class="flow">{P(L("Fragen, Ideen und Verbesserungswünsche sind jederzeit willkommen. Wie nutzen Sie den Viewer, was fehlt Ihnen, was könnte einfacher sein? Schreiben Sie einfach an <strong>viewer@suehlo.de</strong>.",
+                             "Questions, ideas and suggestions are always welcome. How do you use the viewer, what is missing, what could be simpler? Just write to <strong>viewer@suehlo.de</strong>."))}</div></div>
 ''', L("09 Lieferumfang, Lizenz, Kontakt", "09 Scope, licence, contact")))
 
     # ---- 10 history (first edition)
@@ -314,7 +314,7 @@ def build(lang):
       </div>
     </div>
     <div class="section section--soft"><div class="duo">
-      <div><div class="section__label">SUPPORT</div><p>{L("Per E-Mail an gdl@suehlo.de. Bei Fragen zu einem Objekt hilft der Link aus „Export“.", "By e-mail to gdl@suehlo.de. For questions about an object, the link from “Export” helps.")}</p></div>
+      <div><div class="section__label">SUPPORT</div><p>{L("Per E-Mail an viewer@suehlo.de. Bei Fragen zu einem Objekt hilft der Link aus „Export“.", "By e-mail to viewer@suehlo.de. For questions about an object, the link from “Export” helps.")}</p></div>
       <div><div class="section__label">{L("DIESES HANDBUCH", "THIS MANUAL")}</div><p>{L(f"Deutsche Fassung {VERSION}, Stand {DATE}. Die englische Fassung erscheint als eigenes Dokument <span class=\"mono\">GDL-Viewer_User_Manual_EN</span>. Einrichtung und Betrieb: Handbuch für Entwickler und Betreiber.", f"English version {VERSION}, as of {DATE}. The German version is a separate document <span class=\"mono\">GDL-Viewer_Anwender_Handbuch_DE</span>. Set-up and operation: manual for developers and operators.")}</p></div>
     </div></div>
 ''', L("Versionshistorie · GDL Viewer", "Version history · GDL Viewer")))
