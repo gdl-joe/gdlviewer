@@ -22,7 +22,7 @@ final class DevSource
      */
     public function __construct(string|array $root, private readonly string $cache)
     {
-        $this->roots = array_values(array_filter(is_array($root) ? $root : explode(PATH_SEPARATOR, $root), fn (string $r) => $r !== ''));
+        $this->roots = array_map(DevStore::slash(...), array_values(array_filter(is_array($root) ? $root : explode(PATH_SEPARATOR, $root), fn (string $r) => $r !== '')));
     }
 
     /**
@@ -56,21 +56,29 @@ final class DevSource
         return $real !== null && DevStore::isObjectDir($real) ? $real : null;
     }
 
-    /** Real path of a folder below one of the roots, else null. */
+    /** Real path of a folder below one of the roots ("/" only, see DevStore::slash), else null. */
     private function below(string $dir): ?string
     {
-        $real = realpath($dir);
-        if ($real === false) {
+        $real = self::real($dir);
+        if ($real === null) {
             return null;
         }
         foreach ($this->roots as $r) {
-            $root = realpath($r);
-            if ($root !== false && str_starts_with($real, $root . DIRECTORY_SEPARATOR)) {
+            $root = self::real($r);
+            if ($root !== null && str_starts_with($real, rtrim($root, '/') . '/')) {
                 return $real;
             }
         }
 
         return null;
+    }
+
+    /** realpath with "/" only (Windows answers with "\\"), null when missing. */
+    private static function real(string $path): ?string
+    {
+        $real = realpath($path);
+
+        return $real === false ? null : DevStore::slash($real);
     }
 
     /** Newest saved source of a project — the preview recalculates when it changes. */
@@ -98,7 +106,7 @@ final class DevSource
         $bestTime = 0;
         // "auto" over all roots: the projects with 02_source only (a whole shared folder is not searched each time)
         $projects = $project !== null ? [$project] : array_values(array_filter(
-            array_merge(...array_map(fn (string $r) => glob("$r/*", GLOB_ONLYDIR) ?: [], $this->roots)),
+            array_map(DevStore::slash(...), array_merge(...array_map(fn (string $r) => glob("$r/*", GLOB_ONLYDIR) ?: [], $this->roots))),
             fn (string $p) => is_dir("$p/02_source"),
         ));
         foreach ($projects as $p) {
@@ -113,7 +121,7 @@ final class DevSource
         if ($best === null) {
             return null;
         }
-        $best = (string) realpath($best);
+        $best = (string) self::real($best);
         $current = $current !== null ? $this->inside($current) : null;
         // a macro was saved: stay on the object that is shown, as long as it is in the same project
         if ($current !== null && $current !== $best && $this->projectOf($current) === $this->projectOf($best) && !$this->placeable($best)) {
@@ -138,6 +146,7 @@ final class DevSource
 
     private function projectOf(string $dir): ?string
     {
+        $dir = DevStore::slash($dir);
         $pos = strpos($dir, '/02_source/');
         if ($pos !== false) {
             return substr($dir, 0, $pos);
@@ -145,8 +154,8 @@ final class DevSource
         // the innermost root that holds the folder
         $best = null;
         foreach ($this->roots as $r) {
-            $root = realpath($r);
-            if ($root !== false && str_starts_with($dir, $root . DIRECTORY_SEPARATOR) && strlen($root) > strlen((string) $best)) {
+            $root = self::real($r);
+            if ($root !== null && str_starts_with($dir, rtrim($root, '/') . '/') && strlen($root) > strlen((string) $best)) {
                 $best = $root;
             }
         }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace GdlWeb\Tests;
 
 use GdlWeb\Dev\DevSource;
+use GdlWeb\Dev\DevStore;
 use PHPUnit\Framework\TestCase;
 
 final class DevSourceTest extends TestCase
@@ -157,5 +158,16 @@ final class DevSourceTest extends TestCase
         // the project with 02_source still works on its own
         self::assertSame(['dev--fremd'], array_column($dev->open("$this->tmp/shared/Alt.project/02_source/Fremd")['store']->list(), 'id'));
         self::assertNull($dev->open("$this->tmp/outside/Fremd"), 'nothing outside the roots');
+    }
+
+    /** Windows paths (realpath/glob answer with "\\", VS Code writes "c:") become "/" paths with an upper-case drive. */
+    public function testWindowsPathsBecomeSlashPaths(): void
+    {
+        self::assertSame('C:/GDL/Projekt.project/02_source/Tisch', DevStore::slash('c:\\GDL\\Projekt.project\\02_source\\Tisch', '\\'));
+        self::assertSame('C:/GDL/Makros/Bein', DevStore::slash('C:\\GDL/Makros\\Bein', '\\'));
+        self::assertSame('C:/', DevStore::slash('c:\\', '\\'));
+        self::assertSame('//server/share/GDL', DevStore::slash('\\\\server\\share\\GDL', '\\'));
+        // macOS/Linux: unchanged (a backslash is a valid character in a file name there)
+        self::assertSame('/home/a\\b', DevStore::slash('/home/a\\b', '/'));
     }
 }

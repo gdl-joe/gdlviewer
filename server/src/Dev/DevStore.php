@@ -36,9 +36,12 @@ final class DevStore extends ObjectStore
 
     private string $library;
 
-    public function __construct(private readonly string $project, private readonly string $cache)
+    private readonly string $project;
+
+    public function __construct(string $project, private readonly string $cache)
     {
         parent::__construct("$cache/objects");
+        $this->project = $project = self::slash($project);
         $name = (string) preg_replace('/\.project$/', '', basename($project));
         $this->library = 'dev-' . self::slug($name);
         // a name twice (old copies next to Makros/): the source in the same folder as the compiled GSM in 01_gsms
@@ -46,11 +49,11 @@ final class DevStore extends ObjectStore
         // else the newest one
         $src = self::sourceDir($project);
         $gsmPlace = [];
-        foreach (glob("$project/01_gsms/*", GLOB_ONLYDIR) ?: [] as $lib) {
+        foreach (array_map(self::slash(...), glob("$project/01_gsms/*", GLOB_ONLYDIR) ?: []) as $lib) {
             $it = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($lib, \FilesystemIterator::SKIP_DOTS));
             foreach ($it as $f) {
                 if (strtolower($f->getExtension()) === 'gsm') {
-                    $gsmPlace[$f->getBasename('.' . $f->getExtension())] = trim(substr($f->getPath(), strlen($lib)), '/');
+                    $gsmPlace[$f->getBasename('.' . $f->getExtension())] = trim(substr(self::slash($f->getPath()), strlen($lib)), '/');
                 }
             }
         }
@@ -106,6 +109,20 @@ final class DevStore extends ObjectStore
         return $this->project . ':' . count($this->dirs) . ':' . $max;
     }
 
+    /**
+     * Path with "/" only and an upper-case drive letter. Windows: realpath, glob and the directory iterators answer
+     * with "\\", VS Code writes "c:"; the live preview compares and cuts paths with "/" (PHP accepts "/" for every file access).
+     */
+    public static function slash(string $path, string $separator = DIRECTORY_SEPARATOR): string
+    {
+        if ($separator !== '\\') {
+            return $path;
+        }
+        $path = str_replace('\\', '/', $path);
+
+        return preg_match('#^[a-z]:(/|$)#', $path) === 1 ? ucfirst($path) : $path;
+    }
+
     /** HSF folder (LP_XMLConverter libpart2hsf) instead of a source folder. */
     public static function isHsf(string $dir): bool
     {
@@ -132,11 +149,12 @@ final class DevStore extends ObjectStore
      */
     public static function objectDirs(string $project): array
     {
+        $project = self::slash($project);
         if (is_dir("$project/02_source")) {
-            return array_values(array_filter(glob("$project/02_source/{*,*/*}", GLOB_BRACE | GLOB_ONLYDIR) ?: [], self::isObjectDir(...)));
+            return array_values(array_filter(array_map(self::slash(...), glob("$project/02_source/{*,*/*}", GLOB_BRACE | GLOB_ONLYDIR) ?: []), self::isObjectDir(...)));
         }
         $found = [];
-        self::collect($project, 1, $found);
+        self::collect(self::slash($project), 1, $found);
         sort($found);
 
         return $found;
@@ -145,7 +163,7 @@ final class DevStore extends ObjectStore
     /** @param list<string> $found */
     private static function collect(string $dir, int $level, array &$found): void
     {
-        foreach (glob("$dir/*", GLOB_ONLYDIR) ?: [] as $sub) {
+        foreach (array_map(self::slash(...), glob("$dir/*", GLOB_ONLYDIR) ?: []) as $sub) {
             if (basename($sub) === 'node_modules' || is_dir("$sub/02_source")) {
                 continue;
             }
@@ -186,7 +204,7 @@ final class DevStore extends ObjectStore
 
     public function idOf(string $dir): ?string
     {
-        $id = array_search(rtrim($dir, '/'), $this->dirs, true);
+        $id = array_search(rtrim(self::slash($dir), '/'), $this->dirs, true);
 
         return $id === false ? null : (string) $id;
     }
