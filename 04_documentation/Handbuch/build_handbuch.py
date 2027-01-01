@@ -14,8 +14,8 @@ import befehle_anhang
 
 HERE = pathlib.Path(__file__).parent
 TEMPLATE = HERE / 'handbuch-template.html'
-VERSION = '0.5.8'
-DATE = '18.12.2026'
+VERSION = '0.5.9'
+DATE = '01.01.2027'
 OBJ = 'GDL Viewer'
 
 HEAD = TEMPLATE.read_text(encoding='utf-8').split('<body>')[0]
@@ -29,13 +29,13 @@ def T(de, en):
 CHAPTERS = [
     ('01', T('Überblick', 'Overview'), T('Was der Viewer ist, drei Ausführungen', 'What the viewer is, three editions'), False),
     ('02', T('Schnellstart', 'Quick start'), T('Je Ausführung zum ersten Objekt', 'First object, per edition'), False),
-    ('03', T('Installation', 'Installation'), T('App, eigener Server, config.json', 'App, own server, config.json'), True),
+    ('03', T('Installation', 'Installation'), T('App, eigener Server, config.json', 'App, own server, config.json'), False),
     ('04', T('Bedienung', 'Using the viewer'), T('Bereiche, Panel, Werkzeuge, Sprache', 'Areas, panel, tools, language'), False),
     ('05', T('Hotspots und Fangpunkte', 'Hotspots and graphical editing'), T('Werte im Grundriss ziehen', 'Drag values in the floor plan'), False),
     ('06', T('Licht und Export', 'Lighting and export'), T('Sonne, Schatten, Spiegelungen, PNG, PDF', 'Sun, shadows, reflections, PNG, PDF'), False),
     ('07', T('Einbetten', 'Embedding'), T('Webseiten, Referenzen, Adressen', 'Web pages, references, addresses'), False),
     ('08', T('Objekte bereitstellen', 'Providing objects'), T('Quellpfade, Sammlungen, Verwaltung', 'Source paths, collections, admin page'), False),
-    ('09', T('Live-Vorschau in VS Code', 'Live preview in VS Code'), T('Speichern und sofort sehen', 'Save and see it at once'), False),
+    ('09', T('Live-Vorschau in VS Code', 'Live preview in VS Code'), T('Speichern und sofort sehen', 'Save and see it at once'), True),
     ('10', T('Ordner öffnen', 'Opening a folder'), T('Im Browser, ohne Installation', 'In the browser, nothing to install'), False),
     ('11', T('Grenzen und Meldungen', 'Limits and messages'), T('Was (noch) fehlt', 'What is missing (yet)'), False),
     ('12', T('Auslieferung und Betrieb', 'Deployment and operation'), T('Webpaket, App, Erweiterung, Sicherheit', 'Web package, app, extension, security'), False),
@@ -659,6 +659,11 @@ def build(lang):
     out.extend(appendix)
 
     # ---- 17 history
+    items_059 = [
+        ('', 'NEU · 09', 'NEW · 09', "VS Code: Vorschau auch ohne 02_source — alle Objekte unter dem freigegebenen Ordner bilden eine Bibliothek, z. B. HSF aus libpart2hsf.", "VS Code: preview without 02_source too — all objects below the shared folder form one library, e.g. HSF from libpart2hsf."),
+        ('', 'GEÄND · 08', 'CHG · 08', "Der Skriptordner eines HSF-Objekts darf auch Scripte oder Skripte heißen (App, VS Code, Ordner öffnen).", "The scripts folder of an HSF object may also be called Scripte or Skripte (app, VS Code, opening a folder)."),
+        ('', 'FIX · 04', 'FIX · 04', "Bildkataloge im Dialog ohne Abstand zwischen den Zellen, wie in Archicad.", "Picture catalogues in the dialog without gaps between the cells, as in Archicad."),
+    ]
     items_058 = [
         ('', 'NEU · 03', 'NEW · 03', "App: einen Ordner auf das Fenster ziehen — nach einer Rückfrage wird er zum Hauptordner.", "App: drag a folder onto the window — after a question it becomes the main folder."),
         ('', 'FIX · 16', 'FIX · 16', "TUBE mit rundem Querschnitt aus Statuscodes (Mittelpunkt 900, Vollkreis 4000) fehlte ohne Meldung — Türdrücker, Handlaufhalter, Stangen.", "TUBE with a round cross-section from status codes (centre 900, full circle 4000) was missing without a message — door handles, handrail brackets, rods."),
@@ -715,6 +720,7 @@ def build(lang):
         ('', 'KAP · 07', 'CH · 07', "Einbettung per GSM-Name, Vorschau in GDL-Referenzen, Hell/Dunkel.", "Embedding by GSM name, preview in GDL references, light/dark."),
     ]
     row = lambda c, d, e, td, te: f'<div class="{c}"><span>{(d if de else e)}</span><p>{(td if de else te)}</p></div>'
+    log_059 = ''.join(row(*it) for it in items_059)
     log_058 = ''.join(row(*it) for it in items_058)
     log_056 = ''.join(row(*it) for it in items_056)
     log_055 = ''.join(row(*it) for it in items_055)
@@ -728,11 +734,11 @@ def build(lang):
     <div class="log">
       <div class="log__ver">
         <div><h4>{VERSION}</h4><time>{DATE}</time><span class="new">{L("AKTUELL", "CURRENT")}</span></div>
-        <div class="log__items">{log_058}</div>
+        <div class="log__items">{log_059}</div>
       </div>
       <div class="log__ver">
-        <div><h4>0.5.6</h4><time>19.10.2026</time></div>
-        <div class="log__items">{log_056}</div>
+        <div><h4>0.5.8</h4><time>18.12.2026</time></div>
+        <div class="log__items">{log_058}</div>
       </div>
     </div>
 ''', L("Versionshistorie · Fortsetzung", "Version history · continued")))
@@ -740,18 +746,22 @@ def build(lang):
     <h2 class="chapter">{L("Frühere Versionen", "Earlier versions")}</h2>
     <div class="log">
       <div class="log__ver">
-        <div><h4>0.5.5</h4><time>19.10.2026</time></div>
-        <div class="log__items">{log_055}</div>
+        <div><h4>0.5.6</h4><time>19.10.2026</time></div>
+        <div class="log__items">{log_056}</div>
       </div>
       <div class="log__ver">
-        <div><h4>0.4.0</h4><time>10.10.2026</time></div>
-        <div class="log__items">{log_040}</div>
+        <div><h4>0.5.5</h4><time>19.10.2026</time></div>
+        <div class="log__items">{log_055}</div>
       </div>
     </div>
 ''', L("Versionshistorie · Fortsetzung", "Version history · continued")))
     out.append(page(lang, LAST, f'''
     <h2 class="chapter">{L("Erste Ausgaben", "First editions")}</h2>
     <div class="log">
+      <div class="log__ver">
+        <div><h4>0.4.0</h4><time>10.10.2026</time></div>
+        <div class="log__items">{log_040}</div>
+      </div>
       <div class="log__ver">
         <div><h4>0.3.0</h4><time>10.10.2026</time></div>
         <div class="log__items">{log_030}</div>

@@ -2,7 +2,7 @@
   "name": "gdl-viewer",
   "displayName": "GDL Viewer",
   "description": "%description%",
-  "version": "0.5.8",
+  "version": "0.5.9",
   "publisher": "gdl-joe",
   "icon": "media/icon.png",
   "engines": {

@@ -1,7 +1,7 @@
 {
   "name": "gdl-viewer",
   "productName": "GDL Viewer",
-  "version": "0.5.8",
+  "version": "0.5.9",
   "description": "GDL Viewer: GDL-Objekte aus einem Hauptordner ansehen und bedienen – ohne Archicad, ohne Herd/MAMP",
   "author": "Joachim Sühlo",
   "license": "AGPL-3.0-only",

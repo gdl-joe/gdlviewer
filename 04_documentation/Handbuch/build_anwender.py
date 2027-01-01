@@ -272,6 +272,10 @@ def build(lang):
 
     # ---- 10 history (first edition)
     row = lambda c, d, e, td, te: f'<div class="{c}"><span>{(d if de else e)}</span><p>{(td if de else te)}</p></div>'
+    items_059 = [
+        ('', 'GEÄND · 06', 'CHG · 06', "App: Der Skriptordner eines HSF-Objekts darf auch Scripte oder Skripte heißen.", "App: the scripts folder of an HSF object may also be called Scripte or Skripte."),
+        ('', 'FIX · 03', 'FIX · 03', "Bildkataloge im Dialog ohne Abstand zwischen den Zellen, wie in Archicad.", "Picture catalogues in the dialog without gaps between the cells, as in Archicad."),
+    ]
     items_058 = [
         ('', 'NEU · 06', 'NEW · 06', "App: einen Ordner auf das Fenster ziehen — nach einer Rückfrage wird er zum Hauptordner.", "App: drag a folder onto the window — after a question it becomes the main folder."),
         ('', 'FIX · 07', 'FIX · 07', "Türdrücker, Handlaufhalter und andere runde Rohre fehlten bei manchen Objekten; halbe Becken aus Drehkörpern standen falsch.", "Door handles, handrail brackets and other round tubes were missing in some objects; half basins made of revolved bodies were placed wrongly."),
@@ -298,6 +302,10 @@ def build(lang):
     <div class="log">
       <div class="log__ver">
         <div><h4>{VERSION}</h4><time>{DATE}</time><span class="new">{L("AKTUELL", "CURRENT")}</span></div>
+        <div class="log__items">{''.join(row(*it) for it in items_059)}</div>
+      </div>
+      <div class="log__ver">
+        <div><h4>0.5.8</h4><time>18.12.2026</time></div>
         <div class="log__items">{''.join(row(*it) for it in items_058)}</div>
       </div>
       <div class="log__ver">
