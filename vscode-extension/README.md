@@ -1,7 +1,7 @@
 # GDL Viewer (VS Code)
 
 Live preview of the GDL object beside the editor — 3D, floor plan and settings dialog from the GDL Viewer,
-calculated straight from `02_source`, without compiling.
+calculated straight from the sources (`02_source` or HSF folders from libpart2hsf), without compiling.
 
 *Deutsche Fassung weiter unten.*
 
@@ -68,7 +68,7 @@ npm run build && npm test
 # GDL Viewer (VS Code) — Deutsch
 
 Live-Vorschau des GDL-Objekts neben dem Editor — 3D, Grundriss und Einstellungsdialog aus dem
-GDL Viewer, gerechnet direkt aus `02_source`, ohne Kompilieren.
+GDL Viewer, gerechnet direkt aus den Quellen (`02_source` oder HSF-Ordner aus libpart2hsf), ohne Kompilieren.
 
 ## Bedienung
 

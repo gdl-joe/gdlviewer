@@ -34,6 +34,12 @@ final class FolderImporter
         'ui' => '5-Interface-Script.gdl', 'pr' => '6-Properties-Script.gdl', 'fwm' => '7-Forward-Script.gdl', 'bwm' => '8-Backward-Script.gdl',
     ];
 
+    /**
+     * Names of the scripts folder of an HSF object: LP_XMLConverter (libpart2hsf) writes "scripts"; copies renamed by
+     * hand are read as well (only for viewing — the converter itself needs "scripts" to compile them back).
+     */
+    public const array HSF_SCRIPT_DIRS = ['scripts', 'Scripts', 'scripte', 'Scripte', 'skripte', 'Skripte'];
+
     private const array PICTURES = ['png', 'jpg', 'jpeg', 'gif'];
 
     /** @param \Closure(string, bool): void|null $log line, is error */
@@ -60,7 +66,7 @@ final class FolderImporter
             $ext = strtolower(pathinfo($base, PATHINFO_EXTENSION));
             if ($base === ObjectStore::PARAMETERS_FILE && self::hasScript("$root/$dir")) {
                 $add('source', dirname($file), basename($dir === '.' ? $root : $dir), dirname($dir));
-            } elseif ($base === 'libpartdata.xml' && is_dir("$root/$dir/scripts")) {
+            } elseif ($base === 'libpartdata.xml' && self::hsfScriptsDir("$root/$dir") !== null) {
                 $add('hsf', dirname($file), basename($dir === '.' ? $root : $dir), dirname($dir));
             } elseif ($ext === 'xml' && !in_array($base, ['Parameters.xml', 'paramlist.xml', 'libpartdata.xml', 'libpartdocs.xml', 'ancestry.xml', 'calledmacros.xml', 'GDLPict.xml', 'Picture.xml'], true)
                 && str_contains((string) file_get_contents($file, length: 1024), '<Symbol')) {
@@ -319,12 +325,25 @@ final class FolderImporter
         return $tmp;
     }
 
+    /** Scripts folder of an HSF object (one of HSF_SCRIPT_DIRS), null if there is none. */
+    public static function hsfScriptsDir(string $dir): ?string
+    {
+        foreach (self::HSF_SCRIPT_DIRS as $name) {
+            if (is_dir("$dir/$name")) {
+                return "$dir/$name";
+            }
+        }
+
+        return null;
+    }
+
     /** HSF folder → source folder: scripts renamed, paramlist.xml as Parameters.xml, embedded pictures with index. */
     public static function fromHsf(string $hsf, string $tmp): string
     {
         self::mkdir($tmp);
+        $scripts = self::hsfScriptsDir($hsf) ?? "$hsf/scripts";
         foreach (self::HSF_SCRIPTS as $short => $file) {
-            file_put_contents("$tmp/$file", self::stripBom((string) @file_get_contents("$hsf/scripts/$short.gdl")));
+            file_put_contents("$tmp/$file", self::stripBom((string) @file_get_contents("$scripts/$short.gdl")));
         }
         $params = is_file("$hsf/paramlist.xml") ? self::stripBom((string) file_get_contents("$hsf/paramlist.xml")) : '<ParamSection><Parameters/></ParamSection>';
         file_put_contents("$tmp/" . ObjectStore::PARAMETERS_FILE, $params);

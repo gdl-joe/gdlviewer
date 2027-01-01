@@ -113,4 +113,49 @@ final class DevSourceTest extends TestCase
         clearstatcache();
         self::assertSame('dev--fenster', $dev->open("$this->tmp/root/Hsf.project", $open['dir'])['id']);
     }
+
+    /**
+     * A shared folder without 02_source (HSF straight from libpart2hsf, scripts folder also named by hand): every
+     * object below the root is found and forms one library with the macros in subfolders.
+     */
+    public function testFolderWithout02Source(): void
+    {
+        $lib = "$this->tmp/shared/Meine Bibliothek";
+        foreach (['Tisch' => ['scripts', 'true'], 'Makros/Bein' => ['Skripte', 'false'], 'Gruppe/Stuhl' => ['Scripte', 'true']] as $o => [$scripts, $placeable]) {
+            mkdir("$lib/$o/$scripts", 0777, true);
+            file_put_contents("$lib/$o/libpartdata.xml", "<LibpartData><Identification><IsPlaceable>$placeable</IsPlaceable></Identification></LibpartData>");
+            file_put_contents("$lib/$o/paramlist.xml", '<ParamSection><Parameters/></ParamSection>');
+            foreach (['1d', 'vl', '2d', '3d', 'ui', 'pr', 'fwm', 'bwm'] as $s) {
+                file_put_contents("$lib/$o/$scripts/$s.gdl", "! $o $s\n");
+            }
+        }
+        // a source folder (1-Master-Script.gdl …) next to them, and a project with its own 02_source that stays apart
+        mkdir("$lib/Lampe", 0777, true);
+        file_put_contents("$lib/Lampe/1-Master-Script.gdl", '');
+        file_put_contents("$lib/Lampe/Parameters.xml", '<ParamSection><Parameters/></ParamSection>');
+        mkdir("$this->tmp/shared/Alt.project/02_source/Fremd", 0777, true);
+        file_put_contents("$this->tmp/shared/Alt.project/02_source/Fremd/1-Master-Script.gdl", '');
+
+        $dev = new DevSource("$this->tmp/shared", "$this->tmp/cache");
+        $open = $dev->open("$lib/Tisch");
+        self::assertNotNull($open);
+        self::assertSame('dev--tisch', $open['id']);
+        self::assertSame(realpath("$this->tmp/shared"), $open['project'], 'the shared folder is the library');
+        $list = $open['store']->list();
+        self::assertSame(['dev--bein', 'dev--lampe', 'dev--stuhl', 'dev--tisch'], array_column($list, 'id'), 'Fremd belongs to its own project');
+        self::assertSame(['Meine Bibliothek/Makros', 'Meine Bibliothek', 'Meine Bibliothek/Gruppe', 'Meine Bibliothek'], array_column($list, 'folder'));
+        self::assertSame([false, true, true, true], array_column($list, 'placeable'));
+        self::assertSame("! Makros/Bein 3d\n", $open['store']->script('dev--bein', '3d'), 'scripts folder "Skripte"');
+        self::assertSame("! Gruppe/Stuhl 1d\n", $open['store']->script('dev--stuhl', 'master'), 'scripts folder "Scripte"');
+
+        // saving a script in a renamed scripts folder moves the stamp on
+        $stamp = $dev->stamp($open['project']);
+        touch("$lib/Makros/Bein/Skripte/3d.gdl", time() + 5);
+        clearstatcache();
+        self::assertGreaterThan($stamp, $dev->stamp($open['project']));
+
+        // the project with 02_source still works on its own
+        self::assertSame(['dev--fremd'], array_column($dev->open("$this->tmp/shared/Alt.project/02_source/Fremd")['store']->list(), 'id'));
+        self::assertNull($dev->open("$this->tmp/outside/Fremd"), 'nothing outside the roots');
+    }
 }

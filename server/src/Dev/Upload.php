@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace GdlWeb\Dev;
 
+use GdlWeb\Storage\FolderImporter;
 use GdlWeb\Storage\ObjectStore;
 use InvalidArgumentException;
 use RuntimeException;
@@ -68,7 +69,7 @@ final class Upload
             $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
             if (in_array($name, ObjectStore::SCRIPT_FILES, true) || $name === ObjectStore::PARAMETERS_FILE) {
                 $objects[$dir][$name] = $data;
-            } elseif ($ext === 'gdl' && basename($dir) === 'scripts' && isset(self::HSF_SCRIPTS[strtolower(pathinfo($name, PATHINFO_FILENAME))])) {
+            } elseif ($ext === 'gdl' && in_array(basename($dir), FolderImporter::HSF_SCRIPT_DIRS, true) && isset(self::HSF_SCRIPTS[strtolower(pathinfo($name, PATHINFO_FILENAME))])) {
                 $objects[dirname($dir)][self::HSF_SCRIPTS[strtolower(pathinfo($name, PATHINFO_FILENAME))]] = $data;
             } elseif ($name === 'paramlist.xml') {
                 $objects[$dir][ObjectStore::PARAMETERS_FILE] = $data;

@@ -93,7 +93,7 @@ export function deactivate() {
   stopServer(false);
 }
 
-/** Object folder of the active editor, if it is a GDL source in 02_source. */
+/** Object folder of the active editor, if it is a GDL source (02_source layout or HSF). */
 function activeObject(editor = vscode.window.activeTextEditor): string | null {
   return editor && editor.document.uri.scheme === "file" ? objectDirOf(editor.document.uri.fsPath) : null;
 }
@@ -114,13 +114,13 @@ function onEditor(editor: vscode.TextEditor | undefined) {
   }
   if (!cfg().get<boolean>("followEditor", true) || dir === shownDir) return;
   // a macro of the project that is shown: stay on the object that calls it (as the live preview does)
-  if (shownDir && projectOf(dir) === projectOf(shownDir) && !isPlaceable(dir)) return;
+  if (shownDir && projectOf(dir, roots()) === projectOf(shownDir, roots()) && !isPlaceable(dir, undefined, roots())) return;
   show(dir);
 }
 
 async function open(dir = activeObject()) {
   if (!dir) {
-    void vscode.window.showInformationMessage("GDL Viewer: Bitte zuerst ein Skript aus 02_source/<Objekt>/ öffnen.");
+    void vscode.window.showInformationMessage("GDL Viewer: Bitte zuerst ein Skript eines Objekts öffnen (02_source/<Objekt>/ oder HSF-Ordner mit scripts/).");
     return;
   }
   if (!underRoots(dir, roots())) {
@@ -157,10 +157,10 @@ async function open(dir = activeObject()) {
  */
 const warnedOutside = new Set<string>();
 async function outsideRoots(dir: string, once = false) {
-  const key = projectOf(dir) ?? dir;
+  const key = projectOf(dir, roots()) ?? dir;
   if (once && warnedOutside.has(key)) return;
   warnedOutside.add(key);
-  const folder = rootFor(dir);
+  const folder = rootFor(dir, (vscode.workspace.workspaceFolders ?? []).map(w => w.uri.fsPath));
   const share = folder ? `Ordner „${path.basename(folder)}“ freigeben` : undefined;
   const text = roots().length
     ? `GDL Viewer: ${basename(dir)} liegt außerhalb der freigegebenen Quellordner. ${folder ? `${folder} für die Vorschau freigeben?` : ""}`

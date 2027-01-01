@@ -22,6 +22,16 @@ describe("objectDirOf", () => {
     expect(objectDirOf(`${P}/08_Specs/x.md`, exists([]))).toBeNull();
     expect(objectDirOf(`${P}/02_source/notes/readme.gdl`, exists([]))).toBeNull();
   });
+  it("finds objects without 02_source: HSF from libpart2hsf, scripts folder also renamed, and source folders", () => {
+    const L = "/home/u/Bibliothek";
+    const files = exists([`${L}/Tisch/libpartdata.xml`, `${L}/Tisch/scripts`, `${L}/Makros/Bein/libpartdata.xml`, `${L}/Makros/Bein/Skripte`, `${L}/Stuhl/libpartdata.xml`, `${L}/Stuhl/Scripte`, `${L}/Lampe/1-Master-Script.gdl`]);
+    expect(objectDirOf(`${L}/Tisch/scripts/3d.gdl`, files)).toBe(`${L}/Tisch`);
+    expect(objectDirOf(`${L}/Makros/Bein/Skripte/1d.gdl`, files)).toBe(`${L}/Makros/Bein`);
+    expect(objectDirOf(`${L}/Stuhl/paramlist.xml`, files)).toBe(`${L}/Stuhl`);
+    expect(objectDirOf(`${L}/Lampe/4-3D-Script.gdl`, files)).toBe(`${L}/Lampe`);
+    expect(objectDirOf(`${L}/notizen/readme.gdl`, files)).toBeNull();
+    expect(objectDirOf(`${L}/Tisch/libpartdata.xml`, exists([`${L}/Tisch/libpartdata.xml`]))).toBeNull();
+  });
 });
 
 describe("sourceRoots / underRoots", () => {
@@ -43,7 +53,12 @@ describe("sourceRoots / underRoots", () => {
 describe("rootFor / addRoot (share a folder with one click)", () => {
   it("shares the folder that holds the object's project", () => {
     expect(rootFor("/home/u/Docs/4_GDL/Fenster.project/02_source/Makros/Fluegel")).toBe("/home/u/Docs/4_GDL");
-    expect(rootFor("/home/u/lose/Fenster")).toBeNull();
+  });
+  it("without 02_source: the folder open in VS Code that holds the object, else the object's parent folder", () => {
+    expect(rootFor("/home/u/GDL/Bibliothek/Makros/Bein", ["/home/u/GDL/Bibliothek", "/home/u/andere"])).toBe("/home/u/GDL/Bibliothek");
+    expect(rootFor("/home/u/GDL/Bibliothek/Makros/Bein", ["/home/u/GDL", "/home/u/GDL/Bibliothek"])).toBe("/home/u/GDL/Bibliothek");
+    expect(rootFor("/home/u/lose/Fenster")).toBe("/home/u/lose");
+    expect(rootFor("/home/u/lose/Fenster", ["/home/u/lose/Fenster"])).toBe("/home/u/lose");
   });
   it("adds the folder as ~ path, keeps what is there, no duplicates", () => {
     expect(addRoot(undefined, "/home/u/Docs/4_GDL", "/home/u")).toEqual(["~/Docs/4_GDL"]);
@@ -56,6 +71,10 @@ describe("rootFor / addRoot (share a folder with one click)", () => {
 describe("projectOf / isPlaceable", () => {
   it("cuts at 02_source", () => {
     expect(projectOf(`${P}/02_source/kg-rohr`)).toBe(P);
+  });
+  it("without 02_source: the innermost shared folder that holds the object", () => {
+    expect(projectOf("/home/u/GDL/Bibliothek/Makros/Bein", ["/home/u/GDL", "/home/u/GDL/Bibliothek"])).toBe("/home/u/GDL/Bibliothek");
+    expect(projectOf("/home/u/GDL/Bibliothek/Makros/Bein", ["/home/u/andere"])).toBeNull();
   });
   it("reads IsPlaceable from the library XML", () => {
     const head = (xml: string) => (p: string) => (p === `${P}/05_library_xml/_kg_muffe/_kg_muffe.xml` ? xml : null);
@@ -91,6 +110,13 @@ describe("fileOf", () => {
     expect(fileOf("parameter", `${H}/Fenster`, hdirs, hsf)).toBe(`${H}/Fenster/scripts/vl.gdl`);
     expect(fileOf("Makro fluegel: master", `${H}/Fenster`, hdirs, hsf)).toBe(`${H}/Makros/Fluegel/scripts/1d.gdl`);
     expect(fileOf("Makro fluegel: forward", `${H}/Fenster`, hdirs, hsf)).toBe(`${H}/Makros/Fluegel/scripts/fwm.gdl`);
+  });
+  it("maps into a renamed scripts folder (Skripte, Scripte)", () => {
+    const L = "/home/u/Bibliothek";
+    const hsf = exists([`${L}/Tisch/libpartdata.xml`, `${L}/Tisch/Skripte`, `${L}/Makros/Bein/libpartdata.xml`, `${L}/Makros/Bein/Scripte`]);
+    const ldirs = { "dev--tisch": `${L}/Tisch`, "dev--bein": `${L}/Makros/Bein` };
+    expect(fileOf("3d", `${L}/Tisch`, ldirs, hsf)).toBe(`${L}/Tisch/Skripte/3d.gdl`);
+    expect(fileOf("Makro bein: 2d", `${L}/Tisch`, ldirs, hsf)).toBe(`${L}/Makros/Bein/Scripte/2d.gdl`);
   });
   it("gives null for the viewer's own context script and unknown macros", () => {
     expect(fileOf("context", `${P}/02_source/kg-rohr`, dirs)).toBeNull();

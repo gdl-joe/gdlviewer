@@ -11,6 +11,8 @@ use GdlWeb\Storage\ObjectStore;
  * Local live preview: the objects of one <gdl-root> project, read straight from 02_source
  * (no import, no compiling). Ids are dev--<object>; all objects of the project form one library,
  * so CALL finds the project's macros. UI pictures come from 01_gsms (converted once into a cache).
+ * A folder without 02_source (a shared library, e.g. straight from libpart2hsf) is read the same way: all object
+ * folders below it, up to four levels deep, form the library.
  *
  * Two layouts of 02_source/<object>/ (or 02_source/<group>/<object>/): source folders (1-Master-Script.gdl …,
  * Parameters.xml) and HSF folders (libpart2hsf: libpartdata.xml, paramlist.xml, scripts/1d.gdl …). An HSF
@@ -42,6 +44,7 @@ final class DevStore extends ObjectStore
         // a name twice (old copies next to Makros/): the source in the same folder as the compiled GSM in 01_gsms
         // wins (a dictionary macro in Makros/, the stray copy in 02_source lacked new keys),
         // else the newest one
+        $src = self::sourceDir($project);
         $gsmPlace = [];
         foreach (glob("$project/01_gsms/*", GLOB_ONLYDIR) ?: [] as $lib) {
             $it = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($lib, \FilesystemIterator::SKIP_DOTS));
@@ -54,13 +57,13 @@ final class DevStore extends ObjectStore
         $found = [];
         foreach (self::objectDirs($project) as $dir) {
             $gsm = basename($dir);
-            $place = trim(substr(dirname($dir), strlen("$project/02_source")), '/');
+            $place = trim(substr(dirname($dir), strlen($src)), '/');
             if (!isset($found[$gsm])) {
                 $found[$gsm] = $dir;
                 continue;
             }
             $old = $found[$gsm];
-            $oldPlace = trim(substr(dirname($old), strlen("$project/02_source")), '/');
+            $oldPlace = trim(substr(dirname($old), strlen($src)), '/');
             $want = $gsmPlace[$gsm] ?? null;
             if ($want !== null && ($place === $want) !== ($oldPlace === $want)) {
                 if ($place === $want) {
@@ -80,11 +83,11 @@ final class DevStore extends ObjectStore
                 : (is_file($xml) ? (string) file_get_contents($xml, length: 65536) : '');
             $placeable = preg_match('#IsPlaceable(?:="|>\s*)(true|false)#', $head, $m) === 1
                 ? $m[1] === 'true'
-                : preg_match('#/makros?/#i', substr($dir, strlen("$project/02_source"))) !== 1;
+                : preg_match('#/makros?/#i', substr($dir, strlen($src))) !== 1;
             $this->dirs[$id] = $dir;
             $this->metaList[] = [
                 'id' => $id, 'name' => (string) $gsm, 'gsm' => (string) $gsm, 'library' => $this->library, 'placeable' => $placeable,
-                'folder' => trim(substr(dirname($dir), strlen("$project/02_source")), '/'),
+                'folder' => trim(substr(dirname($dir), strlen($src)), '/'),
                 'wallOpening' => str_contains($head, self::WINDOW_DOOR_GUID),
                 'door' => str_contains($head, \GdlWeb\Service\ModelService::DOOR_GUID),
             ];
@@ -106,7 +109,7 @@ final class DevStore extends ObjectStore
     /** HSF folder (LP_XMLConverter libpart2hsf) instead of a source folder. */
     public static function isHsf(string $dir): bool
     {
-        return is_file("$dir/libpartdata.xml") && is_dir("$dir/scripts");
+        return is_file("$dir/libpartdata.xml") && FolderImporter::hsfScriptsDir($dir) !== null;
     }
 
     /** Folder of one library part in either layout. */
@@ -115,14 +118,43 @@ final class DevStore extends ObjectStore
         return is_file("$dir/" . self::SCRIPT_FILES['master']) || self::isHsf($dir);
     }
 
+    /** Folder that holds the object folders: <project>/02_source, or the folder itself when it has none. */
+    public static function sourceDir(string $project): string
+    {
+        return is_dir("$project/02_source") ? "$project/02_source" : $project;
+    }
+
     /**
-     * Object folders of a project: 02_source/<object>/ and 02_source/<group>/<object>/.
+     * Object folders of a project: 02_source/<object>/ and 02_source/<group>/<object>/. Without 02_source: every
+     * object folder up to four levels below the folder — not inside another object, not inside a project with its own 02_source.
      *
      * @return list<string>
      */
     public static function objectDirs(string $project): array
     {
-        return array_values(array_filter(glob("$project/02_source/{*,*/*}", GLOB_BRACE | GLOB_ONLYDIR) ?: [], self::isObjectDir(...)));
+        if (is_dir("$project/02_source")) {
+            return array_values(array_filter(glob("$project/02_source/{*,*/*}", GLOB_BRACE | GLOB_ONLYDIR) ?: [], self::isObjectDir(...)));
+        }
+        $found = [];
+        self::collect($project, 1, $found);
+        sort($found);
+
+        return $found;
+    }
+
+    /** @param list<string> $found */
+    private static function collect(string $dir, int $level, array &$found): void
+    {
+        foreach (glob("$dir/*", GLOB_ONLYDIR) ?: [] as $sub) {
+            if (basename($sub) === 'node_modules' || is_dir("$sub/02_source")) {
+                continue;
+            }
+            if (self::isObjectDir($sub)) {
+                $found[] = $sub;
+            } elseif ($level < 4) {
+                self::collect($sub, $level + 1, $found);
+            }
+        }
     }
 
     /**
@@ -132,9 +164,13 @@ final class DevStore extends ObjectStore
      */
     public static function sourceFiles(string $dir): array
     {
-        return self::isHsf($dir)
-            ? [...array_map(fn (string $s) => "scripts/$s.gdl", array_keys(FolderImporter::HSF_SCRIPTS)), 'paramlist.xml', 'libpartdata.xml']
-            : [...array_values(self::SCRIPT_FILES), self::PARAMETERS_FILE];
+        if (self::isHsf($dir)) {
+            $scripts = basename((string) FolderImporter::hsfScriptsDir($dir));
+
+            return [...array_map(fn (string $s) => "$scripts/$s.gdl", array_keys(FolderImporter::HSF_SCRIPTS)), 'paramlist.xml', 'libpartdata.xml'];
+        }
+
+        return [...array_values(self::SCRIPT_FILES), self::PARAMETERS_FILE];
     }
 
     /** Time of the newest saved source file of an object folder (0: none). */

@@ -8,6 +8,9 @@ namespace GdlWeb\Dev;
  * Which object the local live preview shows: an explicit object folder below one of the dev roots,
  * "auto" = the object whose sources were saved last, or a project folder = the same within it. Saving a macro (not placeable) keeps the
  * current object of the same project and only recalculates it.
+ *
+ * Project of an object: the folder above its 02_source; without 02_source the dev root it lies in (the folder
+ * shared for the preview) — all objects below that root form its library.
  */
 final class DevSource
 {
@@ -93,7 +96,11 @@ final class DevSource
     {
         $best = null;
         $bestTime = 0;
-        $projects = $project !== null ? [$project] : array_merge(...array_map(fn (string $r) => glob("$r/*", GLOB_ONLYDIR) ?: [], $this->roots));
+        // "auto" over all roots: the projects with 02_source only (a whole shared folder is not searched each time)
+        $projects = $project !== null ? [$project] : array_values(array_filter(
+            array_merge(...array_map(fn (string $r) => glob("$r/*", GLOB_ONLYDIR) ?: [], $this->roots)),
+            fn (string $p) => is_dir("$p/02_source"),
+        ));
         foreach ($projects as $p) {
             foreach (DevStore::objectDirs($p) as $dir) {
                 $t = DevStore::newestChange($dir);
@@ -132,7 +139,18 @@ final class DevSource
     private function projectOf(string $dir): ?string
     {
         $pos = strpos($dir, '/02_source/');
+        if ($pos !== false) {
+            return substr($dir, 0, $pos);
+        }
+        // the innermost root that holds the folder
+        $best = null;
+        foreach ($this->roots as $r) {
+            $root = realpath($r);
+            if ($root !== false && str_starts_with($dir, $root . DIRECTORY_SEPARATOR) && strlen($root) > strlen((string) $best)) {
+                $best = $root;
+            }
+        }
 
-        return $pos === false ? null : substr($dir, 0, $pos);
+        return $best;
     }
 }

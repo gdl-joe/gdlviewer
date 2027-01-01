@@ -1418,7 +1418,7 @@ function watchSources(src: string, objects: ObjectInfo[]): void {
 }
 
 /** Files the server needs from a chosen folder (sources, parameter lists, library pictures). */
-const WANTED = /(^|\/)(\d-[A-Za-z0-9]+-Script\.gdl|Parameters\.xml|paramlist\.xml|libpartdata\.xml|ancestry\.xml|scripts\/\w+\.gdl)$|\.(png|jpe?g|gif)$/i;
+const WANTED = /(^|\/)(\d-[A-Za-z0-9]+-Script\.gdl|Parameters\.xml|paramlist\.xml|libpartdata\.xml|ancestry\.xml|(?:scripts|scripte|skripte)\/\w+\.gdl)$|\.(png|jpe?g|gif)$/i;
 
 /** Desktop app: a folder dragged onto the window becomes the main folder (the app asks first, desktop/main.js). */
 function initFolderDrop(dropFolder: (f: File) => Promise<void>): void {
